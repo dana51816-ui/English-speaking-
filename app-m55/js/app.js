@@ -529,6 +529,7 @@
       '<div class="row-s"><span class="sync ' + s.mode + '"><b></b></span><div><b>שמירת התקדמות</b><p>' + statusText + '</p></div></div>' +
       '<div class="grid2"><button class="sbtn" data-act="export">ייצוא גיבוי (JSON)</button><label class="sbtn" for="impfile">ייבוא גיבוי</label><input id="impfile" type="file" accept="application/json,.json" hidden></div>' +
       '<div id="sheetmsg" class="sheetmsg" role="status"></div>' +
+      '<div class="row-s snd5"><div><b>שמע</b><p id="sndinfo">' + soundLine() + '</p></div><button class="sbtn" data-act="testsound">בדיקת שמע</button></div>' +
       '<div class="grid2"><button class="sbtn" data-act="tsound">צלילים: ' + (p.settings.sound ? "פועלים" : "כבויים") + '</button><button class="sbtn" data-act="tauto">מעבר אחרי תשובה: ' + (p.settings.auto ? "אוטומטי" : "ידני") + '</button><button class="sbtn" data-act="tcalm">אנימציות: ' + (p.settings.calm ? "מופחתות" : "מלאות") + '</button></div>' +
       '<div class="test"><b>כלי בדיקה</b><p>שעון האפליקציה: ' + (p.clock ? "+" + Math.round(p.clock / 86400000) + " ימים" : "רגיל") + '</p><div class="grid2"><button class="sbtn" data-act="skipday">לקפוץ יום קדימה</button><button class="sbtn" data-act="clockreset">שעון רגיל</button></div></div>' +
       '<button class="sbtn danger" data-act="reset">איפוס כל ההתקדמות</button>' +
@@ -541,6 +542,11 @@
     });
   }
   const msg = t => { const m = document.getElementById("sheetmsg"); if (m) m.textContent = t; };
+  function soundLine() {
+    const v = U.voiceInfo ? U.voiceInfo() : {};
+    const eng = v.engine === "claude" ? "קול Claude" : v.engine === "device" ? "הקול של המכשיר" : v.claude ? "קול Claude (עוד לא דיבר)" : v.device ? "הקול של המכשיר (עוד לא דיבר)" : "אין קול זמין בתצוגה הזו";
+    return eng + (v.device ? " · " + v.voices + " קולות במכשיר" : "") + (v.err ? " · תקלה אחרונה: " + v.err : "") + (St.data.profile.settings.sound ? "" : " · הצלילים כבויים בהגדרות");
+  }
   /* M5.5: the camera moves into the valley toward Margo, light swells, and the session opens in the same place */
   function dive(fn) {
     const h = document.querySelector(".h5"); if (!h || document.body.classList.contains("calm")) return fn();
@@ -590,6 +596,7 @@
     else if (a === "closesheet") closeSheet();
     else if (a === "export") doExport();
     else if (a === "copybk") { const t = document.getElementById("bk"); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => msg("הועתק."), () => {}); }
+    else if (a === "testsound") { U.say("This is a sound check. If you can hear me, everything works.", .95); const el = document.getElementById("sndinfo"); if (el) { el.textContent = "מנגנת..."; setTimeout(() => { el.textContent = soundLine(); }, 3500); } }
     else if (a === "tsound") { St.touchProfile(p => p.settings.sound = !p.settings.sound); refresh(); }
     else if (a === "tauto") { St.touchProfile(p => p.settings.auto = !p.settings.auto); refresh(); }
     else if (a === "skipday") { St.touchProfile(p => p.clock = (p.clock || 0) + 86400000); refresh(); }

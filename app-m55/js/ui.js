@@ -17,30 +17,37 @@
   function pick() { try { const vs = speechSynthesis.getVoices().filter(v => /^en(-|_)(US|GB)/i.test(v.lang)); const pref = ["Samantha", "Ava", "Allison", "Google US English", "Microsoft Aria", "Microsoft Jenny", "Karen", "Daniel"]; voice = pref.map(p => vs.find(v => v.name.indexOf(p) !== -1)).find(Boolean) || vs[0] || null; const pref2 = ["Daniel", "Alex", "Fred", "Google UK English Male", "Microsoft Guy", "Aaron", "Arthur", "Tom"]; voice2 = pref2.map(p => vs.find(v => v.name.indexOf(p) !== -1 && v !== voice)).find(Boolean) || vs.find(v => v !== voice) || voice; } catch (e) {} }
   let voice2 = null;
   const playing = on => document.querySelectorAll(".wave-card,.orb-wrap,.lu5-stage").forEach(c => c.classList.toggle("playing", on));
-  U.say = function (parts, rate) {
-    const list = Array.isArray(parts) ? parts : [parts];
-    rate = rate || 0.92;
-    playing(true); clearTimeout(U.say.t); U.say.t = setTimeout(() => playing(false), 8000);
+  /* M5.5 speech: the Claude voice where the viewer offers it; if it is missing or refuses, the device voice.
+     U.voiceInfo() tells which engine actually spoke and the last error, for the sound check in settings. */
+  const VI = { engine: "", err: "", spoke: 0 };
+  U.voiceInfo = () => ({ claude: !!tts, device: !!window.speechSynthesis, voices: (() => { try { return speechSynthesis.getVoices().length; } catch (e) { return 0; } })(), engine: VI.engine, err: VI.err, spoke: VI.spoke });
+  function native(lines, rate) {
+    try {
+      if (!window.speechSynthesis) { VI.err = "no-device-voice"; playing(false); return; }
+      speechSynthesis.cancel(); if (speechSynthesis.paused) speechSynthesis.resume();
+      lines.forEach((l, i) => {
+        const u = new SpeechSynthesisUtterance(l.t); u.lang = "en-US"; const vv = l.v === "b" ? voice2 : voice; if (vv) u.voice = vv; u.rate = rate; if (l.v) u.pitch = l.v === "b" ? .92 : 1.04;
+        u.onstart = () => { VI.engine = "device"; VI.spoke++; };
+        if (i === lines.length - 1) { u.onend = () => playing(false); u.onerror = e => { VI.err = "device:" + (e && e.error || "error"); playing(false); }; }
+        speechSynthesis.speak(u);
+      });
+    } catch (e) { VI.err = "device:" + e.message; playing(false); }
+  }
+  function speak(lines, rate, wait) {
+    playing(true); clearTimeout(U.say.t); U.say.t = setTimeout(() => playing(false), wait);
     if (tts) {
-      tts.speak(list.map(t => ({ text: t, language: "en" })), { rate: Math.max(0.7, Math.min(1.5, rate + 0.08)) }).then(() => playing(false), () => { playing(false); });
+      tts.speak(lines.map(l => l.v ? { text: l.t, voice: l.v === "b" ? "rounded" : "airy", language: "en" } : { text: l.t, language: "en" }), { rate: Math.max(.7, Math.min(1.5, rate + .08)) })
+        .then(() => { VI.engine = "claude"; VI.spoke++; playing(false); }, e => {
+          const c = (e && e.code) || "error"; VI.err = "claude:" + c;
+          if (c !== "busy" && c !== "rate_limited") { if (c === "not_granted" || c === "unavailable" || c === "unsupported") tts = null; native(lines, rate); } else playing(false);
+        });
       return;
     }
-    try {
-      if (!window.speechSynthesis) return;
-      speechSynthesis.cancel();
-      if (speechSynthesis.paused) speechSynthesis.resume();
-      list.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = rate; if (i === list.length - 1) { u.onend = () => playing(false); u.onerror = () => playing(false); } speechSynthesis.speak(u); });
-    } catch (e) {}
-  };
-  /* M5.5: a short exchange in two voices. lines: [{t, v: "a" | "b"}]. Claude voices where offered, browser voices otherwise. */
-  U.sayLines = function (lines, rate) {
-    rate = rate || .92; playing(true); clearTimeout(U.say.t); U.say.t = setTimeout(() => playing(false), 14000);
-    if (tts) { tts.speak(lines.map(l => ({ text: l.t, voice: l.v === "b" ? "rounded" : "airy", language: "en" })), { rate: Math.max(.7, Math.min(1.5, rate + .08)) }).then(() => playing(false), () => playing(false)); return; }
-    try {
-      if (!window.speechSynthesis) return; speechSynthesis.cancel();
-      lines.forEach((l, i) => { const u = new SpeechSynthesisUtterance(l.t); u.lang = "en-US"; const vv = l.v === "b" ? voice2 : voice; if (vv) u.voice = vv; u.rate = rate; u.pitch = l.v === "b" ? .92 : 1.04; if (i === lines.length - 1) { u.onend = () => playing(false); u.onerror = () => playing(false); } speechSynthesis.speak(u); });
-    } catch (e) {}
-  };
+    native(lines, rate);
+  }
+  U.say = function (parts, rate) { speak((Array.isArray(parts) ? parts : [parts]).map(t => ({ t })), rate || .92, 8000); };
+  /* a short exchange in two voices. lines: [{t, v: "a" | "b"}] */
+  U.sayLines = function (lines, rate) { speak(lines, rate || .92, 14000); };
 
   /* M5.5 cast: original characters the player meets in conversations. Flat, warm, readable at 40px. */
   U.CAST = {
