@@ -98,7 +98,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const nFree = await playSession('s3', '.cta5', 26);
   const endAfterStop = !!(await p.$('.e5'));
   await p.screenshot({ path: OUT + '/13-end-free.png' });
-  const det = await p.$('.det5 summary'); if (det) { await det.click({ force: true }); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/14-end-details.png' }); }
+  const det = await p.$('.det5 summary'); if (det) { await p.$eval('.det5', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); await det.click(); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/14-end-details.png' }); }
   const freeInfo = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('wordplay:v1')); const t = d.profile.tlog || []; return { tlog: t.length, last: t[t.length - 1], mode: d.profile.mode, snapshot: !!localStorage.getItem('wordplay:v1:pre-m54'), mh: Object.values(d.items).filter(s => s.mh).length, xs: Object.values(d.items).filter(s => s.xs).length }; });
   if (await p.$('.btns5 [data-act="home"]')) { await p.click('.btns5 [data-act="home"]', { force: true }); await p.waitForTimeout(1500); }
   await p.click('.mode5 [data-m="normal"]', { force: true }); await p.waitForTimeout(1200);

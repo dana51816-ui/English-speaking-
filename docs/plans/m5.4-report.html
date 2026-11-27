@@ -1,0 +1,288 @@
+<title>WORDPLAY M5.4 Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap">
+<style>
+/* Layout: one reading column. Summary numbers, then the proposed chapters with level split and sample words, then the quality gate. */
+:root{--bg:#F3EADB;--fg:#2A211D;--muted:#5E4F46;--line:#DCCDB4;--panel:#FBF5EA;--terra:#B4532F;--ochre:#D99A4B;--sage:#5F8A68;--f:"Assistant",system-ui,sans-serif;--fh:"Frank Ruhl Libre",Georgia,serif;--fe:"Fraunces",Georgia,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1B1715;--fg:#F1E9DC;--muted:#B7A99B;--line:#3A322C;--panel:#241F1B;--terra:#E38A62;--ochre:#E8B46A;--sage:#8DBA95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1715;--fg:#F1E9DC;--muted:#B7A99B;--line:#3A322C;--panel:#241F1B;--terra:#E38A62;--ochre:#E8B46A;--sage:#8DBA95;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16.5px;line-height:1.65;direction:rtl}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 72px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.lead{font-size:18px;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+.en{font-family:var(--fe);direction:ltr;unicode-bidi:isolate}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.facts div{border-top:2px solid var(--fg);padding-top:8px;display:flex;flex-direction:column}
+.facts b{font-family:var(--fh);font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}.facts span{font-size:13.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{font-weight:700}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800}
+.tbl{overflow-x:auto;border-radius:12px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ch .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ch .lv{font-size:13px;color:var(--muted);font-weight:700}
+.ch .s{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--fe);font-style:italic;font-size:15.5px;direction:ltr;justify-content:flex-end}
+.ch p{font-size:14.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ask{border:2px solid var(--terra);border-radius:16px;padding:18px 20px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.ask ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
+.rec{color:var(--terra);font-weight:700}
+.key{display:flex;gap:14px;font-size:13px;color:var(--muted)}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;vertical-align:middle}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+.find{display:flex;flex-direction:column;gap:10px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.f .hd{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.f h3{font-size:17.5px}
+.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.t-m{color:var(--sage)}.t-e{color:var(--ochre)}.t-o{color:var(--terra)}
+.f p{font-size:15px;color:var(--muted)}.f p b{color:var(--fg)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.flow div{border-top:2px solid var(--terra);padding-top:6px;font-size:14px}
+.flow b{display:block;font-size:15px}
+@media (max-width:640px){.flow{grid-template-columns:1fr 1fr}}
+td.g{color:var(--sage);font-weight:800}td.b{color:var(--terra);font-weight:800}
+tr.hl td{background:color-mix(in srgb,var(--sage) 12%,var(--panel))}
+.ex{display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.ex .en{font-size:15.5px}
+.ex s{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.sents td:first-child{font-family:var(--fe);direction:ltr;text-align:left;unicode-bidi:isolate}.sents td{font-size:14px}.sents .ctx{white-space:nowrap;color:var(--muted)}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+<span class="eyebrow">WORDPLAY · M5.4 · גרסת בדיקה · 27 בנובמבר 2026</span>
+<h1>למידה מותאמת וחוויה יומית</h1>
+<p class="lead">מה נבנה, מה נבדק ומה עדיין לא ידוע. M5.4 נמצאת בקישור הבדיקה. הקישור הראשי וההתקדמות שלך לא השתנו.</p>
+</header>
+
+<section>
+<h2>מה השתנה במשחק</h2>
+<div class="grid">
+<div class="ch"><div class="hd"><h3>שלושה אורכי סבב</h3></div><p>במסך הבית בוחרים "5 דק'", "10 דק'" או "חופשי". הבחירה נשמרת. במשחק חופשי, כשהתור נגמר מגיע עוד סבב, עד שעוצרים. קודם חזרות, אחר כך מילים חדשות. כשממשיכים מעבר להמלצה של היום, מרגו אומרת את זה פעם אחת. אם אין חזרות ואין מילים חדשות פתוחות, יש תרגול חופשי שלא משנה את לוח החזרות.</p></div>
+<div class="ch"><div class="hd"><h3>עוצרים בכל רגע</h3></div><p>לחיצה על ✕ באמצע סבב שומרת את כל מה ששיחקת ומציגה את מסך הסיום. עד עכשיו, יציאה באמצע איבדה את הדירוג של הסבב. זו הייתה הפרה של עיקרון "סשן גמיש" שהתגלתה בדרך.</p></div>
+<div class="ch"><div class="hd"><h3>יום שמותאם לביצועים</h3></div><p>בלי לוח שבועי קבוע. במסך הבית מופיע מצב היום ("להמשיך את המסע", "סבב קליל", "יום של אתגר", "יום חיזוק", "חוזרים בעדינות" או "היום הושלם"), ומרגו אומרת משפט אחד שמסביר למה. אין מספר של תור.</p></div>
+<div class="ch"><div class="hd"><h3>מסך סיום קצר</h3></div><p>עד ארבעה אריחים עם מה שהשתנה היום: התחזקו לשבוע ומעלה, חזרו אחרי החלקה, מילים חדשות, משפטים שלא ראית קודם, ביטויים שנבנו. כך גם ביום של חזרות בלבד רואים התקדמות. כל השאר מופיע תחת "פירוט הסבב". הכפתור הבא מציע קודם חזרות, ורק אחר כך מילים חדשות.</p></div>
+</div>
+<p class="note">תוקן גם: הבועה של מרגו יושבת מעל הראש שלה ולא מכסה את שם הפרק. שורת האורות כבר לא כותבת "0 מזהה" אחרי למידה, אלא "נלמדו ויידלקו כשתזהי אותן". ומילים חדשות מגיעות מפרק מומלץ, באיזון בין עבודה, יום-יום, ביטויי שיחה וסדרות. בחירה ידנית של פרק גוברת על ההמלצה, וכרטיס הפרק מציע לחזור להמלצה האוטומטית.</p>
+</section>
+
+<section>
+<h2>מה השתנה במנוע</h2>
+<div class="tbl"><table>
+<tr><th>מנגנון</th><th>מה הוא עושה</th><th>פרמטר (ניתן לכייל)</th></tr>
+<tr><td>זמן אמיתי</td><td>כל סבב נרשם: משך, מספר שאלות, הצלחה בניסיון ראשון, מצב</td><td>עד 80 סבבים אחרונים</td></tr>
+<tr><td>מגמה ולא סבב בודד</td><td>החלטות לפי 6 הסבבים או 10 הימים האחרונים. דרושים לפחות 3 סבבים ו-15 חזרות, אחרת אין שינוי</td><td><span class="en">trendSessions 6 · trendDays 10 · trendMinSessions 3 · trendMin 15</span></td></tr>
+<tr><td>טעויות לפי סוג</td><td>טעות בבחירה מתוך אפשרויות שומרת 40% מהמרווח. "לא ידעתי" בשליפה השקטה שומרת 60%. בנייה שנכשלה שומרת 75% ולא נספרת כנפילה</td><td><span class="en">lapse rec .4 · self .6 · asm .75</span></td></tr>
+<tr><td>החלקה מול כישלון חוזר</td><td>החלקה בודדת במילה יציבה (מרווח של 3 ימים ומעלה) מקצרת את המרווח. טעות שנייה בתוך 4 החזרות האחרונות, או טעות במילה צעירה, מחזירה ללמידה מחדש כמו קודם</td><td><span class="en">stableIvl 3 · repeatMiss 2</span></td></tr>
+<tr><td>סדר לפי סיכון</td><td>קודם המילה שהכי קרובה להישכח (זמן מאז החזרה האחרונה חלקי המרווח)</td><td>—</td></tr>
+<tr><td>פיזור</td><td>עד ±8% במרווחים של 4 ימים ומעלה</td><td><span class="en">fuzz .08 · fuzzFrom 4</span></td></tr>
+<tr><td>כמה מילים חדשות</td><td>לפי הזמן שאת משחקת בפועל, העומס בשבוע הקרוב וההצלחה. מתחת ל-75% אין מילים חדשות. מתחת ל-85% עד 2. מעל 90% (ב-3 סבבים לפחות) זה יום של אתגר. כשהתור בריא תמיד יש לפחות מילה חדשה אחת</td><td><span class="en">succLow .75 · succMid .85 · succHigh .9 · maxNew 6</span></td></tr>
+<tr><td>חזרה אחרי הפסקה</td><td>אם המילים בסיכון רבות מיום עבודה (או מחציתו, אחרי 5 ימים ומעלה בחוץ), זה יום חיזוק בלי מילים חדשות. אחרי 3 ימים בחוץ, סבב קליל</td><td><span class="en">recoverLoad 1 · backDays 5</span></td></tr>
+</table></div>
+<p class="note">הכול בקובץ אחד, <span class="en">app-m5/js/adapt.js</span>, ומוסיף שדות בלבד. מחיקת הקובץ מחזירה את מנוע M5.3. הגיבוי של M5.3 נמצא ב-<span class="en">prototypes/m5.3-stable</span>. בכניסה הראשונה נשמר צילום של ההתקדמות (<span class="en">wordplay:v1:pre-m54</span>).</p>
+</section>
+
+<section>
+<h2>סימולציה: 120 ימים בשימוש לא מושלם</h2>
+<p>המנוע האמיתי של M5.3 מול המנוע האמיתי של M5.4, על ההתקדמות שלך, ממוצע של 3 ריצות לכל תרחיש. הפלט המלא: <span class="en">docs/sims/m54-sim-2026-11-27.txt</span>.</p>
+<div class="tbl"><table>
+<tr><th>תרחיש</th><th>מילים יציבות (21+ ימים)</th><th>מילים חדשות ליום משחק</th><th>דקות ליום משחק</th><th>מילים בסיכון, שיא</th></tr>
+<tr><td>כל יום, סבב קצר</td><td class="n">35 → 150</td><td class="n">1.6 → 1.5</td><td class="n">6.4 → 4.7</td><td class="n">180 → 20</td></tr>
+<tr><td>כל יום, סבב רגיל</td><td class="n">113 → 212</td><td class="n">2.8 → 2.3</td><td class="n">12.1 → 7.1</td><td class="n">212 → 20</td></tr>
+<tr><td>מדלגת על כ-30% מהימים</td><td class="n">18 → 81</td><td class="n">1.4 → 1.2</td><td class="n">6.7 → 4.7</td><td class="n">108 → 20</td></tr>
+<tr><td>שבוע לא קבוע</td><td class="n">41 → 160</td><td class="n">2.2 → 2.5</td><td class="n">10.6 → 9.4</td><td class="n">187 → 56</td></tr>
+<tr><td>שבוע הפסקה באמצע</td><td class="n">40 → 138</td><td class="n">1.7 → 1.5</td><td class="n">6.4 → 4.8</td><td class="n">160 → 28</td></tr>
+<tr><td>קצרים + ימים ארוכים</td><td class="n">63 → 269</td><td class="n">2.2 → 3.0</td><td class="n">10.3 → 10.4</td><td class="n">214 → 24</td></tr>
+<tr><td>הצלחה משתנה 90→75→88%</td><td class="n">47 → 144</td><td class="n">1.5 → 1.4</td><td class="n">6.6 → 4.8</td><td class="n">138 → 20</td></tr>
+<tr><td>העדפה לפרק שיחה</td><td class="n">39 → 154</td><td class="n">1.6 → 1.5</td><td class="n">6.5 → 4.8</td><td class="n">170 → 20</td></tr>
+</table></div>
+<p><b>חזרה משבוע הפסקה:</b> ב-M5.4 מספר המילים בסיכון עולה עד 25 בזמן ההפסקה, ותוך כ-5 ימים חוזר לאפס. ב-M5.3 הוא נשאר מעל 90 ולא יורד.</p>
+<h3>בדיקת ההנחות של הסימולציה</h3>
+<p>הרצתי את אותו מבחן עם שלושה מודלים של שכחה (מתון, בסיסי, חריף) ושלושה קצבים (10, 15 ו-20 שניות לשאלה). M5.4 יציב בכל השילובים: 144 עד 151 מילים יציבות. ב-M5.3 התוצאה משתנה מאוד, בין 23 ל-184.</p>
+<p><b>בשילוב אחד M5.3 יוצא טוב יותר:</b> שכחה מתונה וקצב מהיר (10 שניות לשאלה), 184 מול 151. כלומר, אם את שוכחת לאט ועונה מהר, הגישה הישנה (יותר מילים חדשות, פחות הקפדה על מועדים) עשויה להצליח יותר. רק נתונים אמיתיים שלך יכריעו.</p>
+<p class="note"><b>מה אי אפשר להסיק מכאן:</b> זו סימולציה ולא הוכחה. מודל השכחה, אחוז ההצלחה והקצב הם הנחות. אחוז ההצלחה של M5.4 (כ-85%) נובע בחלקו מהמודל עצמו: חזרה בזמן מצליחה לפי ההגדרה שלו. השיפור האמיתי יימדד רק בשימוש: אחוז ההצלחה בחזרות אחרי שבוע ואחרי חודש, מתוך הרישום החדש. אחרי כמה שבועות של נתונים אפשר לכייל את הפרמטרים לקצב השכחה שלך.</p>
+</section>
+
+<section>
+<h2>בדיקות שעברו</h2>
+<div class="tbl"><table>
+<tr><th>בדיקה</th><th>תוצאה</th></tr>
+<tr><td>בדיקות יחידה, מנוע M5.4</td><td>28/28: טעויות לפי סוג והיסטוריה, פרמטרים, פיזור, סדר סיכון, מגמה ולא סבב בודד, יום חיזוק, יום אתגר, יום קליל אחרי יום ארוך, תקציב סבב, חזרה אחרי שבוע, המלצת פרקים, עדיפות לבחירה ידנית, משחק חופשי בלי חזרות, תאימות לאחור</td></tr>
+<tr><td>בדיקות יחידה, שכבת הזיכרון</td><td>34/34</td></tr>
+<tr><td>תוכן</td><td>240 פריטים תקינים. נוספו בדיקות לגיוון: צורת תשובה אחידה, משפטים כמעט זהים, מסיח שמופיע בתוך המשפט ומשפטים ארוכים מדי</td></tr>
+<tr><td>אייפון SE, 14 ו-Pro Max</td><td>2 סבבים, משחק חופשי ועצירה באמצע, פירוט, מצבים, בנק מילים, שמירה ורענון. בלי שגיאות ובלי גלישה לרוחב. בונה הביטוי עובד (4-5 בניות). משפטים מתחלפים. רישום הזמן והגיבוי נשמרים</td></tr>
+</table></div>
+<p class="note"><b>מה לא נבדק:</b> מכשיר אמיתי (רק גדלי מסך בדפדפן), השמעה בפועל, ושימוש אמיתי לאורך ימים. השעון קודם ביום אחד בתוך הבדיקה.</p>
+</section>
+
+<section>
+<h2>רשימת השכיחות</h2>
+<p>הרישיון נבדק בחבילה עצמה, <span class="en">wordfreq 3.1.1</span>: הקוד ב-Apache 2.0, הנתונים ב-CC BY-SA 4.0, ורשימות SUBTLEX בהיתר לכל שימוש בתנאי של קרדיט. הקרדיט מופיע בבנק המילים.</p>
+<p><b>מה מוצג:</b> שכיחות של 81 מילים בודדות, כתג קטן בבנק המילים ("נפוצה מאוד", "נפוצה", "פחות נפוצה" או "נדירה").</p>
+<p><b>מה לא מוצג:</b> ביטויים של כמה מילים ומילים עם מקף. החבילה רק משערת את השכיחות שלהם, ולפי התיעוד שלה מגזימה בצירופים נדירים. גם מילים שהמשמעות שנלמדת בהן משנית לא מקבלות שכיחות, למשל <span class="en">down</span> במובן "מדוכדך".</p>
+<p><b>לגבי התנאי שלך:</b> הנתונים באנגלית מערבים מקורות מדוברים (כתוביות, רשתות) וכתובים (ויקיפדיה, חדשות, ספרים), ולא רק אנגלית מדוברת. לכן הניסוח בבנק הוא "אנגלית מדוברת וכתובה".</p>
+</section>
+
+<section>
+<h2>החבילה הראשונה של משפטים: 136 משפטים ל-69 פריטים</h2>
+<p>לכל פריט שני משפטים חדשים, מסיטואציה אחרת ובמבנה אחר: שאלה, שלילה, דיאלוג, אנדרסטייטמנט, זמן עבר. כל משפט נבדק מול שני המסיחים, ומשפט שבו מסיח יכול להתאים נפסל. דוגמה: <span class="en">"Fans were reluctant to accept the new lead"</span> נפסל כי גם <span class="en">eager</span> מתאים, והוחלף במשפט עם <span class="en">"at first... but he won them over"</span>.</p>
+<p>הפריט <span class="en">take for granted</span> לא נכלל, כי המסיחים שלו קשורים למילים <span class="en">"our health"</span> ומונעים גיוון אמיתי. צריך קודם לכתוב לו מסיחים חדשים.</p>
+<p>בדרך נמצא ותוקן באג בפרק השיחה: תשובה בתחילת משפט הופיעה באות גדולה בין אפשרויות באותיות קטנות, וזה הסגיר אותה. עכשיו כל האפשרויות מוצגות באותו סגנון.</p>
+<div class="tbl"><table class="sents"><tr><th>משפט</th><th>הקשר</th><th>פריט</th></tr>
+<tr><td>After the layoffs, the team&#x27;s trust is <mark>fragile</mark>, so choose your words carefully.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">fragile</b><br><small>שביר, נשבר בקלות</small></td></tr>
+<tr><td>In the finale, their peace deal looks so <mark>fragile</mark> that one wrong word could end it.</td><td class="ctx">סדרות</td></tr>
+<tr><td>It took me a month to <mark>get the hang of</mark> the new CRM, but now I use it every day.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">get the hang of</b><br><small>להתחיל להסתדר עם משהו, לתפוס את העניין</small></td></tr>
+<tr><td>Skiing is scary on day one, but by day three you <mark>get the hang of</mark> it.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>Our startup <mark>thrives</mark> on fast feedback from real customers.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">thrive</b><br><small>לשגשג, לפרוח, להצליח</small></td></tr>
+<tr><td>Away from her strict family, the shy intern finally <mark>thrives</mark>: new friends, a new job, new confidence.</td><td class="ctx">סדרות</td></tr>
+<tr><td>Sorry I&#x27;m late, the train was running twenty minutes <mark>behind schedule</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">behind schedule</b><br><small>באיחור לעומת התוכנית</small></td></tr>
+<tr><td>Why is the kitchen renovation always <mark>behind schedule</mark>? It was supposed to end in March!</td><td class="ctx">יום-יום</td></tr>
+<tr><td>On Friday evenings, the bridge into the city is a terrible <mark>bottleneck</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">bottleneck</b><br><small>צוואר בקבוק, מה שמאט את כל התהליך</small></td></tr>
+<tr><td>Is the real <mark>bottleneck</mark> the design team, or the slow approvals?</td><td class="ctx">עבודה</td></tr>
+<tr><td>Living downtown is fun. The biggest <mark>drawback</mark>? The noise at 3 a.m.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">drawback</b><br><small>חיסרון</small></td></tr>
+<tr><td>Every plan has a <mark>drawback</mark>; this one is just more expensive.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Flying to Japan for one weekend just isn&#x27;t <mark>feasible</mark> with a 13-hour flight each way.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">feasible</b><br><small>בר-ביצוע, אפשרי מעשית</small></td></tr>
+<tr><td>The engineers say the new feature is <mark>feasible</mark>, but only if we add two people.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Did anyone <mark>follow up</mark> with the supplier about the missing boxes?</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">follow up</b><br><small>לחזור למישהו בהמשך, לעקוב</small></td></tr>
+<tr><td>I sent the landlord three emails, and I&#x27;ll <mark>follow up</mark> with a call if he doesn&#x27;t answer.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>I got <mark>a heads-up</mark> from a friend that the concert was sold out.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">a heads-up</b><br><small>התראה מראש, עדכון מוקדם</small></td></tr>
+<tr><td>The CEO gave us <mark>a heads-up</mark> that the numbers would be bad this quarter.</td><td class="ctx">עבודה</td></tr>
+<tr><td>I&#x27;m a little <mark>hesitant</mark> to invest in a company I don&#x27;t understand.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">hesitant</b><br><small>מהסס, עוד לא החליט</small></td></tr>
+<tr><td>Why are you so <mark>hesitant</mark>? You&#x27;ve wanted to text him all week!</td><td class="ctx">יום-יום</td></tr>
+<tr><td>She knew how to <mark>leverage</mark> her network to find a job in two weeks.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">leverage</b><br><small>למנף, לנצל משאב כדי להשיג יותר</small></td></tr>
+<tr><td>How can we <mark>leverage</mark> AI without losing the personal touch?</td><td class="ctx">עבודה</td></tr>
+<tr><td>With a newborn and a move in the same month, they were completely <mark>overwhelmed</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">overwhelmed</b><br><small>מוצף, המום, יותר מדי עליי</small></td></tr>
+<tr><td>Don&#x27;t feel <mark>overwhelmed</mark>: we&#x27;ll take the project one step at a time.</td><td class="ctx">עבודה</td></tr>
+<tr><td>I clean my whole kitchen when I&#x27;m <mark>procrastinating</mark>. Funny, right?</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">procrastinate</b><br><small>לדחות שוב ושוב את מה שצריך לעשות</small></td></tr>
+<tr><td>Be honest: are you <mark>procrastinating</mark>, or is the task really blocked?</td><td class="ctx">עבודה</td></tr>
+<tr><td>At first, fans were <mark>reluctant</mark> to accept the new lead, but he won them over.</td><td class="ctx">סדרות</td><td rowspan="2"><b class="en">reluctant</b><br><small>לא רוצה, עושה בחוסר חשק</small></td></tr>
+<tr><td>He&#x27;s <mark>reluctant</mark> to ask for help, even when he&#x27;s clearly drowning.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>Great, so we&#x27;re all <mark>on the same page</mark>: launch on Monday, review on Friday.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">on the same page</b><br><small>מתואמים, מבינים אותו דבר</small></td></tr>
+<tr><td>The two detectives are finally <mark>on the same page</mark> and start working the case together.</td><td class="ctx">סדרות</td></tr>
+<tr><td>We <mark>streamline</mark> our mornings by packing the kids&#x27; bags the night before.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">streamline</b><br><small>לייעל, לפשט תהליך</small></td></tr>
+<tr><td>Can we <mark>streamline</mark> the checkout so it takes two clicks instead of six?</td><td class="ctx">עבודה</td></tr>
+<tr><td>I&#x27;ll <mark>touch base</mark> with my sister before we book the flights.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">touch base</b><br><small>להתעדכן בקצרה, ליצור קשר</small></td></tr>
+<tr><td>Can we <mark>touch base</mark> quickly before the client call?</td><td class="ctx">עבודה</td></tr>
+<tr><td>He was flattered, but he politely <mark>turned down</mark> the invitation to speak.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">turn down</b><br><small>לסרב, לדחות הצעה</small></td></tr>
+<tr><td>In episode two, she <mark>turned down</mark> a huge bribe from the mayor.</td><td class="ctx">סדרות</td></tr>
+<tr><td>We should <mark>wrap up</mark> here, the café is closing in five minutes.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">wrap up</b><br><small>לסכם ולסיים</small></td></tr>
+<tr><td>Before we <mark>wrap up</mark>, does anyone have a last question?</td><td class="ctx">עבודה</td></tr>
+<tr><td>The printer <mark>ran out of</mark> paper right before the presentation.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">run out of</b><br><small>שנגמר לנו משהו</small></td></tr>
+<tr><td>In the last scene, the divers almost <mark>ran out of</mark> oxygen in the cave.</td><td class="ctx">סדרות</td></tr>
+<tr><td>Did you ever <mark>figure out</mark> who sent the flowers?</td><td class="ctx">סדרות</td><td rowspan="2"><b class="en">figure out</b><br><small>להבין, לפתור</small></td></tr>
+<tr><td>We still need to <mark>figure out</mark> why the numbers don&#x27;t match.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Can you <mark>come up with</mark> a better excuse than &#x27;my dog ate it&#x27;?</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">come up with</b><br><small>להמציא, להעלות רעיון</small></td></tr>
+<tr><td>The writers had to <mark>come up with</mark> a new ending after the actor quit.</td><td class="ctx">סדרות</td></tr>
+<tr><td>I&#x27;ve been <mark>putting off</mark> this phone call for a week, and now it&#x27;s urgent.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">put off</b><br><small>לדחות משהו לא נעים</small></td></tr>
+<tr><td>She keeps <mark>putting off</mark> the conversation about moving in together.</td><td class="ctx">סדרות</td></tr>
+<tr><td>We ran out of time and only covered half the <mark>agenda</mark>.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">agenda</b><br><small>סדר יום של פגישה</small></td></tr>
+<tr><td>Be careful at that party: everyone there has their own <mark>agenda</mark>.</td><td class="ctx">סדרות</td></tr>
+<tr><td>My friends and I <mark>brainstorm</mark> gift ideas in a group chat every December.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">brainstorm</b><br><small>סיעור מוחות, להעלות רעיונות</small></td></tr>
+<tr><td>Before writing a single line, the writers <mark>brainstorm</mark> for days in a room full of whiteboards.</td><td class="ctx">סדרות</td></tr>
+<tr><td>The family couldn&#x27;t reach a <mark>consensus</mark> on where to spend the holidays.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">consensus</b><br><small>הסכמה כללית</small></td></tr>
+<tr><td>The jury needs a <mark>consensus</mark>, and one juror refuses to agree.</td><td class="ctx">סדרות</td></tr>
+<tr><td>Why do you always <mark>bring up</mark> the past when we argue?</td><td class="ctx">סדרות</td><td rowspan="1"><b class="en">bring up</b><br><small>להעלות נושא לשיחה</small></td></tr>
+<tr><td>My son laughed and <mark>pointed out</mark> that I was wearing two different shoes.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">point out</b><br><small>להצביע על, לציין</small></td></tr>
+<tr><td>The critic <mark>pointed out</mark> that the movie&#x27;s best scene was already in the trailer.</td><td class="ctx">סדרות</td></tr>
+<tr><td>Can the marketing and sales teams <mark>sync</mark> once a week?</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">sync</b><br><small>להתעדכן, לתאם (בעבודה)</small></td></tr>
+<tr><td>We should <mark>sync</mark> before the call so we don&#x27;t contradict each other.</td><td class="ctx">עבודה</td></tr>
+<tr><td><mark>Off the record</mark>, the new manager won&#x27;t last six months.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">off the record</b><br><small>לא לציטוט, בינינו</small></td></tr>
+<tr><td><mark>Off the record</mark>, the detective admits he never believed the alibi.</td><td class="ctx">סדרות</td></tr>
+<tr><td>Can you <mark>go over</mark> my CV before I send it?</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">go over</b><br><small>לעבור על, לבדוק שוב</small></td></tr>
+<tr><td>Let&#x27;s <mark>go over</mark> the plan once more: you distract him, I grab the keys.</td><td class="ctx">סדרות</td></tr>
+<tr><td>Hey guys, <mark>what&#x27;s up</mark>? Anyone want pizza?</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">what&#x27;s up</b><br><small>מה קורה?</small></td></tr>
+<tr><td>I texted &#x27;hey, <mark>what&#x27;s up</mark>&#x27; and she replied with a photo of her new puppy.</td><td class="ctx">יום-יום</td></tr>
+<tr><td><mark>My bad</mark>, I sent you the wrong file. Here&#x27;s the right one.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">my bad</b><br><small>טעות שלי, סליחה</small></td></tr>
+<tr><td><mark>My bad</mark>! I thought this was the line for coffee.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>We&#x27;ve been friends since we were six; she&#x27;s my <mark>bestie</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">bestie</b><br><small>חבר/ה הכי טוב/ה</small></td></tr>
+<tr><td>My <mark>bestie</mark> flew in from London just to surprise me on my birthday.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>I missed two episodes, so I need to <mark>catch up</mark> before Friday.</td><td class="ctx">סדרות</td><td rowspan="2"><b class="en">catch up</b><br><small>להתעדכן, להשלים פערים</small></td></tr>
+<tr><td>Go ahead without me, I&#x27;ll <mark>catch up</mark> after the call.</td><td class="ctx">עבודה</td></tr>
+<tr><td>&quot;Can you send it tomorrow instead?&quot; &quot;<mark>No worries</mark>, tomorrow works.&quot;</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">no worries</b><br><small>אין בעיה, הכול בסדר</small></td></tr>
+<tr><td>&quot;I spilled coffee on your notes!&quot; &quot;<mark>No worries</mark>, I have a copy.&quot;</td><td class="ctx">יום-יום</td></tr>
+<tr><td><mark>For real</mark>, this is the best pizza I&#x27;ve had in years.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">for real</b><br><small>ברצינות? באמת?</small></td></tr>
+<tr><td><mark>For real</mark>? He proposed after two weeks?</td><td class="ctx">סדרות</td></tr>
+<tr><td>Two people <mark>bailed</mark> on the team dinner, so we had extra food.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">bail</b><br><small>להבריז, לבטל ברגע האחרון</small></td></tr>
+<tr><td>In the pilot, the getaway driver <mark>bailed</mark> and left them at the bank.</td><td class="ctx">סדרות</td></tr>
+<tr><td>If you ever need a ride to the airport, just <mark>hit me up</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">hit me up</b><br><small>תכתוב לי, תתקשר אליי</small></td></tr>
+<tr><td>Great meeting you, <mark>hit me up</mark> when you&#x27;re in Tel Aviv.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>We can&#x27;t <mark>check in</mark> to the hotel until three, so let&#x27;s grab lunch.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">check in</b><br><small>לעשות צ&#x27;ק-אין, להירשם בכניסה</small></td></tr>
+<tr><td>On my first day at the new office, I had to <mark>check in</mark> at the front desk.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Is a two-hour <mark>layover</mark> in Frankfurt enough to change terminals?</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">layover</b><br><small>עצירת ביניים בטיסה</small></td></tr>
+<tr><td>During a long <mark>layover</mark> in Dubai, the two strangers in the movie fall in love.</td><td class="ctx">סדרות</td></tr>
+<tr><td>My <mark>carry-on</mark> was too heavy, so they made me check it at the gate.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">carry-on</b><br><small>תיק עלייה למטוס</small></td></tr>
+<tr><td>For a three-day business trip, I pack everything into one small <mark>carry-on</mark>.</td><td class="ctx">עבודה</td></tr>
+<tr><td>I printed my <mark>boarding pass</mark> at home, so I can go straight to security.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">boarding pass</b><br><small>כרטיס עלייה למטוס</small></td></tr>
+<tr><td>In the opening scene, she tears up her <mark>boarding pass</mark> and stays in Paris.</td><td class="ctx">סדרות</td></tr>
+<tr><td>The launch was <mark>delayed</mark> until next quarter because of a bug.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">delayed</b><br><small>מתעכב, נדחה</small></td></tr>
+<tr><td>My package was <mark>delayed</mark> again, and the tracking still says &#x27;in transit&#x27;.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>After the flight to New York, <mark>jet lag</mark> hit me at 4 p.m. every day.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">jet lag</b><br><small>ג&#x27;ט לג, עייפות מהפרש שעות</small></td></tr>
+<tr><td>Never schedule an important meeting the morning after a long flight; <mark>jet lag</mark> is real.</td><td class="ctx">עבודה</td></tr>
+<tr><td>I always book the <mark>aisle seat</mark> because I get up a lot during long flights.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">aisle seat</b><br><small>מושב ליד המעבר</small></td></tr>
+<tr><td>On business trips, he only flies if he gets the <mark>aisle seat</mark> and can stretch his long legs.</td><td class="ctx">עבודה</td></tr>
+<tr><td>If the taxi doesn&#x27;t come soon, we&#x27;ll <mark>miss our flight</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">miss a flight</b><br><small>לפספס טיסה</small></td></tr>
+<tr><td>&quot;Run!&quot; shouted Dad. &quot;We&#x27;re going to <mark>miss our flight</mark>!&quot;</td><td class="ctx">סדרות</td></tr>
+<tr><td>The team was <mark>thrilled</mark> when the client signed the two-year deal.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">thrilled</b><br><small>נרגש ומאושר מאוד</small></td></tr>
+<tr><td>He wasn&#x27;t exactly <mark>thrilled</mark> to work on Saturday.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>Customers get <mark>frustrated</mark> when they have to repeat their problem to three agents.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">frustrated</b><br><small>מתוסכל</small></td></tr>
+<tr><td>Don&#x27;t get <mark>frustrated</mark>; nobody learns the guitar in a week.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>Is it normal to feel <mark>nervous</mark> before your own wedding?</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">nervous</b><br><small>לחוץ, מתוח (לא &quot;עצבני&quot;)</small></td></tr>
+<tr><td>The actor admitted he still gets <mark>nervous</mark> on opening night.</td><td class="ctx">סדרות</td></tr>
+<tr><td>We were <mark>relieved</mark> to hear the surgery went well.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">relieved</b><br><small>הוקל לי</small></td></tr>
+<tr><td>The investors were <mark>relieved</mark> that the numbers were better than expected.</td><td class="ctx">עבודה</td></tr>
+<tr><td>I&#x27;m so <mark>jealous</mark> of your trip to Japan! Send pictures.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">jealous</b><br><small>מקנא</small></td></tr>
+<tr><td>Was she <mark>jealous</mark> of her sister&#x27;s success, or just tired?</td><td class="ctx">סדרות</td></tr>
+<tr><td>Teenagers can be <mark>moody</mark>, so don&#x27;t take it personally.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">moody</b><br><small>מצב רוח משתנה, עצבני</small></td></tr>
+<tr><td>The new manager is <mark>moody</mark>: you never know which version will show up.</td><td class="ctx">עבודה</td></tr>
+<tr><td>He&#x27;s been a bit <mark>down</mark> since his best friend moved away.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">down</b><br><small>מדוכדך, עצוב</small></td></tr>
+<tr><td>Feeling <mark>down</mark> after a rejection is normal; give it a few days.</td><td class="ctx">עבודה</td></tr>
+<tr><td>The whole office was <mark>on edge</mark> before the layoffs were announced.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">on edge</b><br><small>מתוח, על הקצה</small></td></tr>
+<tr><td>That thriller kept me <mark>on edge</mark> until the very last minute.</td><td class="ctx">סדרות</td></tr>
+<tr><td>I only buy this coffee when it&#x27;s <mark>on sale</mark>; it&#x27;s so expensive now.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">on sale</b><br><small>במבצע, בהנחה</small></td></tr>
+<tr><td>Our winter collection goes <mark>on sale</mark> next week: 30% off everything.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Can I get a <mark>receipt</mark> for the taxi? I need it for work.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">receipt</b><br><small>קבלה</small></td></tr>
+<tr><td>The store won&#x27;t take it back without the <mark>receipt</mark>.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>The concert was canceled, so everyone got a full <mark>refund</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">refund</b><br><small>החזר כספי</small></td></tr>
+<tr><td>How long does a <mark>refund</mark> usually take to show up on my card?</td><td class="ctx">עבודה</td></tr>
+<tr><td>We can&#x27;t <mark>afford</mark> to lose this client.</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">afford</b><br><small>להרשות לעצמי (כלכלית)</small></td></tr>
+<tr><td>Can you <mark>afford</mark> to live in London on that salary?</td><td class="ctx">יום-יום</td></tr>
+<tr><td>The hotel is a bit <mark>pricey</mark>, but the view is worth it.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">pricey</b><br><small>יקר</small></td></tr>
+<tr><td>In the show, the wedding gets so <mark>pricey</mark> that the couple elopes instead.</td><td class="ctx">סדרות</td></tr>
+<tr><td>For a family of four, the bigger pack is really <mark>good value</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">good value</b><br><small>תמורה טובה למחיר</small></td></tr>
+<tr><td>Is the premium plan <mark>good value</mark>, or are we paying for features nobody uses?</td><td class="ctx">עבודה</td></tr>
+<tr><td>On a first date, do you <mark>split the bill</mark> or does one person pay?</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">split the bill</b><br><small>לחלק את החשבון</small></td></tr>
+<tr><td>After the team lunch, we always <mark>split the bill</mark>, even with the boss there.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Self-service <mark>checkout</mark> is faster, but it always beeps at me.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">checkout</b><br><small>קופה (בחנות)</small></td></tr>
+<tr><td>In the supermarket scene, the robber waits calmly in line at the <mark>checkout</mark>.</td><td class="ctx">סדרות</td></tr>
+<tr><td>Please don&#x27;t <mark>hang up</mark>, your call is important to us.</td><td class="ctx">עבודה</td><td rowspan="1"><b class="en">hang up</b><br><small>לנתק שיחת טלפון</small></td></tr>
+<tr><td><mark>Hold on</mark>, did you just say the meeting is today?</td><td class="ctx">עבודה</td><td rowspan="2"><b class="en">hold on</b><br><small>רגע, חכה (בטלפון)</small></td></tr>
+<tr><td><mark>Hold on</mark>, I&#x27;m putting you on speaker.</td><td class="ctx">יום-יום</td></tr>
+<tr><td>My battery is dying. Can I <mark>call you back</mark> in ten minutes?</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">call back</b><br><small>לחזור טלפונית</small></td></tr>
+<tr><td>Let me check with my manager and <mark>call you back</mark> this afternoon.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Why didn&#x27;t you <mark>pick up</mark>? I called you five times!</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">pick up</b><br><small>לענות לטלפון</small></td></tr>
+<tr><td>If I don&#x27;t <mark>pick up</mark>, I&#x27;m probably in a meeting.</td><td class="ctx">עבודה</td></tr>
+<tr><td>Nobody listens to <mark>voicemail</mark> anymore; just text me.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">voicemail</b><br><small>תא קולי</small></td></tr>
+<tr><td>His <mark>voicemail</mark> is full, so I couldn&#x27;t even leave a message.</td><td class="ctx">עבודה</td></tr>
+<tr><td>I&#x27;m in the elevator, so I might have a <mark>bad connection</mark>.</td><td class="ctx">יום-יום</td><td rowspan="2"><b class="en">bad connection</b><br><small>קליטה גרועה</small></td></tr>
+<tr><td>Can you turn off your camera? There&#x27;s a <mark>bad connection</mark> and your voice keeps freezing.</td><td class="ctx">עבודה</td></tr>
+</table></div>
+</section>
+
+<section class="ask">
+<h2>מה הלאה</h2>
+<ol>
+<li>לשחק כמה ימים בקישור הבדיקה, בכל שלושת האורכים, וגם לעצור באמצע.</li>
+<li>לעבור על המשפטים ולסמן כל משפט שלא נשמע טבעי.</li>
+<li>אחרי שבועיים של שימוש אמיתי: לבדוק את אחוז ההצלחה בחזרות לפי גיל המילה, ולכייל את הפרמטרים לקצב השכחה שלך.</li>
+</ol>
+</section>
+</div>

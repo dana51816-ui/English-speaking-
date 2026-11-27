@@ -1,0 +1,28 @@
+
+== Usage scenarios, 120 days, mean of 3 runs (M5.3 → M5.4) ==
+scenario | stable 21d+ | success | new/played day | min/played day | max min | at-risk last 30d | at-risk max
+כל יום, סבב קצר | 35→150 | 42%→85% | 1.6→1.5 | 6.4→4.7 | 12→9 | 159→0 | 180→20
+כל יום, סבב רגיל | 113→212 | 53%→84% | 2.8→2.3 | 12.1→7.1 | 16→13 | 188→0 | 212→20
+מדלגת על כ-30% מהימים | 18→81 | 38%→80% | 1.4→1.2 | 6.7→4.7 | 12→9 | 95→2 | 108→20
+שבוע לא קבוע | 41→160 | 43%→78% | 2.2→2.5 | 10.6→9.4 | 29→25 | 143→7 | 187→56
+שבוע הפסקה (ימים 60-66) | 40→138 | 43%→85% | 1.7→1.5 | 6.4→4.8 | 12→9 | 146→0 | 160→28
+קצרים + ימים ארוכים | 63→269 | 44%→80% | 2.2→3.0 | 10.3→10.4 | 32→28 | 181→5 | 214→24
+הצלחה משתנה 90→75→88% | 47→144 | 50%→84% | 1.5→1.4 | 6.6→4.8 | 11→8 | 118→0 | 138→20
+העדפה לפרק שיחה (מיקוד) | 39→154 | 44%→85% | 1.6→1.5 | 6.5→4.8 | 12→9 | 142→0 | 170→20
+
+week off, words at risk per day (M5.4), days 58-80: 0 0 0 3 5 10 14 16 20 25 9 9 3 9 0 0 0 0 0 0 0 0 0
+week off, words at risk per day (M5.3), days 58-80: 71 75 80 91 92 93 95 97 97 98 90 90 92 94 96 100 102 105 110 106 104 104 105
+
+new words by track, regular short (M5.4): {"phrases":44,"daily":56,"business":62,"shows":18}
+new words by track, focus on conversation (M5.4): {"phrases":96,"business":81,"daily":12}
+
+== Sensitivity (regular short, and week off), M5.3 → M5.4 ==
+forget mild, 10s/question | stable 184→151 | success 75%→85% | min 7.7→3.3 | week-off stable 159→141 | week-off at-risk max 266→25
+forget mild, 15s/question | stable 89→151 | success 74%→85% | min 5.8→4.9 | week-off stable 83→141 | week-off at-risk max 136→25
+forget mild, 20s/question | stable 89→151 | success 74%→85% | min 7.8→6.6 | week-off stable 83→141 | week-off at-risk max 136→25
+forget base, 10s/question | stable 111→150 | success 52%→85% | min 7.5→3.2 | week-off stable 102→138 | week-off at-risk max 238→28
+forget base, 15s/question | stable 35→150 | success 42%→85% | min 6.4→4.7 | week-off stable 40→138 | week-off at-risk max 160→28
+forget base, 20s/question | stable 43→150 | success 46%→85% | min 8.2→6.3 | week-off stable 37→138 | week-off at-risk max 155→28
+forget harsh, 10s/question | stable 89→144 | success 40%→84% | min 7.6→3.2 | week-off stable 79→128 | week-off at-risk max 189→32
+forget harsh, 15s/question | stable 27→144 | success 30%→84% | min 6.3→4.8 | week-off stable 29→128 | week-off at-risk max 136→32
+forget harsh, 20s/question | stable 23→144 | success 29%→84% | min 8.3→6.4 | week-off stable 26→128 | week-off at-risk max 136→32

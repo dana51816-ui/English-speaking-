@@ -42,6 +42,21 @@ for (const it of items) {
     if (ex.d && !DOMAINS.includes(ex.d)) E(id, "example domain " + ex.d);
     if ((ex.s || "").length > 110) W(id, "example longer than 110 chars");
   }
+  // M5.4 variety: one answer form across examples (the gap distractors are written for it),
+  // no near-identical sentences, and no distractor sitting in the sentence itself
+  const exs = (it.examples || []).filter(ex => /\{[^}]+\}/.test(ex.s || ""));
+  const forms = new Set(exs.map(ex => ex.s.match(/\{([^}]+)\}/)[1]));
+  if (forms.size > 1) W(id, "answer form differs between examples (" + [...forms].join(" / ") + "); gap distractors fit one form");
+  const bag = ex => new Set(ex.s.replace(/\{[^}]+\}/, " ").toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(w => w.length > 2));
+  for (let a = 0; a < exs.length; a++) for (let b = a + 1; b < exs.length; b++) {
+    const A = bag(exs[a]), B = bag(exs[b]), inter = [...A].filter(w => B.has(w)).length, uni = new Set([...A, ...B]).size;
+    if (uni && inter / uni > .5) E(id, "two examples are near-identical: " + exs[a].s + " | " + exs[b].s);
+  }
+  for (const ex of exs) {
+    if (ex.s.split(/\s+/).length > 18) W(id, "example longer than 18 words");
+    for (const d of it.distractors || []) if (d.t && ex.s.replace(/\{[^}]+\}/, "").toLowerCase().includes(" " + d.t.toLowerCase() + " ")) W(id, "distractor '" + d.t + "' appears in the sentence: " + ex.s);
+  }
+  if (exs.length >= 3 && new Set(exs.map(e => e.d)).size < 2) W(id, "three examples from a single context");
   // no two items may teach the same expression
   const key = words(it.en).join(" ");
   if (seenEn.has(key)) E(id, "duplicate expression of " + seenEn.get(key)); seenEn.set(key, id);

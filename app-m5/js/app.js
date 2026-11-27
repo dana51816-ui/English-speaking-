@@ -435,8 +435,12 @@
   }
 
   /* ---------- word bank ---------- */
-  let bankFilter = "all";
+  let bankFilter = "all", FREQ = null;
+  // measured word frequency (single words only); multi-word expressions show none, since no measured figure exists
+  const freqBand = z => z >= 4.5 ? "נפוצה מאוד" : z >= 3.5 ? "נפוצה" : z >= 2.5 ? "פחות נפוצה" : "נדירה";
+  function loadFreq() { if (FREQ) return; FREQ = {}; fetch("content/freq.json").then(r => r.ok ? r.json() : null).then(d => { if (d) { FREQ = d.items || {}; if (screen === "bank") showBank(); } }).catch(() => {}); }
   function showBank() {
+    loadFreq();
     leave(); screen = "bank"; document.body.classList.remove("in-session");
     const items = St.data.items, all = WP.Content.items;
     const L = id => S.level(items[id]);
@@ -446,10 +450,10 @@
     root().innerHTML = '<div class="home">' +
       '<header class="hbar"><button class="icon-btn" data-act="home" aria-label="חזרה">' + U.ICON.home + '</button><div class="logo">בנק המילים</div><span class="stars">' + U.ICON.book + '<b>' + groups.all.length + '/' + all.length + '</b></span></header>' +
       '<div class="fchips">' + chip("all", "הכול") + chip("weak", "חלשות") + chip("learning", "בלמידה") + chip("solid", "יציבות") + '</div>' +
-      (list.length ? '<div class="bank">' + list.map(it => '<div class="bw"><button class="play" data-act="bsay" data-id="' + it.id + '" aria-label="השמעה">' + U.ICON.play + '</button><div class="bt"><span class="en">' + U.esc(it.en) + '</span><span class="he">' + U.esc(it.he) + '</span></div>' + tri(items[it.id]) + '</div>').join("") + '</div>'
+      (list.length ? '<div class="bank">' + list.map(it => '<div class="bw"><button class="play" data-act="bsay" data-id="' + it.id + '" aria-label="השמעה">' + U.ICON.play + '</button><div class="bt"><span class="en">' + U.esc(it.en) + '</span><span class="he">' + U.esc(it.he) + (FREQ && FREQ[it.id] ? '<em class="fq5">' + freqBand(FREQ[it.id]) + '</em>' : '') + '</span></div>' + tri(items[it.id]) + '</div>').join("") + '</div>'
         : '<div class="soon-card">' + U.ICON.book + '<div><b>עוד אין כאן מילים</b><span>מילים נכנסות לבנק ברגע שפוגשים אותן בסבב.</span></div></div>') +
       (groups.weak.length >= 3 ? '<button class="weak-btn" data-act="weak">' + U.ICON.bolt + ' לתרגל את החלשות עכשיו</button>' : '') +
-      '<p class="honest-s" style="color:var(--soft)">הנקודות: נראתה · נשלפה · יציבה 3+ ימים · יציבה 21+ ימים. לפי מה שנמדד באפליקציה.</p></div>';
+      '<p class="honest-s" style="color:var(--soft)">הסימנים: ז מזהה · ש שליפה מדווחת · ר הרכבה · ה בהקשר, לפי מה שנמדד באפליקציה. שכיחות: נמדדה בקורפוס של אנגלית מדוברת וכתובה (wordfreq, נתונים ברישיון CC BY-SA 4.0, כולל רשימות SUBTLEX של Brysbaert ועמיתיו), רק למילים בודדות, לצורת המילה בכל משמעויותיה. לביטויים לא מוצגת שכיחות, כי אין להם נתון מדוד.</p></div>';
   }
 
   /* ---------- wardrobe ---------- */

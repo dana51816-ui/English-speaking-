@@ -226,7 +226,8 @@
   function renderGap(it) {
     const ex = X.gap(it); cur.why = ex.why;
     const e = E();
-    cur.opts = X.shuffle([e.ans].concat(it.distractors.slice(0, 2).map(d => d.t)).concat(cur.think ? X.near(it, 1).map(x => x.en).filter(t => t !== e.ans).slice(0, 1) : []));
+    const capAs = t => /^[A-Z]/.test(e.ans) ? t.charAt(0).toUpperCase() + t.slice(1) : /^[a-z]/.test(e.ans) && /^[A-Z][a-z]/.test(t) && !/^I\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;   // options never give the answer away by case
+    cur.opts = X.shuffle([e.ans].concat(it.distractors.slice(0, 2).map(d => capAs(d.t))).concat(cur.think ? X.near(it, 1).map(x => capAs(x.en)).filter(t => t !== e.ans).slice(0, 1) : []));
     paint("gap",
       '<p class="prompt">איזו מילה משלימה את המשפט?</p>' +
       '<div class="ticket"><p class="gap-sent">' + U.esc(e.pre) + '<span class="slot" id="slot">' + U.esc(e.ans) + '</span>' + U.esc(e.post) + '</p></div><div id="fb"></div>',

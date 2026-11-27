@@ -1,0 +1,281 @@
+{
+ "batch": "M5.4 sentences, batch 1",
+ "rules": "Each new sentence: another situation (work / everyday / shows), another structure (question, negative, imperative, past, dialogue), same answer form as the existing gap distractors, and context that makes every distractor wrong.",
+ "skipped": { "granted": "the gap distractors are tied to 'our health' (take our health seriously / into account); a varied sentence needs new distractors first" },
+ "items": {
+  "fragile": [
+   { "s": "After the layoffs, the team's trust is {fragile}, so choose your words carefully.", "d": "business", "check": "sturdy contradicts 'choose your words carefully'; cheap does not describe trust" },
+   { "s": "In the finale, their peace deal looks so {fragile} that one wrong word could end it.", "d": "shows", "check": "sturdy contradicts 'one wrong word could end it'" }
+  ],
+  "hang": [
+   { "s": "It took me a month to {get the hang of} the new CRM, but now I use it every day.", "d": "business", "check": "get rid of contradicts 'now I use it every day'" },
+   { "s": "Skiing is scary on day one, but by day three you {get the hang of} it.", "d": "daily", "check": "'by day three' rules out get rid of / get out of" }
+  ],
+  "thrive": [
+   { "s": "Our startup {thrives} on fast feedback from real customers.", "d": "business", "check": "collapses on / complains on feedback do not fit" },
+   { "s": "Away from her strict family, the shy intern finally {thrives}: new friends, a new job, new confidence.", "d": "shows", "check": "the list after the colon rules out collapses / complains" }
+  ],
+  "behindschedule": [
+   { "s": "Sorry I'm late, the train was running twenty minutes {behind schedule}.", "d": "daily", "check": "ahead of schedule contradicts 'sorry I'm late'" },
+   { "s": "Why is the kitchen renovation always {behind schedule}? It was supposed to end in March!", "d": "daily", "check": "question + complaint rules out ahead of schedule" }
+  ],
+  "bottleneck": [
+   { "s": "On Friday evenings, the bridge into the city is a terrible {bottleneck}.", "d": "daily", "check": "a terrible milestone / shortcut does not fit traffic" },
+   { "s": "Is the real {bottleneck} the design team, or the slow approvals?", "d": "business", "check": "'slow approvals' rules out milestone / shortcut" }
+  ],
+  "drawback": [
+   { "s": "Living downtown is fun. The biggest {drawback}? The noise at 3 a.m.", "d": "daily", "check": "advantage contradicts noise at 3 a.m." },
+   { "s": "Every plan has a {drawback}; this one is just more expensive.", "d": "business", "check": "'a advantage' is ungrammatical; deadline does not fit 'more expensive'" }
+  ],
+  "feasible": [
+   { "s": "Flying to Japan for one weekend just isn't {feasible} with a 13-hour flight each way.", "d": "daily", "check": "mandatory / obvious make no sense with the flight time" },
+   { "s": "The engineers say the new feature is {feasible}, but only if we add two people.", "d": "business", "check": "'but only if we add two people' fits only feasible" }
+  ],
+  "followup": [
+   { "s": "Did anyone {follow up} with the supplier about the missing boxes?", "d": "business", "check": "give up / show up with the supplier about boxes do not fit" },
+   { "s": "I sent the landlord three emails, and I'll {follow up} with a call if he doesn't answer.", "d": "daily", "check": "show up with a call / give up with a call do not fit" }
+  ],
+  "headsup": [
+   { "s": "I got {a heads-up} from a friend that the concert was sold out.", "d": "daily", "check": "a long shot / a rain check from a friend that... do not fit" },
+   { "s": "The CEO gave us {a heads-up} that the numbers would be bad this quarter.", "d": "business", "check": "gave us a rain check that... does not fit" }
+  ],
+  "hesitant": [
+   { "s": "I'm a little {hesitant} to invest in a company I don't understand.", "d": "business", "check": "'a company I don't understand' rules out confident; furious does not fit" },
+   { "s": "Why are you so {hesitant}? You've wanted to text him all week!", "d": "daily", "check": "confident contradicts the nudge; furious does not fit 'wanted to text him'" }
+  ],
+  "leverage": [
+   { "s": "She knew how to {leverage} her network to find a job in two weeks.", "d": "business", "check": "neglect / postpone contradict finding a job fast" },
+   { "s": "How can we {leverage} AI without losing the personal touch?", "d": "business", "check": "neglect / postpone AI 'without losing the personal touch' does not fit" }
+  ],
+  "overwhelmed": [
+   { "s": "With a newborn and a move in the same month, they were completely {overwhelmed}.", "d": "daily", "check": "relieved / flattered contradict the situation" },
+   { "s": "Don't feel {overwhelmed}: we'll take the project one step at a time.", "d": "business", "check": "'one step at a time' answers overwhelmed only" }
+  ],
+  "procrastinate": [
+   { "s": "I clean my whole kitchen when I'm {procrastinating}. Funny, right?", "d": "daily", "check": "negotiating / apologizing do not explain cleaning instead" },
+   { "s": "Be honest: are you {procrastinating}, or is the task really blocked?", "d": "business", "check": "negotiating / apologizing do not contrast with 'blocked'" }
+  ],
+  "reluctant": [
+   { "s": "At first, fans were {reluctant} to accept the new lead, but he won them over.", "d": "shows", "check": "'at first... but he won them over' rules out eager" },
+   { "s": "He's {reluctant} to ask for help, even when he's clearly drowning.", "d": "daily", "check": "eager contradicts 'even when drowning'; grateful to ask does not fit" }
+  ],
+  "samepage": [
+   { "s": "Great, so we're all {on the same page}: launch on Monday, review on Friday.", "d": "business", "check": "on the fence contradicts the agreed plan; in hot water does not fit 'Great'" },
+   { "s": "The two detectives are finally {on the same page} and start working the case together.", "d": "shows", "check": "'start working together' rules out on the fence / in hot water" }
+  ],
+  "streamline": [
+   { "s": "We {streamline} our mornings by packing the kids' bags the night before.", "d": "daily", "check": "complicate contradicts preparing ahead; overlook does not fit" },
+   { "s": "Can we {streamline} the checkout so it takes two clicks instead of six?", "d": "business", "check": "'two clicks instead of six' fits only streamline" }
+  ],
+  "touchbase": [
+   { "s": "I'll {touch base} with my sister before we book the flights.", "d": "daily", "check": "break the ice / call it a day with my sister do not fit" },
+   { "s": "Can we {touch base} quickly before the client call?", "d": "business", "check": "call it a day before a call contradicts; break the ice quickly does not fit" }
+  ],
+  "turndown": [
+   { "s": "He was flattered, but he politely {turned down} the invitation to speak.", "d": "business", "check": "turned up / took over the invitation do not fit" },
+   { "s": "In episode two, she {turned down} a huge bribe from the mayor.", "d": "shows", "check": "turned up / took over a bribe do not fit" }
+  ],
+  "wrapup": [
+   { "s": "We should {wrap up} here, the café is closing in five minutes.", "d": "daily", "check": "kick off contradicts 'closing in five minutes'; mix up does not fit" },
+   { "s": "Before we {wrap up}, does anyone have a last question?", "d": "business", "check": "'a last question' rules out kick off" }
+  ],
+  "runoutof": [
+   { "s": "The printer {ran out of} paper right before the presentation.", "d": "business", "check": "ran into / ran over paper do not fit" },
+   { "s": "In the last scene, the divers almost {ran out of} oxygen in the cave.", "d": "shows", "check": "ran into / ran over oxygen do not fit" }
+  ],
+  "figureout": [
+   { "s": "Did you ever {figure out} who sent the flowers?", "d": "shows", "check": "make up / show off who sent do not fit" },
+   { "s": "We still need to {figure out} why the numbers don't match.", "d": "business", "check": "make up / show off why... do not fit" }
+  ],
+  "comeupwith": [
+   { "s": "Can you {come up with} a better excuse than 'my dog ate it'?", "d": "daily", "check": "come across / come down with an excuse do not fit" },
+   { "s": "The writers had to {come up with} a new ending after the actor quit.", "d": "shows", "check": "had to come across a new ending does not fit" }
+  ],
+  "putoff": [
+   { "s": "I've been {putting off} this phone call for a week, and now it's urgent.", "d": "business", "check": "putting on / putting away a phone call do not fit" },
+   { "s": "She keeps {putting off} the conversation about moving in together.", "d": "shows", "check": "putting on / putting away a conversation do not fit" }
+  ],
+  "agenda": [
+   { "s": "We ran out of time and only covered half the {agenda}.", "d": "business", "check": "covered half the recipe / menu do not fit a meeting" },
+   { "s": "Be careful at that party: everyone there has their own {agenda}.", "d": "shows", "check": "their own recipe / menu do not fit 'be careful'" }
+  ],
+  "brainstorm": [
+   { "s": "My friends and I {brainstorm} gift ideas in a group chat every December.", "d": "daily", "check": "brainwash / break down gift ideas do not fit" },
+   { "s": "Before writing a single line, the writers {brainstorm} for days in a room full of whiteboards.", "d": "shows", "check": "brainwash / break down for days with whiteboards do not fit" }
+  ],
+  "consensus": [
+   { "s": "The family couldn't reach a {consensus} on where to spend the holidays.", "d": "daily", "check": "reach a conflict / census does not fit" },
+   { "s": "The jury needs a {consensus}, and one juror refuses to agree.", "d": "shows", "check": "'refuses to agree' fits only consensus" }
+  ],
+  "bringup": [
+   { "s": "Why do you always {bring up} the past when we argue?", "d": "shows", "check": "bring down / bring back the past 'when we argue' do not fit" }
+  ],
+  "pointout": [
+   { "s": "My son laughed and {pointed out} that I was wearing two different shoes.", "d": "daily", "check": "laughed and left out / made up that... do not fit" },
+   { "s": "The critic {pointed out} that the movie's best scene was already in the trailer.", "d": "shows", "check": "left out / made up that... do not fit a review" }
+  ],
+  "sync": [
+   { "s": "Can the marketing and sales teams {sync} once a week?", "d": "business", "check": "sink / sneeze once a week do not fit" },
+   { "s": "We should {sync} before the call so we don't contradict each other.", "d": "business", "check": "'so we don't contradict each other' fits only sync" }
+  ],
+  "offrecord": [
+   { "s": "{Off the record}, the new manager won't last six months.", "d": "business", "check": "On the house / By the book do not introduce gossip" },
+   { "s": "{Off the record}, the detective admits he never believed the alibi.", "d": "shows", "check": "By the book contradicts a private admission" }
+  ],
+  "goover": [
+   { "s": "Can you {go over} my CV before I send it?", "d": "business", "check": "go off / go without my CV do not fit" },
+   { "s": "Let's {go over} the plan once more: you distract him, I grab the keys.", "d": "shows", "check": "go off / go without the plan do not fit" }
+  ],
+  "whatsup": [
+   { "s": "Hey guys, {what's up}? Anyone want pizza?", "d": "daily", "check": "a cheerful greeting: what's wrong does not fit the pizza offer; watch out does not fit" },
+   { "s": "I texted 'hey, {what's up}' and she replied with a photo of her new puppy.", "d": "daily", "check": "a casual opener answered with a happy photo" }
+  ],
+  "mybad": [
+   { "s": "{My bad}, I sent you the wrong file. Here's the right one.", "d": "business", "check": "My treat / Bad news do not apologize" },
+   { "s": "{My bad}! I thought this was the line for coffee.", "d": "daily", "check": "an apology for a small mistake" }
+  ],
+  "bestie": [
+   { "s": "We've been friends since we were six; she's my {bestie}.", "d": "daily", "check": "friends since six rules out landlord / boss" },
+   { "s": "My {bestie} flew in from London just to surprise me on my birthday.", "d": "daily", "check": "a surprise birthday trip points to a close friend" }
+  ],
+  "catchup": [
+   { "s": "I missed two episodes, so I need to {catch up} before Friday.", "d": "shows", "check": "give up / catch on before Friday do not follow from missing episodes" },
+   { "s": "Go ahead without me, I'll {catch up} after the call.", "d": "business", "check": "give up / catch on after the call do not fit 'go ahead without me'" }
+  ],
+  "noworries": [
+   { "s": "\"Can you send it tomorrow instead?\" \"{No worries}, tomorrow works.\"", "d": "business", "check": "No way contradicts 'tomorrow works'; No comment does not fit" },
+   { "s": "\"I spilled coffee on your notes!\" \"{No worries}, I have a copy.\"", "d": "daily", "check": "reassurance: 'I have a copy'" }
+  ],
+  "forreal": [
+   { "s": "{For real}, this is the best pizza I've had in years.", "d": "daily", "check": "For free / For sale do not add emphasis" },
+   { "s": "{For real}? He proposed after two weeks?", "d": "shows", "check": "surprised question rules out For free / For sale" }
+  ],
+  "bail": [
+   { "s": "Two people {bailed} on the team dinner, so we had extra food.", "d": "business", "check": "boiled / built on a dinner do not fit" },
+   { "s": "In the pilot, the getaway driver {bailed} and left them at the bank.", "d": "shows", "check": "boiled / built and left them do not fit" }
+  ],
+  "hitmeup": [
+   { "s": "If you ever need a ride to the airport, just {hit me up}.", "d": "daily", "check": "beat me up / back me up for a ride do not fit" },
+   { "s": "Great meeting you, {hit me up} when you're in Tel Aviv.", "d": "daily", "check": "beat me up / back me up when you're in town do not fit" }
+  ],
+  "checkin": [
+   { "s": "We can't {check in} to the hotel until three, so let's grab lunch.", "d": "daily", "check": "'check out to the hotel' is ungrammatical; cash in does not fit" },
+   { "s": "On my first day at the new office, I had to {check in} at the front desk.", "d": "business", "check": "'first day... get a badge' rules out check out / cash in" }
+  ],
+  "layover": [
+   { "s": "Is a two-hour {layover} in Frankfurt enough to change terminals?", "d": "daily", "check": "hangover / makeover do not fit changing terminals" },
+   { "s": "During a long {layover} in Dubai, the two strangers in the movie fall in love.", "d": "shows", "check": "a long hangover / makeover in Dubai do not fit" }
+  ],
+  "carryon": [
+   { "s": "My {carry-on} was too heavy, so they made me check it at the gate.", "d": "daily", "check": "souvenir / passport checked at the gate do not fit" },
+   { "s": "For a three-day business trip, I pack everything into one small {carry-on}.", "d": "business", "check": "pack everything into a souvenir / passport does not fit" }
+  ],
+  "boardingpass": [
+   { "s": "I printed my {boarding pass} at home, so I can go straight to security.", "d": "daily", "check": "printed postcard / credit card does not fit going to security" },
+   { "s": "In the opening scene, she tears up her {boarding pass} and stays in Paris.", "d": "shows", "check": "tears up a postcard / credit card and stays does not fit" }
+  ],
+  "delayed": [
+   { "s": "The launch was {delayed} until next quarter because of a bug.", "d": "business", "check": "deleted / delivered until next quarter do not fit" },
+   { "s": "My package was {delayed} again, and the tracking still says 'in transit'.", "d": "daily", "check": "delivered contradicts 'in transit'" }
+  ],
+  "jetlag": [
+   { "s": "After the flight to New York, {jet lag} hit me at 4 p.m. every day.", "d": "daily", "check": "legroom / a jet ski hitting me every day do not fit" },
+   { "s": "Never schedule an important meeting the morning after a long flight; {jet lag} is real.", "d": "business", "check": "legroom / a jet ski is real does not fit" }
+  ],
+  "aisleseat": [
+   { "s": "I always book the {aisle seat} because I get up a lot during long flights.", "d": "daily", "check": "window seat contradicts 'I get up a lot'; back seat is a car" },
+   { "s": "On business trips, he only flies if he gets the {aisle seat} and can stretch his long legs.", "d": "business", "check": "stretching his legs points to the aisle" }
+  ],
+  "missflight": [
+   { "s": "If the taxi doesn't come soon, we'll {miss our flight}.", "d": "daily", "check": "lose / skip our flight do not fit a late taxi" },
+   { "s": "\"Run!\" shouted Dad. \"We're going to {miss our flight}!\"", "d": "shows", "check": "running points to miss" }
+  ],
+  "thrilled": [
+   { "s": "The team was {thrilled} when the client signed the two-year deal.", "d": "business", "check": "terrified / bored contradict good news" },
+   { "s": "He wasn't exactly {thrilled} to work on Saturday.", "d": "daily", "check": "understatement: terrified / bored to work do not fit 'wasn't exactly'" }
+  ],
+  "frustrated": [
+   { "s": "Customers get {frustrated} when they have to repeat their problem to three agents.", "d": "business", "check": "fascinated / relieved contradict repeating a problem" },
+   { "s": "Don't get {frustrated}; nobody learns the guitar in a week.", "d": "daily", "check": "encouragement fits only frustrated" }
+  ],
+  "nervous": [
+   { "s": "Is it normal to feel {nervous} before your own wedding?", "d": "daily", "check": "generous / furious before a wedding do not fit 'is it normal'" },
+   { "s": "The actor admitted he still gets {nervous} on opening night.", "d": "shows", "check": "generous / furious on opening night do not fit 'admitted'" }
+  ],
+  "relieved": [
+   { "s": "We were {relieved} to hear the surgery went well.", "d": "daily", "check": "exhausted / jealous to hear good news do not fit" },
+   { "s": "The investors were {relieved} that the numbers were better than expected.", "d": "business", "check": "exhausted / jealous that numbers were better do not fit" }
+  ],
+  "jealous": [
+   { "s": "I'm so {jealous} of your trip to Japan! Send pictures.", "d": "daily", "check": "punctual / generous of a trip do not fit" },
+   { "s": "Was she {jealous} of her sister's success, or just tired?", "d": "shows", "check": "punctual / generous of success do not fit" }
+  ],
+  "moody": [
+   { "s": "Teenagers can be {moody}, so don't take it personally.", "d": "daily", "check": "steady contradicts 'don't take it personally'; muddy does not fit" },
+   { "s": "The new manager is {moody}: you never know which version will show up.", "d": "business", "check": "'never know which version' rules out steady" }
+  ],
+  "down": [
+   { "s": "He's been a bit {down} since his best friend moved away.", "d": "daily", "check": "upbeat contradicts losing a friend; downtown does not fit" },
+   { "s": "Feeling {down} after a rejection is normal; give it a few days.", "d": "business", "check": "upbeat contradicts 'give it a few days'" }
+  ],
+  "onedge": [
+   { "s": "The whole office was {on edge} before the layoffs were announced.", "d": "business", "check": "on board / on fire before layoffs do not fit" },
+   { "s": "That thriller kept me {on edge} until the very last minute.", "d": "shows", "check": "kept me on board / on fire does not fit a thriller" }
+  ],
+  "onsale": [
+   { "s": "I only buy this coffee when it's {on sale}; it's so expensive now.", "d": "daily", "check": "'so expensive' points to a discount, not for sale / on hold" },
+   { "s": "Our winter collection goes {on sale} next week: 30% off everything.", "d": "business", "check": "30% off points to a discount, not for sale / on hold" }
+  ],
+  "receipt": [
+   { "s": "Can I get a {receipt} for the taxi? I need it for work.", "d": "business", "check": "a recipe / reception for the taxi does not fit" },
+   { "s": "The store won't take it back without the {receipt}.", "d": "daily", "check": "returns need a receipt" }
+  ],
+  "refund": [
+   { "s": "The concert was canceled, so everyone got a full {refund}.", "d": "daily", "check": "a full refill / reward for a canceled concert do not fit" },
+   { "s": "How long does a {refund} usually take to show up on my card?", "d": "business", "check": "money back on the card fits only refund" }
+  ],
+  "afford": [
+   { "s": "We can't {afford} to lose this client.", "d": "business", "check": "can't effort / can't allow to lose are ungrammatical" },
+   { "s": "Can you {afford} to live in London on that salary?", "d": "daily", "check": "salary points to afford" }
+  ],
+  "pricey": [
+   { "s": "The hotel is a bit {pricey}, but the view is worth it.", "d": "daily", "check": "cheap contradicts 'but worth it'; spicy does not fit a hotel" },
+   { "s": "In the show, the wedding gets so {pricey} that the couple elopes instead.", "d": "shows", "check": "cheap contradicts eloping to save money; spicy does not fit" }
+  ],
+  "goodvalue": [
+   { "s": "For a family of four, the bigger pack is really {good value}.", "d": "daily", "check": "good luck / good timing do not describe a pack" },
+   { "s": "Is the premium plan {good value}, or are we paying for features nobody uses?", "d": "business", "check": "'paying for features' points to good value" }
+  ],
+  "splitbill": [
+   { "s": "On a first date, do you {split the bill} or does one person pay?", "d": "daily", "check": "break the bill / pay the price do not contrast with 'one person pays'" },
+   { "s": "After the team lunch, we always {split the bill}, even with the boss there.", "d": "business", "check": "break the bill / pay the price do not fit sharing a lunch bill" }
+  ],
+  "checkoutn": [
+   { "s": "Self-service {checkout} is faster, but it always beeps at me.", "d": "daily", "check": "self-service checkmate / workout do not fit" },
+   { "s": "In the supermarket scene, the robber waits calmly in line at the {checkout}.", "d": "shows", "check": "waiting in line at a checkmate / workout does not fit" }
+  ],
+  "hangup": [
+   { "s": "Please don't {hang up}, your call is important to us.", "d": "business", "check": "hang out / hold up on a phone line do not fit" }
+  ],
+  "holdon": [
+   { "s": "{Hold on}, did you just say the meeting is today?", "d": "business", "check": "Hold off / Go on do not stop someone in surprise" },
+   { "s": "{Hold on}, I'm putting you on speaker.", "d": "daily", "check": "a short wait on the phone" }
+  ],
+  "callback": [
+   { "s": "My battery is dying. Can I {call you back} in ten minutes?", "d": "daily", "check": "call you out / call you names in ten minutes do not fit" },
+   { "s": "Let me check with my manager and {call you back} this afternoon.", "d": "business", "check": "returning a call fits only call you back" }
+  ],
+  "pickup": [
+   { "s": "Why didn't you {pick up}? I called you five times!", "d": "daily", "check": "pick on / make up do not answer a call" },
+   { "s": "If I don't {pick up}, I'm probably in a meeting.", "d": "business", "check": "pick on / make up do not answer a call" }
+  ],
+  "voicemail": [
+   { "s": "Nobody listens to {voicemail} anymore; just text me.", "d": "daily", "check": "voice-over / vending machine do not fit 'just text me'" },
+   { "s": "His {voicemail} is full, so I couldn't even leave a message.", "d": "business", "check": "'leave a message' fits only voicemail" }
+  ],
+  "badconnection": [
+   { "s": "I'm in the elevator, so I might have a {bad connection}.", "d": "daily", "check": "bad influence / bad temper in an elevator do not fit" },
+   { "s": "Can you turn off your camera? There's a {bad connection} and your voice keeps freezing.", "d": "business", "check": "a freezing voice points to a bad connection" }
+  ]
+ }
+}
