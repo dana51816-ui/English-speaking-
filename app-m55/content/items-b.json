@@ -22,7 +22,7 @@
      "d": "business"
     },
     {
-     "s": "Thanks for {keeping me in the loop} while I was away.",
+     "s": "I'm away next week, so please {keep me in the loop}.",
      "d": "business"
     }
    ],
@@ -311,7 +311,7 @@
      "d": "daily"
     },
     {
-     "s": "We just {chilled out} at home all weekend.",
+     "s": "This weekend we just want to {chill out} at home.",
      "d": "daily"
     }
    ],

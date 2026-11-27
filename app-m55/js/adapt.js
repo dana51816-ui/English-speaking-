@@ -107,7 +107,7 @@
   };
 
   /* ---------- 6. chapter recommendation ---------- */
-  const TRACK = { c1: "business", c2: "daily", c3: "business", c4: "shows", c5: "daily", c6: "daily", c7: "business", c8: "business", c9: "daily", c10: "phrases" };
+  const TRACK = { c1: "business", c2: "daily", c3: "business", c4: "shows", c5: "daily", c6: "daily", c7: "business", c8: "business", c9: "daily", c10: "phrases", c11: "business", c12: "business", c13: "daily", c14: "daily", c15: "phrases", c16: "shows", c17: "shows" };
   A.track = ch => (WP.Content.chapters().find(c => c.id === ch) || {}).track || TRACK[ch] || "daily";
   A.recommend = function (items, t, skip) {
     t = t || now();

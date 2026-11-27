@@ -19,6 +19,13 @@
     coin:      { top: "#4F8DB5", hz: "#F6E3B8", far: "#B9B9A0", mid: "#9AA47E", near: "#6D7D58", ink: "#5C6B48", sun: [92, 26, "#FFF6DC"], kind: "market", hour: "צהריים" },
     phone:     { top: "#16264A", hz: "#6C8FB8", far: "#3E5578", mid: "#2C3F60", near: "#1E2C46", ink: "#2A3D60", moon: 1, kind: "radio", hour: "שעה כחולה" },
     chat:      { top: "#3E5568", hz: "#F2B88C", far: "#8C7A86", mid: "#6B5A66", near: "#47394A", ink: "#5A4652", sun: [214, 34, "#FFD9A8"], kind: "cafe", hour: "אחר הצהריים" },
+    podium:    { top: "#4E78A6", hz: "#E9EEF2", far: "#9AB0C4", mid: "#6F8BA6", near: "#45596E", ink: "#3E5269", sun: [118, 24, "#FFF8EC"], kind: "office", hour: "בוקר צלול" },
+    mic:       { top: "#5C4A7A", hz: "#F4C9A0", far: "#A18AA8", mid: "#7B6487", near: "#4F3E5E", ink: "#5A4870", sun: [226, 32, "#FFE0B8"], kind: "agora", hour: "אחר צהריים רך" },
+    cup:       { top: "#7AA6B8", hz: "#FBE3C4", far: "#B8B0A0", mid: "#998A78", near: "#6A5A4C", ink: "#5E4E42", sun: [132, 26, "#FFF2DC"], kind: "cafe", hour: "בוקר עם קפה" },
+    fork:      { top: "#3A2A4A", hz: "#E8956A", far: "#8E5E62", mid: "#6A434E", near: "#43283A", ink: "#5A3A46", sun: [270, 44, "#FFB98A"], kind: "market", hour: "ערב חם" },
+    quote:     { top: "#2E3A5E", hz: "#D9A0B4", far: "#7A6E92", mid: "#5A5278", near: "#3A3554", ink: "#4A4468", sun: [272, 30, "#F7D2C8"], kind: "garden", hour: "דמדומים" },
+    mask:      { top: "#0E1428", hz: "#33466E", far: "#22304F", mid: "#18223C", near: "#101729", ink: "#1E2A48", moon: 1, kind: "coast", hour: "נמל בלילה" },
+    tv:        { top: "#2A2044", hz: "#C98A9E", far: "#6E5476", mid: "#4E3A5E", near: "#33263F", ink: "#463657", moon: 1, kind: "home", hour: "ערב בבית" },
     dumbbell:  { top: "#7FB7C0", hz: "#FBE7C0", far: "#A9C7B2", mid: "#86B293", near: "#5E8F6E", ink: "#4F7D5E", sun: [120, 24, "#FFF7E0"], kind: "arena", hour: "בוקר בהיר" }
   };
   H.palette = icon => PAL[icon] || PAL.briefcase;
