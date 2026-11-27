@@ -21,13 +21,14 @@ fs.mkdirSync(OUT, { recursive: true });
   await p.goto('http://local.test/', { waitUntil: 'networkidle' }); await p.waitForTimeout(2200);
   await p.screenshot({ path: OUT + '/01-home.png' });
   const types = {}; const timings = []; let thinks = 0, builds = 0;
-  const playSession = async (tag, start) => {
+  const playSession = async (tag, start, maxQ) => {
     await p.click(start || '[data-act="go"]', { force: true });
     await p.waitForTimeout(800); // the dive transition plus the first-question tap guard
     let n = 0; const shots = {};
     for (let i = 0; i < 90; i++) {
       await p.waitForTimeout(420);
       if (await p.$('.e5')) break;
+      if (maxQ && n >= maxQ) { await p.click('.x5', { force: true }); await p.waitForTimeout(900); break; }
       n++;
       const cls = await p.$eval('#stage', e => e.className).catch(() => 'x');
       const t = (cls.match(/t-(\w+)/) || [])[1] || 'x'; types[t] = (types[t] || 0) + 1;
@@ -45,8 +46,9 @@ fs.mkdirSync(OUT, { recursive: true });
       else if (await p.$('.mt')) { const ids = await p.$$eval('.mt[data-side="en"]', es => es.map(e => e.dataset.id)); for (const id of ids) { await p.click('.mt[data-side="en"][data-id="' + id + '"]', { force: true }); await p.click('.mt[data-side="he"][data-id="' + id + '"]', { force: true }); await p.waitForTimeout(90); } }
       else if (await p.$('.hs')) { const hs = await p.$$('.hs'); for (const h of hs) { if (await p.$('[data-act="next"]')) break; await h.click({ force: true }); await p.waitForTimeout(90); } }
       if (!shots['fb' + t]) { shots['fb' + t] = 1; await p.waitForTimeout(350); await p.screenshot({ path: OUT + '/' + tag + '-' + t + '-fb.png' }); }
+      if (await p.$('.e5')) break;
       try { await p.waitForSelector('[data-act="next"]:not([disabled])', { timeout: 4000 }); }
-      catch (e) { const info = await p.evaluate(() => ({ stage: (document.getElementById('stage') || {}).className, actions: (document.getElementById('actions') || {}).innerHTML.slice(0, 300) })); await p.screenshot({ path: OUT + '/FAIL-' + tag + '-' + i + '.png' }); console.error('STUCK', JSON.stringify(info)); throw e; }
+      catch (e) { const info = await p.evaluate(() => ({ stage: (document.getElementById('stage') || {}).className, actions: ((document.getElementById('actions') || {}).innerHTML || '').slice(0, 300) })); await p.screenshot({ path: OUT + '/FAIL-' + tag + '-' + i + '.png' }); console.error('STUCK', JSON.stringify(info)); throw e; }
       await p.click('[data-act="next"]', { force: true });
     }
     await p.waitForTimeout(2200); await p.screenshot({ path: OUT + '/' + tag + '-end0.png' }); await p.waitForTimeout(3800); await p.screenshot({ path: OUT + '/' + tag + '-end.png' });
@@ -87,8 +89,24 @@ fs.mkdirSync(OUT, { recursive: true });
   await p.click('[data-act="closesheet"]', { force: true }).catch(() => {});
   let weakStarted = false;
   if (await p.$('[data-act="weak"]')) { await p.click('[data-act="weak"]', { force: true }); await p.waitForTimeout(800); weakStarted = !!(await p.$('#stage')); await p.screenshot({ path: OUT + '/11-weak.png' }); }
+  // M5.4: session length, free play, stopping keeps progress
+  if (await p.$('#stage')) { await p.click('.x5', { force: true }); await p.waitForTimeout(1200); if (await p.$('.btns5 [data-act="home"]')) { await p.click('.btns5 [data-act="home"]', { force: true }); await p.waitForTimeout(1500); } }
+  const tl0 = await p.evaluate(() => (JSON.parse(localStorage.getItem('wordplay:v1')).profile.tlog || []).length);
+  await p.click('.mode5 [data-m="free"]', { force: true }); await p.waitForTimeout(1500);
+  await p.screenshot({ path: OUT + '/12-home-free.png' });
+  const ctaFree = await p.$eval('.cta5', e => e.textContent);
+  const nFree = await playSession('s3', '.cta5', 26);
+  const endAfterStop = !!(await p.$('.e5'));
+  await p.screenshot({ path: OUT + '/13-end-free.png' });
+  const det = await p.$('.det5 summary'); if (det) { await det.click({ force: true }); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/14-end-details.png' }); }
+  const freeInfo = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('wordplay:v1')); const t = d.profile.tlog || []; return { tlog: t.length, last: t[t.length - 1], mode: d.profile.mode, snapshot: !!localStorage.getItem('wordplay:v1:pre-m54'), mh: Object.values(d.items).filter(s => s.mh).length, xs: Object.values(d.items).filter(s => s.xs).length }; });
+  if (await p.$('.btns5 [data-act="home"]')) { await p.click('.btns5 [data-act="home"]', { force: true }); await p.waitForTimeout(1500); }
+  await p.click('.mode5 [data-m="normal"]', { force: true }); await p.waitForTimeout(1200);
+  const ctaNormal = await p.$eval('.cta5', e => e.textContent);
+  await p.screenshot({ path: OUT + '/15-home-normal.png' });
+  const m54 = { tl0, nFree, ctaFree, ctaNormal, endAfterStop, freeInfo };
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   const mem = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('wordplay:v1')); const ev = Object.values(d.items).filter(s => s.ev); return { engine: d.profile.engine, withEv: ev.length, rclDays: ev.reduce((n, s) => n + s.ev.rcl.d.length, 0), asmDays: ev.reduce((n, s) => n + ((s.ev.asm && s.ev.asm.d.length) || 0), 0), mlog: d.profile.mlog, backup: !!localStorage.getItem('wordplay:v1:pre-engine2') }; });
-  console.log(JSON.stringify({ thinks, builds, mem, n1, n2, endText, built, metaAfter, metaNext, bankN, wNote, saved, chapterSheet, weakStarted, overflow, types, avgTapMs: Math.round(timings.reduce((a, b) => a + b, 0) / Math.max(1, timings.length)), errors: errs }));
+  console.log(JSON.stringify({ m54, thinks, builds, mem, n1, n2, endText, built, metaAfter, metaNext, bankN, wNote, saved, chapterSheet, weakStarted, overflow, types, avgTapMs: Math.round(timings.reduce((a, b) => a + b, 0) / Math.max(1, timings.length)), errors: errs }));
   await b.close();
 })();

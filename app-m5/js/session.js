@@ -26,10 +26,11 @@
 
   R.start = function (plan, done) {
     onEnd = done; stageEl = document.getElementById("stage"); actEl = document.getElementById("actions"); if (WP.Mem) WP.Mem.sessionBuilds = 0;
+    answeredIds = {}; chunks = 0; mode = plan.mode || "short"; R.refill = plan.mode === "free" && WP.Adapt ? (ids => WP.Adapt.refill(WP.Store.data.items, WP.Store.now(), ids)) : null;
     halfDone = false; Q = []; pos = 0; prev = null; combo = 0; best = 0; sinceMatch = 0; matches = 0; seen = []; res = {}; firstNewShown = false; startedAt = Date.now(); anyOk = false;
     stats = { ok: {}, newSeen: 0, reviewGood: 0, matchPerfect: 0, stars: 0, weak: !!plan.weak };
     const rv = plan.reviews.slice(), nw = plan.fresh.slice();
-    rv.forEach(id => res[id] = { kind: "review", firstOk: null, partial: false, learned: false, known: false });
+    rv.forEach(id => res[id] = { kind: "review", firstOk: null, partial: false, learned: false, known: false, early: !!(plan.practice && plan.practice.indexOf(id) !== -1) });
     nw.forEach(id => res[id] = { kind: "new", firstOk: null, partial: false, learned: false, known: false });
     while (rv.length || nw.length) {
       if (rv.length) Q.push({ kind: "review", id: rv.shift() });
@@ -37,10 +38,42 @@
       if (nw.length) Q.push({ kind: "intro", id: nw.shift() });
     }
     U.quip("start", "h", true, 0);
+    if (plan.practice && plan.practice.length) setTimeout(() => U.quip("תרגול חופשי: מחזק בלי לשנות את לוח החזרות.", "h", true), 2900);
+    else if (plan.beyond) { stats.beyondShown = true; setTimeout(() => U.quip("מעבר להמלצה של היום. כל מילה חדשה מוסיפה בערך " + (WP.Adapt ? WP.Adapt.costPerNew() : 3) + " חזרות בשבוע הבא.", "k", true), 2900); }
     render();
   };
   R.stop = function () { clearTimeout(autoT); stopOrb(); U.hush(); };
-  R.summary = () => ({ res: res, steps: pos, best: best, ms: Date.now() - startedAt, stats: stats });
+  /* M5.4: stopping at any moment keeps what was played: only words actually shown are graded */
+  R.endNow = function () { clearTimeout(autoT); stopOrb(); U.hush(); const sm = R.summary(); if (!Object.keys(sm.res).length) return false; onEnd(sm); return true; };
+  const shownRes = () => { const o = {}; seen.forEach(id => { if (res[id] && !(res[id].kind === "review" && res[id].firstOk === null && !answeredIds[id])) o[id] = res[id]; }); return o; };
+  R.summary = () => ({ res: shownRes(), steps: pos, best: best, ms: Date.now() - startedAt, stats: stats, chunks: chunks, mode: mode });
+  /* M5.4: a different sentence each time, unseen ones first; a sentence never met before counts as a new context */
+  function pickExample(it, s) {
+    const n = it.examples.length; if (n < 2 || !s || !s.s || s.s === "new") return X.example(it);
+    const opts = [...Array(n).keys()].filter(k => k !== s.lx), unseen = opts.filter(k => !((s.xs || 0) & (1 << k)));
+    const pool = unseen.length ? unseen : opts, k = pool[Math.floor(Math.random() * pool.length)];
+    if (WP.Adapt && WP.Adapt.seeSentence(s, k) && s.lx !== undefined) stats.ctxNew = (stats.ctxNew || 0) + 1;
+    s.lx = k; return it.examples[k];
+  }
+  /* M5.4 free play: when the queue runs out, the app adds the next chunk (reviews at risk, then new words) */
+  let chunks = 0, mode = "short", answeredIds = {};
+  function addTasks(plan) {
+    const rv = plan.reviews.filter(id => !res[id]), nw = plan.fresh.filter(id => !res[id]);
+    rv.forEach(id => res[id] = { kind: "review", firstOk: null, partial: false, learned: false, known: false, early: !!(plan.practice && plan.practice.indexOf(id) !== -1) });
+    nw.forEach(id => res[id] = { kind: "new", firstOk: null, partial: false, learned: false, known: false });
+    while (rv.length || nw.length) {
+      if (rv.length) Q.push({ kind: "review", id: rv.shift() });
+      if (rv.length && (Q.length % 3 === 1 || !nw.length)) Q.push({ kind: "review", id: rv.shift() });
+      if (nw.length) Q.push({ kind: "intro", id: nw.shift() });
+    }
+  }
+  function refill() {
+    const pl = R.refill(Object.keys(res)); if (!pl) return false;
+    const n0 = Q.length; addTasks(pl); if (Q.length === n0) return false;
+    chunks++; halfDone = false;
+    if (pl.beyond && !stats.beyondShown) { stats.beyondShown = true; setTimeout(() => U.quip("מעבר להמלצה של היום. כל מילה חדשה מוסיפה בערך " + (WP.Adapt ? WP.Adapt.costPerNew() : 3) + " חזרות בשבוע הבא.", "k", true), 300); }
+    return true;
+  }
 
   function insert(task, gap) { Q.splice(Math.min(Q.length, pos + 1 + gap), 0, task); }
   function paint(type, html, act, opts) {
@@ -77,14 +110,14 @@
 
   function render() {
     clearTimeout(autoT);
-    if (pos >= Q.length) return onEnd(R.summary());
+    if (pos >= Q.length && !(R.refill && refill())) return onEnd(R.summary());
     if (sinceMatch >= 8 && matches < 2 && seen.length >= 4 && Q[pos].kind !== "match") Q.splice(pos, 0, { kind: "match" });
     cur = Q[pos]; answered = false;
     if (!halfDone && Q.length >= 8 && pos >= Q.length / 2) { halfDone = true; setTimeout(() => { document.dispatchEvent(new CustomEvent("wp:react", { detail: "half" })); U.quip("half", "h", true, pos); }, 450); }
     if (cur.kind === "match") { cur.type = "match"; return renderMatch(); }
     const it = item(cur.id), s = st(cur.id) || {};
     cur.type = cur.kind === "intro" ? "intro" : X.choose(cur, s, prev);
-    cur.ex = cur.kind === "intro" ? it.examples[0] : X.example(it);
+    cur.ex = cur.kind === "intro" ? it.examples[0] : pickExample(it, s);
     if (seen.indexOf(cur.id) === -1) seen.push(cur.id);
     ({ intro: renderIntro, listen: renderListen, gap: renderGap, recall: renderRecall, scene: renderScene, pick: renderPick, reverse: renderReverse, build: renderBuild })[cur.type](it);
   }
@@ -283,9 +316,10 @@
         if (good && cur.claim !== true && cur.type !== "recall" && cur.type !== "build") r.recogOnly = true;
       }
       s.upd = WP.Store.now(); WP.Store.putItem(cur.id, s);
+      answeredIds[cur.id] = 1;
       if (r.firstOk === null && cur.kind !== "intro") r.firstOk = !!ok && !partial;
       if (partial) r.partial = true;
-      if (!ok) r.failed = true;
+      if (!ok) { r.failed = true; if (!r.missKind) r.missKind = cur.type === "build" ? "asm" : cur.type === "recall" ? "self" : "rec"; }
       if (cur.kind === "review") { if (ok && !partial) r.learned = true; else insert({ kind: "check", id: cur.id, stage: 2, lastType: cur.type }, 2); }
       else if (cur.kind === "check") {
         r.tries = (r.tries || 0) + 1;

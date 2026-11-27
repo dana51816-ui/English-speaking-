@@ -113,9 +113,10 @@
     const before = new Set(Object.keys(St.data.items).filter(id => St.data.items[id] && St.data.items[id].ev));
     if (WP.Mem.migrate(St.data.items)) Object.keys(St.data.items).forEach(id => { if (!before.has(id) && St.data.items[id].ev) St.putItem(id, St.data.items[id]); });
     if (!St.data.profile.engine) St.touchProfile(p => p.engine = 2);
+    if (WP.Adapt && !St.data.profile.adapt) { try { localStorage.setItem("wordplay:v1:pre-m54", JSON.stringify(St.data)); } catch (e) {} St.touchProfile(p => p.adapt = 1); }
   }
-  function currentStage(items, open) {
-    const stages = WP.Content.stages, f = St.data.profile.focus;
+  function currentStage(items, open, prefer) {
+    const stages = WP.Content.stages, f = St.data.profile.focus || prefer;
     const inFocus = f ? stages.filter(s => s.chapter === f && open.indexOf(s.id) !== -1 && !S.meets(s, items))[0] : null;
     return inFocus || stages.filter(s => open.indexOf(s.id) !== -1 && !S.meets(s, items))[0] || stages.filter(s => open.indexOf(s.id) !== -1).slice(-1)[0];
   }
@@ -126,8 +127,30 @@
       return { id: ch.id, icon: ch.icon, title: U.esc(ch.title), open: stages.some(x => x.open), fresh: stages.some(x => x.open) && seenCh.indexOf(ch.id) === -1 && ch.id !== WP.Content.chapters()[0].id, cur: !!(cur && cur.chapter === ch.id), curStage: cur && cur.chapter === ch.id ? cur.inChapter : 0, lit: stages.reduce((n, x) => n + x.lit, 0), stages };
     });
   }
+  const MODES = [["short", "5 דק'"], ["normal", "10 דק'"], ["free", "חופשי"]];
+  const andJoin = parts => parts.filter(Boolean).reduce((acc, x) => acc ? acc + " ו" + (/^\d/.test(x) ? "-" : "") + x : x, "");
+  function dayWords(plan) {
+    const d = plan.day, nf = plan.fresh.length, mins = "כ-" + plan.minutes + " דק'";
+    const fresh = nf ? (nf === 1 ? "מילה חדשה אחת" : nf + " מילים חדשות") : "";
+    if (plan.mode === "free") return { cta: "משחק חופשי", sub: "בלי הגבלת זמן · עוצרים מתי שרוצים" };
+    if (!d) return null;
+    if (!plan.reviews.length && !plan.fresh.length || d.done && !plan.reviews.length) return { cta: "היום הושלם", sub: "אפשר להמשיך לשחק בחופשי", free: true };
+    if (d.kind === "recover") return { cta: d.why === "back" ? "חוזרים בעדינות" : "יום חיזוק", sub: "קודם מה שהכי קרוב להישכח · " + mins };
+    if (d.kind === "light") return { cta: "סבב קליל", sub: andJoin([plan.reviews.length ? "חזרות" : "", fresh]) + " · " + mins };
+    if (d.kind === "challenge") return { cta: "יום של אתגר", sub: andJoin([fresh, plan.reviews.length ? "חזרות" : ""]) + " · " + mins };
+    return { cta: St.data.profile.sessions ? "להמשיך את המסע" : "לצאת לדרך", sub: andJoin([plan.reviews.length ? "חזרות" : "", fresh]) + " · " + mins };
+  }
   function greeting(plan) {
-    const p = St.data.profile;
+    const p = St.data.profile, d = plan.day;
+    if (d && p.sessions) {
+      const tail = plan.fresh.length && plan.rec && !p.focus ? " המילים החדשות היום: " + WP.Adapt.chapterNote[plan.rec.track] + "." : "";
+      if (!plan.reviews.length && !plan.fresh.length || d.done && !plan.reviews.length) return "היום הושלם. כל סבב נוסף הוא בונוס, בלי חובה.";
+      if (d.kind === "recover") return d.why === "back" ? "טוב שחזרת. מתחילים ממה שהכי קרוב להישכח, בלי מילים חדשות היום." : d.why === "succ" ? "היו כמה החלקות בימים האחרונים. היום מחזקים, וזה מה שמחזיר את הביטחון." : "היום מחזקים את מה שכבר שלך. מילים חדשות יחכו לסבב הבא.";
+      if (d.kind === "light") return (d.why === "long" ? "אתמול היה יום ארוך. היום סבב קליל." : "כמה ימים לא נפגשנו. סבב קליל כדי לחזור לקצב.") + tail;
+      if (d.kind === "challenge") return "את בכושר. היום יש מקום ליותר מילים חדשות." + tail;
+      if (!plan.reviews.length && plan.fresh.length) return "אין חזרות שמחכות. זמן מצוין למילים חדשות." + tail;
+      if (plan.reviews.length) return "קודם כמה חזרות, ואז נמשיך הלאה." + tail;
+    }
     if (!p.sessions) return "ברוכה הבאה לבמה. " + plan.fresh.length + " מילים ראשונות מחכות, כ-" + plan.minutes + " דקות.";
     if (plan.reviews.length >= 6) return plan.reviews.length + " מילים מבקשות חזרה לפני שהן נשכחות. אחריהן, חדשות.";
     if (plan.reviews.length) return "יש " + plan.reviews.length + " חזרות קצרות ו-" + plan.fresh.length + " מילים חדשות. זה הסדר הנכון.";
@@ -166,10 +189,21 @@
         U.skyline(ch.icon) + '</section>';
     }).join("");
   }
+  /* the line under the lights: what is lit, and what is waiting to be checked (never "0" right after learning) */
+  function capLine(cur, items, rcN, rgN, lit, gate) {
+    const waiting = cur.items.filter(id => items[id] && items[id].s !== "new" && !ML(items[id]).rec).length;
+    const parts = [];
+    if (rcN) parts.push('<b class="k-on">' + rcN + '</b> נשלפות');
+    if (rgN - rcN > 0) parts.push('<b class="k-dim">' + (rgN - rcN) + '</b> מזוהות');
+    if (waiting) parts.push(waiting + ' נלמדו ויידלקו כשתזהי אותן בחזרה');
+    const head = parts.length ? parts.join(" · ") + ". " : "";
+    return head + (lit >= gate ? 'השלב הבא כבר פתוח.' : 'עוד ' + (gate - lit) + ' אורות והשלב הבא נפתח.');
+  }
   function showHome() {
     leave(); screen = "home"; WP.Session.stop(); document.body.classList.remove("in-session"); lantern();
-    const now = St.now(), items = St.data.items, plan = S.plan(items, now);
-    const open = S.unlocked(items), cur = currentStage(items, open);
+    const now = St.now(), items = St.data.items, mode = St.data.profile.mode || "short", plan = S.plan(items, now, { mode });
+    const open = S.unlocked(items), cur = currentStage(items, open, plan.rec && plan.rec.chapter);
+    const dw = dayWords(plan);
     const qs = todayQuests(), weak = S.weak(items, 10), qn = qs.list.filter(x => x.done).length;
     const chs = chapterData(items, open, cur), curIndex = Math.max(0, chs.findIndex(x => x.cur)); homeCur = curIndex;
     const can = plan.reviews.length + plan.fresh.length > 0, lit = cur ? litOf(cur, items) : 0, rcN = cur ? rclOf(cur, items) : 0, rgN = cur ? recOf(cur, items) : 0;
@@ -185,8 +219,10 @@
       '<span class="kick5">' + (cur ? 'פרק ' + (curIndex + 1) + ' · ' + U.esc(cur.chapterTitle) + ' · שלב ' + (cur.inChapter + 1) + ' מתוך 3' : 'המסע') + '</span>' +
       '<h2 class="h5t">' + (cur ? U.esc(cur.title) : 'הכול מוכן') + '</h2>' +
       (cur ? '<div class="lights5" aria-label="' + rcN + ' שולפת ו-' + rgN + ' מזהה מתוך 8">' + cur.items.map((id, i) => '<i class="' + (i < rcN ? "on" : i < rgN ? "dim" : "") + (i === gate - 1 ? " gate" : "") + '"></i>').join("") + '</div>' +
-        '<span class="cap5"><b class="k-on">' + rcN + '</b> שולפת או מרכיבה · <b class="k-dim">' + rgN + '</b> מזהה מתוך 8. ' + (lit >= gate ? 'השלב הבא כבר פתוח.' : 'עוד ' + (gate - lit) + ' מזוהות והשלב הבא נפתח.') + '</span>' : '') +
-      '<button class="cta5" data-act="go"' + (can ? '' : ' disabled') + '><span>' + (can ? (St.data.profile.sessions ? 'להמשיך את המסע' : 'לצאת לדרך') + '<small>' + meta + ' · כ-' + plan.minutes + ' דק\'</small>' : 'הכול מעודכן<small>מחר יחכו חזרות חדשות</small>') + '</span><span class="go5">' + ARROW + '</span></button>' +
+        '<span class="cap5">' + capLine(cur, items, rcN, rgN, lit, gate) + '</span>' : '') +
+      (WP.Adapt ? '<div class="mode5" role="radiogroup" aria-label="אורך הסבב">' + MODES.map(([m, t]) => '<button role="radio" aria-checked="' + (m === mode) + '" class="' + (m === mode ? "on" : "") + '" data-act="mode" data-m="' + m + '">' + t + '</button>').join("") + '</div>' : '') +
+      (dw ? '<button class="cta5" data-act="' + (dw.free ? "free" : "go") + '"><span>' + dw.cta + '<small>' + dw.sub + '</small></span><span class="go5">' + ARROW + '</span></button>'
+        : '<button class="cta5" data-act="go"' + (can ? '' : ' disabled') + '><span>' + (can ? (St.data.profile.sessions ? 'להמשיך את המסע' : 'לצאת לדרך') + '<small>' + meta + ' · כ-' + plan.minutes + ' דק\'</small>' : 'הכול מעודכן<small>מחר יחכו חזרות חדשות</small>') + '</span><span class="go5">' + ARROW + '</span></button>') +
       '<nav class="links5"><button data-act="bank">בנק המילים <b>' + bankN + '</b></button><button data-act="quests">משימות <b>' + qn + '/3</b></button>' +
       '<button data-act="progress">התקדמות</button>' + (weak.length >= 3 ? '<button data-act="weak">חיזוק <b>' + weak.length + '</b></button>' : '') + '</nav>' +
       '</section></div>';
@@ -252,19 +288,22 @@
       (ss.isOpen ? '<p class="peek-sub">' + ss.pct + '% נשלפו · ' + ss.strong + ' יציבות</p>' : '<p class="peek-sub">השלב נפתח כש-60% מהשלב הקודם נשלפו. אפשר כבר להציץ.</p>') +
       '<div class="peek-list">' + s.items.map(id => { const it = WP.Content.byId[id], seen = S.level(items[id]) >= 1; return '<div class="pw' + (seen ? "" : " hid") + '"><span class="en">' + U.esc(it.en) + '</span><span class="he">' + (seen ? U.esc(it.he) : "עוד לא נפגשתן") + '</span>' + dots(id) + '</div>'; }).join("") + '</div>' +
       '<p class="honest-s">הסימנים לכל מילה: ז מזהה · ש שליפה מדווחת · ר הרכבה · ה בהקשר. לפי מה שנמדד באפליקציה.</p>' +
-      (ss.isOpen && St.data.profile.focus !== s.chapter ? '<button class="cta5 small" data-act="focus" data-ch="' + s.chapter + '"><span>מילים חדשות מהפרק הזה<small>החזרות ממשיכות מכל הפרקים</small></span><span class="go5">' + ARROW + '</span></button>' : ''
+      (ss.isOpen && St.data.profile.focus !== s.chapter ? '<button class="cta5 small" data-act="focus" data-ch="' + s.chapter + '"><span>מילים חדשות מהפרק הזה<small>במקום ההמלצה האוטומטית · החזרות ממשיכות מכל הפרקים</small></span><span class="go5">' + ARROW + '</span></button>'
+        : St.data.profile.focus === s.chapter ? '<button class="ghost5 wide" data-act="focusoff">לחזור להמלצה האוטומטית</button>' : ''
       ) +
       '</div>';
     document.body.appendChild(sheet);
   }
 
   /* ---------- session ---------- */
-  function startSession(extra, weak) {
-    const plan = S.plan(St.data.items, St.now(), { extraNew: extra, weak: weak });
+  function startSession(extra, weak, mode) {
+    mode = mode || St.data.profile.mode || "short";
+    const plan = S.plan(St.data.items, St.now(), { extraNew: extra, weak: weak, mode: mode });
+    plan.mode = weak ? "short" : mode;
     if (!plan.reviews.length && !plan.fresh.length) { showHome(); return; }
     leave();
     lantern();
-    before = { mc: WP.Mem ? WP.Mem.counts(St.data.items) : null, ml: Object.fromEntries(Object.keys(St.data.items).map(id => [id, ML(St.data.items[id])])), lv: Object.fromEntries(Object.keys(St.data.items).map(id => [id, S.level(St.data.items[id])])), counts: S.counts(St.data.items), open: S.unlocked(St.data.items).length, fr: Object.fromEntries(WP.Content.stages.map(s => [s.id, fracOf(s, St.data.items)])), done: Object.fromEntries(WP.Content.stages.map(s => [s.id, S.meets(s, St.data.items)])) };
+    before = { st: {}, mc: WP.Mem ? WP.Mem.counts(St.data.items) : null, ml: Object.fromEntries(Object.keys(St.data.items).map(id => [id, ML(St.data.items[id])])), lv: Object.fromEntries(Object.keys(St.data.items).map(id => [id, S.level(St.data.items[id])])), counts: S.counts(St.data.items), open: S.unlocked(St.data.items).length, fr: Object.fromEntries(WP.Content.stages.map(s => [s.id, fracOf(s, St.data.items)])), done: Object.fromEntries(WP.Content.stages.map(s => [s.id, S.meets(s, St.data.items)])) };
     screen = "session";
     const open0 = S.unlocked(St.data.items), bandStage = currentStage(St.data.items, open0) || WP.Content.stages[0];
     const bch = WP.Content.chapters().find(c => c.id === bandStage.chapter) || {};
@@ -288,7 +327,9 @@
       let result;
       if (r.kind === "new") { result = r.learned ? "learned" : "notyet"; if (r.firstOk === false) firstMiss++; }
       else { if (r.firstOk === null) continue; result = r.failed ? "fail" : r.partial ? "partial" : (WP.Mem && !r.recalled && !r.assembled && !ML(prev).rcl && !ML(prev).asm) ? "recog" : "good"; if (r.firstOk === false) firstMiss++; if ((result === "good" || result === "recog") && prev && prev.ivl >= 1) comeback = true; }
-      St.putItem(id, S.grade(Object.assign(S.fresh(), prev || {}), result, now));
+      if (r.early && !r.failed) continue;   // free practice: a correct early answer does not move the schedule
+      if (prev) before.st[id] = JSON.parse(JSON.stringify(prev));
+      St.putItem(id, S.grade(Object.assign(S.fresh(), prev || {}), result, now, { kind: r.missKind }));
     }
     const after = S.counts(items), openNow = S.unlocked(items);
     const unlockedStage = openNow.length > before.open;
@@ -302,6 +343,7 @@
     St.touchProfile(p => {
       p.quests = qs; p.stars = (p.stars || 0) + starsGain;
       p.sessions = (p.sessions || 0) + 1;
+      if (WP.Adapt) { const rvs = Object.values(sum.res).filter(r => r.kind === "review" && r.firstOk !== null); WP.Adapt.log(p, { t: now, ms: Math.min(sum.ms, 3600000), n: sum.steps, rv: rvs.length, ok: rvs.filter(r => r.firstOk === true).length, nw: Object.values(sum.res).filter(r => r.kind === "new").length, mode: sum.mode || "short" }); }
       const k = St.dayKey(now); p.days[k] = (p.days[k] || 0) + Object.keys(sum.res).length;
       const award = id => { if (!p.ach[id]) { p.ach[id] = now; got.push(id); } };
       award("first");
@@ -329,8 +371,8 @@
     const nw = ids.filter(id => res[id].kind === "new"), rv = ids.filter(id => res[id].kind === "review");
     const learned = nw.filter(id => res[id].learned), shaky = nw.filter(id => !res[id].learned);
     const kept = rv.filter(id => res[id].firstOk === true), slipped = rv.filter(id => res[id].firstOk !== true);
-    const tomorrow = S.forecast(items, St.now(), 26);
-    const nextPlan = S.plan(items, St.now(), { extraNew: true });
+    const nextPlan = S.plan(items, St.now(), { mode: St.data.profile.mode || "short" });
+    const gains = WP.Adapt ? WP.Adapt.gains(before.st || {}, items) : { stronger: [], back: [] }, ctxNew = sum.stats.ctxNew || 0;
     const newStage = unlockedStage ? WP.Content.stages.find(s => s.id === openNow[openNow.length - 1]) : null;
     let best = null;
     WP.Content.stages.forEach(s => { const f = fracOf(s, items), d = f - (before.fr[s.id] || 0); if (d > 0 && (!best || d > best.d)) best = { s, d }; });
@@ -339,12 +381,25 @@
     const mc = WP.Mem ? WP.Mem.counts(items) : null, mb = before.mc || mc;
     const claims = ids.filter(id => res[id].recalled || res[id].claimMiss), recalledN = ids.filter(id => res[id].recalled).length;
     const nowDone = S.meets(stg, items), wasDone = before.done[stg.id];
+    const builds = ids.filter(id => res[id].assembled).length;
     const ch = WP.Content.chapters().find(c => c.id === stg.chapter);
     const chd = chapterData(items, S.unlocked(items), stg).find(x => x.id === stg.chapter);
     const gain = litNow - litBefore, tier = newStage ? 4 : !wasDone && nowDone ? 3 : gain >= 4 ? 2 : gain > 0 ? 1 : 0;
-    const head = ["סבב הושלם", "האורות מתרבים", "העמק מאיר", "שלב הושלם", "נפתחה דרך חדשה"][tier];
+    const head = tier === 0 && gains.stronger.length ? "הזיכרון התחזק" : tier === 0 && gains.back.length ? "מילים חזרו" : ["סבב הושלם", "האורות מתרבים", "העמק מאיר", "שלב הושלם", "נפתחה דרך חדשה"][tier];
+    // the day's measured gains, most meaningful first, at most four
+    const facts = [
+      [gains.stronger.length, gains.stronger.length === 1 ? "התחזקה לשבוע+" : "התחזקו לשבוע+"],
+      [gains.back.length, gains.back.length === 1 ? "חזרה אחרי החלקה" : "חזרו אחרי החלקה"],
+      [learned.length, learned.length === 1 ? "מילה חדשה" : "מילים חדשות"],
+      [ctxNew, ctxNew === 1 ? "משפט חדש" : "משפטים חדשים"],
+      [builds, builds === 1 ? "ביטוי נבנה" : "ביטויים נבנו"],
+      [kept.length, "חזרות נשמרו"]
+    ].filter(f => f[0] > 0).slice(0, 4);
+    const nx = nextPlan.reviews.length ? { act: "more", t: "עוד סבב", s: "חזרות שמחכות · כ-" + nextPlan.minutes + " דק'" }
+      : nextPlan.fresh.length ? { act: "more", t: "עוד סבב", s: nextPlan.fresh.length + " מילים חדשות" }
+      : { act: "free", t: "משחק חופשי", s: "כל סבב מעכשיו הוא בונוס" };
     const lvN = L => (L.rec ? 1 : 0) + (L.rcl ? 1 : 0) + (L.asm ? 1 : 0) + (L.ctx ? 1 : 0);
-    const builds = ids.filter(id => res[id].assembled).length;
+
     const up = Object.keys(sum.res).filter(id => lvN(ML(items[id])) > lvN(before.ml[id] || {})).sort((x, y) => lvN(ML(items[y])) - lvN(ML(items[x])));
     const dots = id => tri(items[id]);
     const openAfter = S.unlocked(items), nxt = currentStage(items, openAfter);
@@ -360,18 +415,17 @@
       '<div id="quip" class="quip q5 fin"></div>' +
       '<section class="sheet5 end5">' +
       '<span class="kick5">' + head + '</span><h2 class="h5t">' + U.esc(stg.title) + '</h2><p class="lead5">' + line + '</p>' +
-      '<div class="cols5"><div class="learn5"><span class="ch5">מה למדת</span>' +
-      (mc ? '<div class="know5">' + LV.map(([k, , t]) => '<div><b>' + mc[k] + '</b><span>' + t + '</span><em>' + (mc[k] - (mb[k] || 0) > 0 ? '+' + (mc[k] - (mb[k] || 0)) : '·') + '</em></div>').join("") + '</div>' : '') +
-      '<span class="sm5">' + learned.length + '/' + nw.length + ' חדשות נקלטו · ' + kept.length + '/' + rv.length + ' חזרות נשמרו' + (claims.length ? ' · ' + recalledN + '/' + claims.length + ' שליפות מדווחות אומתו' : '') + (builds ? ' · ' + builds + ' ביטויים נבנו' : '') + ' · נמדד</span>' +
-      (up.length ? '<span class="ch5 sm">התחזקו בסבב</span><div class="up5">' + up.slice(0, 6).map((id, k) => '<span style="animation-delay:' + (1.4 + k * .12).toFixed(2) + 's"><bdi class="en">' + U.esc(WP.Content.byId[id].en) + '</bdi>' + dots(id) + '</span>').join("") + '</div>' : '') +
-      ((shaky.length + slipped.length) ? '<div class="wl5">' + wl(shaky, "sh") + wl(slipped, "sh") + '</div>' : '') + '</div>' +
-      '<div class="vr5"></div><div class="game5"><span class="ch5">מה הרווחת</span><b id="gcount">+0</b><span>כוכבים</span>' +
-      (sum.qDone.length ? '<small>' + sum.qDone.map(q => U.esc(q.t)).join(" · ") + (sum.bonus ? " · בונוס" : "") + '</small>' : '') +
-      (got.length ? '<small class="ach5">' + got.map(id => ACHMAP[id].t).join(" · ") + '</small>' : '') + '</div></div>' +
+      (facts.length ? '<div class="gain5">' + facts.map((f, k) => '<div style="animation-delay:' + (1.3 + k * .14).toFixed(2) + 's"><b>' + f[0] + '</b><span>' + f[1] + '</span></div>').join("") + '</div>' : '') +
+      (up.length ? '<div class="up5">' + up.slice(0, 5).map((id, k) => '<span style="animation-delay:' + (1.9 + k * .12).toFixed(2) + 's"><bdi class="en">' + U.esc(WP.Content.byId[id].en) + '</bdi>' + dots(id) + '</span>').join("") + '</div>' : '') +
+      '<div class="rw5"><span class="pill5 lt">' + U.ICON.star + '<b id="gcount">+0</b></span>' + (got.length ? '<span class="ach5">' + got.map(id => ACHMAP[id].t).join(" · ") + '</span>' : sum.qDone.length ? '<span class="ach5">' + sum.qDone.map(q => U.esc(q.t)).join(" · ") + (sum.bonus ? " · בונוס" : "") + '</span>' : '') + '</div>' +
       (newStage ? '<div class="unl5">נפתח: <b>' + U.esc(newStage.chapterTitle) + ' · ' + U.esc(newStage.title) + '</b></div>' : '') +
-      (teaser ? '<div class="next5"><span class="ch5">מה הלאה</span><b>' + teaser + '</b></div>' : '') +
-      '<p class="note5">' + ((shaky.length + slipped.length) ? 'בכתום: מילים שיחזרו בקרוב. ' : '') + 'ב-26 השעות הקרובות יחכו ' + tomorrow + ' חזרות.</p>' +
-      '<div class="btns5"><button class="ghost5" data-act="home">למסע</button><button class="cta5 small" data-act="more"' + (nextPlan.reviews.length + nextPlan.fresh.length ? '' : ' disabled') + '><span>' + 'עוד סבב' + (nextPlan.fresh.length ? '<small>' + nextPlan.fresh.length + ' מילים חדשות</small>' : '') + '</span><span class="go5">' + ARROW + '</span></button></div>' +
+      '<details class="det5"><summary>פירוט הסבב</summary>' +
+        (mc ? '<div class="know5">' + LV.map(([k, , t]) => '<div><b>' + mc[k] + '</b><span>' + t + '</span><em>' + (mc[k] - (mb[k] || 0) > 0 ? '+' + (mc[k] - (mb[k] || 0)) : '·') + '</em></div>').join("") + '</div>' : '') +
+        '<span class="sm5">' + learned.length + '/' + nw.length + ' חדשות נקלטו · ' + kept.length + '/' + rv.length + ' חזרות נשמרו בניסיון ראשון' + (claims.length ? ' · ' + recalledN + '/' + claims.length + ' שליפות מדווחות אומתו' : '') + (builds ? ' · ' + builds + ' ביטויים נבנו' : '') + (ctxNew ? ' · ' + ctxNew + ' משפטים שלא ראית קודם' : '') + '. הכול נמדד באפליקציה. "התחזקו" = המרווח עבר שבוע או שלושה שבועות.</span>' +
+        ((shaky.length + slipped.length) ? '<span class="sm5">יחזרו בקרוב:</span><div class="wl5">' + wl(shaky, "sh") + wl(slipped, "sh") + '</div>' : '') +
+        (teaser ? '<span class="sm5">' + teaser + '</span>' : '') +
+      '</details>' +
+      '<div class="btns5"><button class="ghost5" data-act="home">למסע</button><button class="cta5 small" data-act="' + nx.act + '"><span>' + nx.t + '<small>' + nx.s + '</small></span><span class="go5">' + ARROW + '</span></button></div>' +
       '</section></div>';
     if (WP.Horizons && ch) { try { world = WP.Horizons.finale(document.getElementById("world"), { icon: ch.icon, stages: chd.stages, focus: stg.inChapter, from: litBefore, to: litNow, done: !wasDone && nowDone, tier, reveal }); } catch (e) { console.error(e); } }
     const gc = document.getElementById("gcount"), es = document.querySelector("#estars b"), base = (St.data.profile.stars || 0) - sum.starsGain;
@@ -468,7 +522,11 @@
     if (!b) { if (e.target.id === "sheet") closeSheet(); return; }
     const a = b.dataset.act;
     if (a === "go") { U.tone("tap"); dive(() => startSession(false)); }
-    else if (a === "more") startSession(true);
+    else if (a === "more") startSession(false);
+    else if (a === "free") { U.tone("tap"); if (screen === "home") dive(() => startSession(false, false, "free")); else startSession(false, false, "free"); }
+    else if (a === "mode") { St.touchProfile(p => p.mode = b.dataset.m); U.tone("tap"); showHome(); }
+    else if (a === "focusoff") { St.touchProfile(p => p.focus = null); closeSheet(); toast("מילים חדשות יגיעו שוב לפי ההמלצה האוטומטית."); showHome(); }
+    else if (a === "home" && screen === "session" && WP.Session.endNow && WP.Session.endNow()) {}
     else if (a === "home") showHome();
     else if (a === "settings") showSettings();
         else if (a === "peek") showPeek(b.dataset.stage);

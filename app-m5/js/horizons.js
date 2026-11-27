@@ -251,6 +251,11 @@
     const mg = host.querySelector(".hz-margo");
     if (mg) mg.addEventListener("click", () => { const r = mg.querySelector(".margo"); WP.UI.pose(r, ["wave", "proud", "think"][Math.floor(Math.random() * 3)], ["h", "k", "t"][Math.floor(Math.random() * 3)]); if (o.onMargo) o.onMargo(); setTimeout(() => WP.UI.pose(r, "idle", "n"), 1800); });
     apply();
+    // M5.4: Margo's line sits right above her head, clear of the chapter names
+    const say = host.querySelector(".hz-say");
+    if (say && mg) requestAnimationFrame(() => { const hr = host.getBoundingClientRect(), mr = mg.getBoundingClientRect(), w = say.offsetWidth, h = say.offsetHeight;
+      const x = Math.max(16, Math.min(hr.width - w - 16, mr.left - hr.left + mr.width / 2 - w / 2)), y = Math.max(64, mr.top - hr.top - h - 6);
+      say.style.left = x + "px"; say.style.top = y + "px"; say.style.bottom = "auto"; say.style.borderRadius = (mr.left - hr.left + mr.width / 2 < x + w / 2 ? "14px 14px 14px 4px" : "14px 14px 4px 14px"); });
     // Margo greets once the world is in place
     if (mg && !calm()) setTimeout(() => WP.UI.pose(mg.querySelector(".margo"), "wave", "h"), 700), setTimeout(() => WP.UI.pose(mg.querySelector(".margo"), "idle", "n"), 2600);
     return { focus(i) { want = Math.max(0, Math.min(MAX, i * SP)); kick(); }, dispose() { cancelAnimationFrame(raf); mt.remove(); bd.remove(); } };
