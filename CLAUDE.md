@@ -11,7 +11,7 @@
 
 ## שלב נוכחי ותהליך
 
-פיתוח: M4 בקישור הראשי. בקישור הבדיקה M5.4 (מעל M5.3): למידה מותאמת (`app-m5/js/adapt.js`), אורכי סבב, 136 משפטים, שכיחות למילים בודדות. דוח: `docs/plans/m5.4-report.html`. בדיקות: `node tools/test-adapt.js`, `node tools/test-memory.js`, `node tools/sim-m54.js <progress.json>`, `node tools/e2e-m5.js app-m5 app <out> <three.js> <w> <h> <seed>`. הרחבה ל-1,000 אחר כך. סימולציית תור: `node tools/sim-queue.js <progress.json>`. סימולציית גיוון: `node tools/sim-variety.js <progress.json>`. הקוד ב-`app/`, התוכן ב-`app/content/`, בדיקת תוכן: `node tools/validate-content.js`, בדיקה מקצה לקצה: `tools/e2e-m4.js`. גיבויים: `prototypes/` (קוד) ו-`backups/` (נתוני התקדמות).
+פיתוח: M4 בקישור הראשי. M5.5 (עולם מצויר, 3 משחקים חדשים, 408 פריטים, יומן מסע) ב-`app-m55`, בקישור בדיקה נפרד: https://claude.ai/artifact/FEGjJKoeWqtLPcgDJyPLkj. דוח: `docs/plans/m5.5-report.html`. M5.4 ב-`app-m5`. בדיקות: `node tools/test-adapt.js`, `node tools/test-memory.js`, `node tools/test-games.js`, `node tools/validate-content.js app-m55/content`, `node tools/e2e-m5.js app-m55 app <out> <three.js> <w> <h> <seed>`, `node tools/qa-m55.js app-m55 app <seed>`, `node tools/sim-m54.js <progress.json>`.
 
 סדר השלבים: Discovery ← PRD ← Creative Direction ← Technical Architecture ← Development.
 

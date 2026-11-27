@@ -164,6 +164,11 @@
     // small discoveries that only appear once a stage has really been learned
     if (stages[0] && stages[0].done) front += '<g class="cat"><path d="M' + (cx + 104) + ' ' + (base - 2) + ' q2 -9 7 -9 l2 -4 l2 4 q5 0 6 9z" fill="#2A211D"/><path class="tail" style="transform-origin:' + (cx + 119) + 'px ' + (base - 3) + 'px" d="M' + (cx + 119) + ' ' + (base - 3) + ' q8 -2 7 -10" stroke="#2A211D" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
     if (stages[1] && stages[1].done) front += '<g class="kite" style="transform-origin:' + (cx - 30) + 'px ' + (base - 140) + 'px"><path d="M' + (cx - 30) + ' ' + (base - 150) + ' l9 10 l-9 12 l-9 -12z" fill="#E8B44C"/><path d="M' + (cx - 30) + ' ' + (base - 128) + ' q10 30 30 60" stroke="#F6EEDF" stroke-opacity=".6" fill="none"/></g>';
+    // M5.5 discoveries: a character, a hidden object and evening lights, each earned by measured knowledge
+    const dsc = o.disc;
+    if (dsc && dsc.glow) { let b = '<path d="M' + (cx + 150) + ' ' + (base - 96) + ' Q' + cx + ' ' + (base - 62) + ' ' + (cx - 150) + ' ' + (base - 92) + '" stroke="#2A211D" stroke-opacity=".45" fill="none"/>'; for (let k = 0; k < 16; k++) { const t = k / 15, x = cx + 150 - 300 * t, y = base - 96 + (1 - Math.pow(2 * t - 1, 2)) * 32 + 4 * t; b += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#FFD99A" opacity=".22"/><circle class="sig-pulse" style="animation-delay:' + (-k * .27).toFixed(2) + 's" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.9" fill="#FFE9B8"/>'; } front += '<g class="disc-glow">' + b + '</g>'; }
+    if (dsc && dsc.find && WP.Discover) { const ox = cx - 132, oy = base + 2; front += '<g class="disc-find"><circle cx="' + (ox + 7) + '" cy="' + (oy - 7) + '" r="11" fill="#FFE3A6" opacity=".3"/>' + WP.Discover.objSVG(dsc.obj).replace('<svg ', '<svg x="' + (ox - 3) + '" y="' + (oy - 17) + '" width="20" height="20" ') + '</g>'; }
+    if (dsc && dsc.meet && WP.UI.person) { front += '<g class="disc-meet">' + WP.UI.person(dsc.who, "h").replace('<svg ', '<svg x="' + (cx + 118) + '" y="' + (base - 34) + '" width="34" height="34" ') + '</g>'; }
     front += signature(p.kind, cx, base, stages);
     const tot = stages.reduce((n, x) => n + (x.lit || 0), 0);
     if (stages.some(x => x.open)) front += roadLamps(cx, base, tot / (stages.length * 8));
@@ -231,7 +236,7 @@
     function mainLayer(lw) {
       let back = "", front = "", labels = "";
       o.chapters.forEach((c, i) => {
-        const cx = cxOf(lw, i, 1), v = valley(c.icon, cx, base, c.stages, {});
+        const cx = cxOf(lw, i, 1), v = valley(c.icon, cx, base, c.stages, { disc: c.disc });
         back += '<g class="vg" data-v="' + i + '">' + v.back + '</g>'; front += '<g class="vg" data-v="' + i + '">' + v.front + '</g>';
         labels += '<div class="hz-pin' + (c.open ? "" : " lock") + (c.cur ? " cur" : "") + (c.fresh ? " fresh" : "") + '" style="left:' + cx + 'px;top:' + Math.max(104, base - 300) + 'px"><b>' + c.title + '</b><span>' + (c.open ? H.palette(c.icon).hour + " · " + c.lit + "/" + (c.stages.length * 8) + " אורות" : "שביל מוביל לכאן · " + H.palette(c.icon).hour) + '</span>' + (c.fresh ? '<em>חדש</em>' : '') + '</div>';
         if (!c.open) front += '<g class="fog" data-fog="' + i + '"><ellipse cx="' + cx + '" cy="' + (base - 40) + '" rx="190" ry="120" fill="url(#fogg)"/></g>';
@@ -246,7 +251,7 @@
     host.innerHTML = html + (PAINT ? '<canvas class="hz-front" aria-hidden="true"></canvas><div class="hz-grain"></div><div class="hz-vig"></div>' : '') + (o.greet ? '<div class="hz-say">' + o.greet + '</div>' : '');
     const mt = PAINT ? null : motes(host, 16, false), bd = PAINT ? null : birds(host);
     let atmos = null, front = null;
-    if (PAINT) { WP.Paint.grain(); atmos = WP.Paint.Atmos(host.querySelector(".hz-atmos"), { W, H: Ht, base, SP, icons: o.chapters.map(c => c.icon), p: Math.max(0, o.curIndex) * SP }); front = WP.Paint.Front(host.querySelector(".hz-front"), { W, H: Ht }); atmos.start(); front.start(); }
+    if (PAINT) { WP.Paint.grain(); atmos = WP.Paint.Atmos(host.querySelector(".hz-atmos"), { W, H: Ht, base, SP, icons: o.chapters.map(c => c.icon), p: Math.max(0, o.curIndex) * SP }); front = WP.Paint.Front(host.querySelector(".hz-front"), { W, H: Ht }); host.querySelector(".hz-front").style.height = Ht + "px"; atmos.start(); front.start(); }
     const lays = [...host.querySelectorAll(".hz-lay")], skies = [...host.querySelectorAll(".hz-skyw")], vgs = [...host.querySelectorAll(".vg")];
     let p = Math.max(0, o.curIndex) * SP, want = p, drag = null, raf = 0, vel = 0;
     const apply = () => {
@@ -270,7 +275,15 @@
     };
     pan.addEventListener("pointerup", up); pan.addEventListener("pointercancel", () => { drag = null; });
     const mg = host.querySelector(".hz-margo");
-    if (mg) mg.addEventListener("click", () => { const r = mg.querySelector(".margo"); WP.UI.pose(r, ["wave", "proud", "think"][Math.floor(Math.random() * 3)], ["h", "k", "t"][Math.floor(Math.random() * 3)]); if (o.onMargo) o.onMargo(); setTimeout(() => WP.UI.pose(r, "idle", "n"), 1800); });
+    if (mg) mg.addEventListener("click", () => { const r = mg.querySelector(".margo"); WP.UI.pose(r, ["wave", "proud", "think"][Math.floor(Math.random() * 3)], ["h", "k", "t"][Math.floor(Math.random() * 3)]); sayNear(WP.UI.line("homeTap")); setTimeout(() => WP.UI.pose(r, "idle", "n"), 1800); });
+    // M5.5: Margo lives in the valley: a small gesture now and then, never a speech
+    const idleT = (mg && !calm()) ? setInterval(() => { if (document.hidden || drag) return; const r = mg.querySelector(".margo"); const g = [["point", "k"], ["think", "t"], ["proud", "h"], ["wave", "h"]][Math.floor(Math.random() * 4)]; WP.UI.pose(r, g[0], g[1]); setTimeout(() => WP.UI.pose(r, "idle", "n"), 1500); }, 11000) : 0;
+    function sayNear(text) {
+      let b = host.querySelector(".hz-say"); if (!b) { b = document.createElement("div"); b.className = "hz-say"; host.appendChild(b); }
+      b.textContent = text; b.style.animation = "none"; void b.offsetWidth; b.style.animation = "";
+      const hr = host.getBoundingClientRect(), mr = mg.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight;
+      b.style.left = Math.max(16, Math.min(hr.width - w - 16, mr.left - hr.left + mr.width / 2 - w / 2)) + "px"; b.style.top = Math.max(64, mr.top - hr.top - h - 6) + "px"; b.style.bottom = "auto";
+    }
     apply();
     // M5.4: Margo's line sits right above her head, clear of the chapter names
     const say = host.querySelector(".hz-say");
@@ -279,7 +292,7 @@
       say.style.left = x + "px"; say.style.top = y + "px"; say.style.bottom = "auto"; say.style.borderRadius = (mr.left - hr.left + mr.width / 2 < x + w / 2 ? "14px 14px 14px 4px" : "14px 14px 4px 14px"); });
     // Margo greets once the world is in place
     if (mg && !calm()) setTimeout(() => WP.UI.pose(mg.querySelector(".margo"), "wave", "h"), 700), setTimeout(() => WP.UI.pose(mg.querySelector(".margo"), "idle", "n"), 2600);
-    return { focus(i) { want = Math.max(0, Math.min(MAX, i * SP)); kick(); }, dispose() { cancelAnimationFrame(raf); if (mt) mt.remove(); if (bd) bd.remove(); if (atmos) atmos.dispose(); if (front) front.dispose(); } };
+    return { focus(i) { want = Math.max(0, Math.min(MAX, i * SP)); kick(); }, dispose() { cancelAnimationFrame(raf); clearInterval(idleT); if (mt) mt.remove(); if (bd) bd.remove(); if (atmos) atmos.dispose(); if (front) front.dispose(); } };
   };
 
   /* ---------- session band: the valley of the stage being played ---------- */

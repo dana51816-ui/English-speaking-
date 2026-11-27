@@ -1,0 +1,208 @@
+<title>WORDPLAY M5.5 Launch Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap">
+<style>
+/* Layout: one reading column. Summary numbers, then the proposed chapters with level split and sample words, then the quality gate. */
+:root{--bg:#F3EADB;--fg:#2A211D;--muted:#5E4F46;--line:#DCCDB4;--panel:#FBF5EA;--terra:#B4532F;--ochre:#D99A4B;--sage:#5F8A68;--f:"Assistant",system-ui,sans-serif;--fh:"Frank Ruhl Libre",Georgia,serif;--fe:"Fraunces",Georgia,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1B1715;--fg:#F1E9DC;--muted:#B7A99B;--line:#3A322C;--panel:#241F1B;--terra:#E38A62;--ochre:#E8B46A;--sage:#8DBA95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1715;--fg:#F1E9DC;--muted:#B7A99B;--line:#3A322C;--panel:#241F1B;--terra:#E38A62;--ochre:#E8B46A;--sage:#8DBA95;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16.5px;line-height:1.65;direction:rtl}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 72px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.lead{font-size:18px;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+.en{font-family:var(--fe);direction:ltr;unicode-bidi:isolate}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.facts div{border-top:2px solid var(--fg);padding-top:8px;display:flex;flex-direction:column}
+.facts b{font-family:var(--fh);font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}.facts span{font-size:13.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{font-weight:700}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800}
+.tbl{overflow-x:auto;border-radius:12px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ch .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ch .lv{font-size:13px;color:var(--muted);font-weight:700}
+.ch .s{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--fe);font-style:italic;font-size:15.5px;direction:ltr;justify-content:flex-end}
+.ch p{font-size:14.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ask{border:2px solid var(--terra);border-radius:16px;padding:18px 20px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.ask ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
+.rec{color:var(--terra);font-weight:700}
+.key{display:flex;gap:14px;font-size:13px;color:var(--muted)}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;vertical-align:middle}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+.find{display:flex;flex-direction:column;gap:10px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.f .hd{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.f h3{font-size:17.5px}
+.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.t-m{color:var(--sage)}.t-e{color:var(--ochre)}.t-o{color:var(--terra)}
+.f p{font-size:15px;color:var(--muted)}.f p b{color:var(--fg)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.flow div{border-top:2px solid var(--terra);padding-top:6px;font-size:14px}
+.flow b{display:block;font-size:15px}
+@media (max-width:640px){.flow{grid-template-columns:1fr 1fr}}
+td.g{color:var(--sage);font-weight:800}td.b{color:var(--terra);font-weight:800}
+tr.hl td{background:color-mix(in srgb,var(--sage) 12%,var(--panel))}
+.ex{display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.ex .en{font-size:15.5px}
+.ex s{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 18px 30px -24px rgba(40,24,10,.6);background:var(--panel)}.shot img{display:block;width:100%;height:auto}.cap{font-size:13.5px;color:var(--muted);margin-top:6px}.games3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:640px){.games3{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+<span class="eyebrow">WORDPLAY · M5.5 · Premium Experience &amp; Launch · 27 בנובמבר 2026</span>
+<h1>עולם שרוצים לחזור אליו</h1>
+<p class="lead">גרסת בדיקה נפרדת עם עולם מצויר, תרגול שמותאם לכל מכניקה, שלושה משחקים חדשים בתוך מחזור החזרות, 168 פריטים חדשים, מרגו עם אישיות ויומן מסע שנפתח רק עם ידע אמיתי. מנגנון הלמידה של M5.4 לא השתנה.</p>
+<div class="facts">
+<div><b>408</b><span>פריטים (היו 240)</span></div>
+<div><b>7</b><span>פרקים חדשים, 2 עונות חדשות</span></div>
+<div><b>3</b><span>משחקים חדשים בתוך החזרות</span></div>
+<div><b>51</b><span>גילויים ביומן המסע</span></div>
+</div>
+</header>
+
+<section>
+<h2>קישורים</h2>
+<p><b>M5.5, הגרסה החדשה:</b> <a href="https://claude.ai/artifact/FEGjJKoeWqtLPcgDJyPLkj">claude.ai/artifact/FEGjJKoeWqtLPcgDJyPLkj</a></p>
+<p>M5.4 נשארת בקישור הבדיקה הקודם, והקישור הראשי לא השתנה.</p>
+<p class="note"><b>חשוב, ההתקדמות:</b> כל קישור שומר את הנתונים בנפרד, ולכן ב-M5.5 תתחילי בלי ההתקדמות שלך. כדי להעביר אותה: בקישור שבו את משחקת היום, פותחים הגדרות ← "ייצוא גיבוי", ובקישור של M5.5: הגדרות ← "ייבוא גיבוי". הייבוא ממזג, לא מוחק. שום דבר לא נמחק בקישורים הקיימים.</p>
+</section>
+
+<section>
+<h2>לפני ואחרי</h2>
+<div class="shot"><img src="before-after.jpg" alt="למעלה M5.4, למטה M5.5: מסך הבית, השלמת משפט, בונה ביטוי ובנק המילים"></div>
+<p class="cap">למעלה M5.4, למטה M5.5. מימין לשמאל: מסך הבית, השלמת משפט, בונה ביטוי, בנק המילים. אותה התקדמות, אייפון 14.</p>
+</section>
+
+<section>
+<h2>העולם</h2>
+<div class="grid"><div class="shot"><img src="home.jpg" alt="מסך הבית בשתי שעות של היום"></div><div class="shot"><img src="discoveries.jpg" alt="עמק עם גילויים: דמות, חפץ נסתר וחתול"></div></div>
+<p>בכל עמק שעה אחרת של היום, עם אור ועומק משלה:</p>
+<ul>
+<li><b>האור:</b> שמש עם הילה וקרני אור, הרים עם אובך וקווי אור בקצוות, נוף לכל מקום (משרדים, בתי קפה, נמל, שווקים), מים עם השתקפות.</li>
+<li><b>התנועה:</b> עננים, ציפורים, אבק אור ביום וגחליליות בלילה, ערפל נמוך שזז ואור מטושטש בקדמת התמונה.</li>
+<li><b>החומר:</b> גרעיניות של נייר ומסגור כהה בשוליים (vignette).</li>
+</ul>
+<p>הכניסה לסבב קולנועית: המצלמה נכנסת אל מרגו, האור מתגבר, והסבב נפתח באותו נוף. במצב "אנימציות מופחתות" הכול סטטי.</p>
+<p class="note">הכול מצויר בקוד (canvas), בלי ספריות ובלי נכסים בתשלום. כדי להגיע לרמת המשחקים שציינת לגמרי, יידרשו איורים שמציירים ביד. זו החלטת עלות שלך.</p>
+</section>
+
+<section>
+<h2>התרגול</h2>
+<div class="shot"><img src="rounds-se.jpg" alt="מסכי סבב באייפון SE"></div>
+<p class="cap">באייפון SE: השלמת משפט בתוך סצנה, בונה ביטוי, התאמה, להקשיב ולהבין, מה היית אומרת, איך אומרים, וסיום סבב.</p>
+<ul>
+<li><b>השלמת משפט:</b> המשפט נאמר בבועה של דמות, בתוך ציור של המקום.</li>
+<li><b>איך אומרים:</b> גלויה עם בול.</li>
+<li><b>מילה חדשה:</b> מוצגת על ציור קטן של העמק.</li>
+<li><b>בונה ביטוי:</b> אריחי עץ עם עומק, לחיצה ונקישה למקום. ההצלחה זוהרת בזהב.</li>
+<li><b>התאמה:</b> כרטיסים עם חוט שמחבר בין הזוגות.</li>
+<li><b>טעות:</b> משוב בצבע ענבר עם הסבר למה התשובה לא נכונה. לא אדום ולא עונש.</li>
+</ul>
+</section>
+
+<section>
+<h2>שלושה משחקים חדשים</h2>
+<div class="shot"><img src="new-games.jpg" alt="השלימי את השיחה, מה היית אומרת, להקשיב ולהבין, לפני ואחרי תשובה"></div>
+<div class="games3">
+<div class="ch"><h3>השלימי את השיחה</h3><p>שיחה קצרה עם אחת הדמויות (סאם, מיה, אווה, ליאו, נועה או בן). השורה שלך חסרה, ובוחרים תשובה מתוך הצעות. אחרי בחירה נכונה הדמות מחייכת והשיחה ממשיכה. אחרי טעות היא מבולבלת, ומוצג הסבר למה הבחירה לא מתאימה.</p></div>
+<div class="ch"><h3>מה היית אומרת?</h3><p>מצב אמיתי בעברית ושלוש תשובות באנגלית: אחת טבעית, אחת במשמעות אחרת, ואחת בטון לא מתאים (רשמית מדי, גסה או מתחמקת). אחרי הבחירה כל תשובה מקבלת תווית והסבר.</p></div>
+<div class="ch"><h3>להקשיב ולהבין</h3><p>משפט או שיחה קצרה בשני קולות, בלי טקסט. השאלה היא על הכוונה, לא על המילה, למשל "למה היא מסרבת?". התמליל נחשף אחרי התשובה, והמילה הנלמדת מודגשת בו.</p></div>
+</div>
+<p><b>חלק ממחזור החזרות:</b> המשחקים מופיעים רק בחזרה מושהית (חזרה ביום אחר, או בדיקה מאוחרת יותר בסבב). הם נבחרים לפי מה שהמילה פגשה הכי מעט, ואף פעם לא מחליפים משימת שליפה (יש לי / לא עולה לי) או את בונה הביטוי, כך שרמות הידע ממשיכות לקבל ראיות. תשובה בהם נספרת כזיהוי. בלי הקלדה, בלי מיקרופון ובלי איות.</p>
+<p class="note">192 מתוך 408 פריטים כוללים נתונים למשחקים החדשים: כל הפרקים החדשים ופרק מילות הקישור. 216 הפריטים הוותיקים עוד לא, ולכן המשחקים יופיעו בעיקר בתוכן החדש. זו החבילה הבאה שאני ממליץ עליה.</p>
+</section>
+
+<section>
+<h2>התוכן: 168 פריטים חדשים</h2>
+<div class="tbl"><table>
+<tr><th>עונה</th><th>פרק</th><th>מסלול</th><th>דוגמאות</th></tr>
+<tr><td>4 · חדר הישיבות</td><td>פגישות ומצגות</td><td>עבודה</td><td class="en">kick off · drop the ball · walk you through · the bottom line · on the fly</td></tr>
+<tr><td>4</td><td>משוב וניהול</td><td>עבודה</td><td class="en">to be blunt · sugarcoat · burn bridges · cut him some slack</td></tr>
+<tr><td>2</td><td>שיחות חולין</td><td>יום-יום</td><td class="en">break the ice · take a rain check · swing by · drop me a line</td></tr>
+<tr><td>2</td><td>מסעדות ואוכל</td><td>יום-יום</td><td class="en">on the side · doggy bag · mouth-watering · it's on me</td></tr>
+<tr><td>3</td><td>תגובות ודעות</td><td>ביטויים טבעיים</td><td class="en">you can say that again · that's a stretch · with all due respect</td></tr>
+<tr><td>5 · על המסך</td><td>פשע ומתח</td><td>סדרות</td><td class="en">a red herring · come clean · the smoking gun · cliffhanger</td></tr>
+<tr><td>5</td><td>קומדיה ויחסים</td><td>סדרות</td><td class="en">hit it off · pulling my leg · water under the bridge</td></tr>
+</table></div>
+<p><b>רמות במאגר כולו:</b> B1 150 · B2 187 · C1 54 · A2 17.</p>
+<p><b>כל פריט חדש כולל:</b></p>
+<ul>
+<li>שלושה משפטים מהקשרים שונים: עבודה, יום-יום וסדרות.</li>
+<li>שני מסיחים עם הסבר בעברית, שנבדקו מול כל משפט.</li>
+<li>הטעמה ורמז.</li>
+<li>לביטוי של כמה מילים: סיטואציה ואריחים לבונה הביטוי.</li>
+</ul>
+<p><b>בדיקת התוכן נעברה:</b> אין כפילויות, צורת התשובה אחידה, אין משפטים כמעט זהים, ונתוני המשחקים תקינים.</p>
+<p><b>מה תוקן בדרך:</b> שלושה פריטים ותיקים שבהם צורת התשובה לא התאימה למסיחים, ולכן היא הסגירה את התשובה.</p>
+<p><b>שכיחות:</b> נמדדה ל-117 מילים בודדות. לביטויים לא מוצגת שכיחות.</p>
+</section>
+
+<section>
+<h2>מרגו והיומן</h2>
+<div class="shot"><img src="screens.jpg" alt="מסך הבית, יומן המסע, בנק המילים וההתקדמות"></div>
+<p><b>מרגו:</b></p>
+<ul>
+<li><b>במסך הבית:</b> מתנועעת מדי פעם בעולם (מצביעה, חושבת, מנופפת), בלי לדבר.</li>
+<li><b>כשנוגעים בה:</b> משפט קצר עם קצת הומור.</li>
+<li><b>הברכה שלה משתנה:</b> לפי שעת היום, לפי סוג היום (חיזוק, אתגר, חזרה אחרי הפסקה) ולפי גילוי חדש שמחכה.</li>
+<li><b>בתוך הסבב:</b> המינון לא השתנה, ואין הערה אחרי כל שאלה.</li>
+</ul>
+<p><b>יומן המסע:</b> 17 פרקים, בכל אחד שלושה גילויים. כל גילוי קשור לידע נמדד ולא לנקודות:</p>
+<ul>
+<li><b>מפגש עם דמות:</b> כשהשלב הראשון בפרק עובר את הרף.</li>
+<li><b>חפץ נסתר שמופיע בעמק:</b> כש-8 מילים בפרק נשלפו או הורכבו, כל אחת בשני ימים.</li>
+<li><b>גלויה מצוירת ואורות ערב בעמק:</b> כש-16 מילים בפרק יציבות שלושה שבועות ומעלה.</li>
+</ul>
+<p>גילוי חדש מוצג גם במסך הסיום. בכניסה הראשונה, מה שכבר מגיע לך נרשם בשקט, בלי חגיגה מזויפת.</p>
+<p><b>שאר המסכים:</b></p>
+<ul>
+<li><b>בנק המילים:</b> עם כותרת מצוירת.</li>
+<li><b>החלונות המשניים</b> (גיליונות), ההתקדמות, המשימות וההגדרות: בשפה אחת של נייר וגרעיניות.</li>
+<li><b>מצבים ריקים:</b> עם מרגו והסבר.</li>
+<li><b>מסך טעינה:</b> מצויר.</li>
+</ul>
+</section>
+
+<section>
+<h2>בדיקות</h2>
+<div class="tbl"><table>
+<tr><th>בדיקה</th><th>תוצאה</th></tr>
+<tr><td>מנוע הלמידה (רגרסיה)</td><td>28/28 במנוע המותאם ו-34/34 בשכבת הזיכרון, על הקוד של M5.5. adapt.js השתנה רק בשיוך הפרקים החדשים למסלולים.</td></tr>
+<tr><td>המשחקים החדשים</td><td>8/8: מופיעים רק עם נתונים, לא מחליפים שליפה או בונה ביטוי, לא בבדיקה הראשונה של מילה חדשה, לא אותו משחק פעמיים ברצף.</td></tr>
+<tr><td>תוכן</td><td>408 פריטים תקינים, 51 שלבים.</td></tr>
+<tr><td>מקצה לקצה, SE, 14, Pro Max</td><td>2 סבבים, משחק חופשי ועצירה באמצע, בנק, משימות, התקדמות, הגדרות, חדר הלבשה ופרק: בלי שגיאות ובלי גלישה לרוחב. ההתקדמות נשמרת אחרי רענון. ב-Pro Max הופיעו בסבב השלימי את השיחה ×2, מה היית אומרת ×2 ולהקשיב ולהבין ×5.</td></tr>
+<tr><td>ביצועים</td><td>טעינה מקומית: 0.26-0.39 שניות. 61 פריימים בשנייה (בדפדפן בדיקה, לא במכשיר). בבית 54 אנימציות רצות. במצב אנימציות מופחתות: אין אנימציות בלולאה.</td></tr>
+<tr><td>נגישות ותצוגה</td><td>אין כפתורים בלי שם, אין טקסט חתוך, הכפתור הראשי והבחירה באורך הסבב גלויים בלי גלילה, ואזור התשובות בסבב גלוי בכל הגדלים.</td></tr>
+</table></div>
+</section>
+
+<section class="find">
+<h2>מגבלות ובעיות שנותרו</h2>
+<div class="f"><div class="hd"><h3>לא נבדק על אייפון אמיתי</h3><span class="tag t-o">חשוב</span></div><p>הבדיקות רצו בדפדפן בגדלים של אייפון. ביצועי הציור בפועל, קולות ההקראה ותחושת המגע צריכים בדיקה שלך על המכשיר.</p></div>
+<div class="f"><div class="hd"><h3>שני הקולות תלויים במכשיר</h3><span class="tag t-e">שמע</span></div><p>במשחק ההאזנה יש שני קולות. אם המכשיר מציע קול אחד בלבד, הקול השני יהיה אותו קול בגובה מעט שונה.</p></div>
+<div class="f"><div class="hd"><h3>הפריטים הוותיקים בלי משחקים חדשים</h3><span class="tag t-e">תוכן</span></div><p>216 פריטים עוד בלי נתונים למשחקים החדשים. שיחה, תגובה או האזנה לכל אחד מהם: חבילה של כ-2 סשני עבודה.</p></div>
+<div class="f"><div class="hd"><h3>אמנות מצוירת בקוד</h3><span class="tag t-e">ויזואלי</span></div><p>האור, העומק והתנועה ברמה גבוהה. הדמויות והמבנים עדיין שטוחים ופשוטים. קפיצה נוספת תדרוש איורים שמציירים ביד, וזו החלטת עלות.</p></div>
+<div class="f"><div class="hd"><h3>מספור הפרקים השתנה</h3><span class="tag t-e">קטן</span></div><p>הפרקים החדשים נכנסו לעונות לפי נושא, ולכן מילות הקישור הם עכשיו "פרק 12". זה לא משפיע על ההתקדמות.</p></div>
+</section>
+
+<section class="ask">
+<h2>ההמלצה שלי</h2>
+<ol>
+<li>להעביר את הגיבוי לקישור של M5.5 ולשחק בו 3 עד 5 ימים על האייפון, בכל שלושת אורכי הסבב.</li>
+<li>לשים לב לשלושה דברים: הקולות במשחק ההאזנה, תחושת המגע באריחים, והאם הבית נטען מהר.</li>
+<li>אם זה מרגיש טוב: להעביר ל-M5.5 את הקישור הראשי, עם גיבוי מלא קודם, כמו במעבר הקודם.</li>
+<li>החבילה הבאה: נתוני משחקים ל-216 הפריטים הוותיקים.</li>
+</ol>
+<p class="rec">אני ממליץ על המעבר לקישור הראשי, אבל רק אחרי כמה ימים שלך על המכשיר.</p>
+</section>
+</div>

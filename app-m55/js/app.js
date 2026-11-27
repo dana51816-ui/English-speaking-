@@ -113,6 +113,7 @@
     const before = new Set(Object.keys(St.data.items).filter(id => St.data.items[id] && St.data.items[id].ev));
     if (WP.Mem.migrate(St.data.items)) Object.keys(St.data.items).forEach(id => { if (!before.has(id) && St.data.items[id].ev) St.putItem(id, St.data.items[id]); });
     if (!St.data.profile.engine) St.touchProfile(p => p.engine = 2);
+    if (WP.Discover && !St.data.profile.found) { const f = {}, st = WP.Discover.state(St.data.items); Object.keys(st).forEach(k => { if (st[k]) f[k] = St.now(); }); St.touchProfile(p => { p.found = f; p.seenFound = St.now(); }); }
     if (WP.Adapt && !St.data.profile.adapt) { try { localStorage.setItem("wordplay:v1:pre-m54", JSON.stringify(St.data)); } catch (e) {} St.touchProfile(p => p.adapt = 1); }
   }
   function currentStage(items, open, prefer) {
@@ -124,7 +125,8 @@
     return WP.Content.chapters().map(ch => {
       const sts = WP.Content.stages.filter(s => s.chapter === ch.id);
       const stages = sts.map(s => ({ id: s.id, title: s.title, open: open.indexOf(s.id) !== -1, done: S.meets(s, items), lit: recOf(s, items), bright: rclOf(s, items) }));
-      return { id: ch.id, icon: ch.icon, title: U.esc(ch.title), open: stages.some(x => x.open), fresh: stages.some(x => x.open) && seenCh.indexOf(ch.id) === -1 && ch.id !== WP.Content.chapters()[0].id, cur: !!(cur && cur.chapter === ch.id), curStage: cur && cur.chapter === ch.id ? cur.inChapter : 0, lit: stages.reduce((n, x) => n + x.lit, 0), stages };
+      const dsc = WP.Discover ? Object.assign(WP.Discover.chapterState(ch.id, items), { who: U.castFor(ch.icon)[0], obj: (WP.Discover.OBJ[ch.id] || [0, "coin"])[1] }) : null;
+      return { disc: dsc, id: ch.id, icon: ch.icon, title: U.esc(ch.title), open: stages.some(x => x.open), fresh: stages.some(x => x.open) && seenCh.indexOf(ch.id) === -1 && ch.id !== WP.Content.chapters()[0].id, cur: !!(cur && cur.chapter === ch.id), curStage: cur && cur.chapter === ch.id ? cur.inChapter : 0, lit: stages.reduce((n, x) => n + x.lit, 0), stages };
     });
   }
   const MODES = [["short", "5 דק'"], ["normal", "10 דק'"], ["free", "חופשי"]];
@@ -142,6 +144,10 @@
   }
   function greeting(plan) {
     const p = St.data.profile, d = plan.day;
+    // a new discovery waiting, or the hour of the day, come before the plan, now and then
+    if (Object.values(p.found || {}).some(t => t > (p.seenFound || 0))) return U.line("found");
+    const hr = new Date(St.now()).getHours();
+    if (p.sessions && d && d.kind === "steady" && Math.random() < .35) return U.line(hr < 11 ? "morning" : hr >= 22 || hr < 5 ? "night" : hr >= 18 ? "evening" : "homeTap");
     if (d && p.sessions) {
       const tail = plan.fresh.length && plan.rec && !p.focus ? " המילים החדשות היום: " + WP.Adapt.chapterNote[plan.rec.track] + "." : "";
       if (!plan.reviews.length && !plan.fresh.length || d.done && !plan.reviews.length) return "היום הושלם. כל סבב נוסף הוא בונוס, בלי חובה.";
@@ -209,6 +215,7 @@
     const can = plan.reviews.length + plan.fresh.length > 0, lit = cur ? litOf(cur, items) : 0, rcN = cur ? rclOf(cur, items) : 0, rgN = cur ? recOf(cur, items) : 0;
     const meta = [plan.fresh.length ? plan.fresh.length + " מילים חדשות" : "", plan.reviews.length ? plan.reviews.length + " חזרות" : ""].filter(Boolean).join(" · ");
     const bankN = Object.values(items).filter(x => S.level(x) >= 1).length;
+    const newFound = Object.values(St.data.profile.found || {}).some(t => t > (St.data.profile.seenFound || 0));
     const gate = cur ? Math.ceil(cur.items.length * .6) : 5;
     root().innerHTML =
       '<div class="h5">' +
@@ -224,7 +231,7 @@
       (dw ? '<button class="cta5" data-act="' + (dw.free ? "free" : "go") + '"><span>' + dw.cta + '<small>' + dw.sub + '</small></span><span class="go5">' + ARROW + '</span></button>'
         : '<button class="cta5" data-act="go"' + (can ? '' : ' disabled') + '><span>' + (can ? (St.data.profile.sessions ? 'להמשיך את המסע' : 'לצאת לדרך') + '<small>' + meta + ' · כ-' + plan.minutes + ' דק\'</small>' : 'הכול מעודכן<small>מחר יחכו חזרות חדשות</small>') + '</span><span class="go5">' + ARROW + '</span></button>') +
       '<nav class="links5"><button data-act="bank">בנק המילים <b>' + bankN + '</b></button><button data-act="quests">משימות <b>' + qn + '/3</b></button>' +
-      '<button data-act="progress">התקדמות</button>' + (weak.length >= 3 ? '<button data-act="weak">חיזוק <b>' + weak.length + '</b></button>' : '') + '</nav>' +
+      '<button data-act="progress">התקדמות</button>' + (WP.Discover ? '<button data-act="journal">יומן' + (newFound ? '<i class="dot5"></i>' : '') + '</button>' : '') + (weak.length >= 3 ? '<button data-act="weak">חיזוק <b>' + weak.length + '</b></button>' : '') + '</nav>' +
       '</section></div>';
     const host = document.getElementById("world");
     if (WP.Horizons) {
@@ -343,6 +350,7 @@
     St.touchProfile(p => {
       p.quests = qs; p.stars = (p.stars || 0) + starsGain;
       p.sessions = (p.sessions || 0) + 1;
+      if (WP.Discover) sum.found = WP.Discover.sync(p, items);
       if (WP.Adapt) { const rvs = Object.values(sum.res).filter(r => r.kind === "review" && r.firstOk !== null); WP.Adapt.log(p, { t: now, ms: Math.min(sum.ms, 3600000), n: sum.steps, rv: rvs.length, ok: rvs.filter(r => r.firstOk === true).length, nw: Object.values(sum.res).filter(r => r.kind === "new").length, mode: sum.mode || "short" }); }
       const k = St.dayKey(now); p.days[k] = (p.days[k] || 0) + Object.keys(sum.res).length;
       const award = id => { if (!p.ach[id]) { p.ach[id] = now; got.push(id); } };
@@ -419,6 +427,7 @@
       (up.length ? '<div class="up5">' + up.slice(0, 5).map((id, k) => '<span style="animation-delay:' + (1.9 + k * .12).toFixed(2) + 's"><bdi class="en">' + U.esc(WP.Content.byId[id].en) + '</bdi>' + dots(id) + '</span>').join("") + '</div>' : '') +
       '<div class="rw5"><span class="pill5 lt">' + U.ICON.star + '<b id="gcount">+0</b></span>' + (got.length ? '<span class="ach5">' + got.map(id => ACHMAP[id].t).join(" · ") + '</span>' : sum.qDone.length ? '<span class="ach5">' + sum.qDone.map(q => U.esc(q.t)).join(" · ") + (sum.bonus ? " · בונוס" : "") + '</span>' : '') + '</div>' +
       (newStage ? '<div class="unl5">נפתח: <b>' + U.esc(newStage.chapterTitle) + ' · ' + U.esc(newStage.title) + '</b></div>' : '') +
+      ((sum.found || []).length ? '<div class="find5">' + sum.found.slice(0, 2).map(d => '<div class="fd"><span class="fi">' + (d.kind === "meet" ? U.person(d.who, "h") : d.kind === "find" ? WP.Discover.objSVG(d.obj) : '<canvas class="sc-paint" data-icon="' + d.icon + '"></canvas>') + '</span><div><small>' + (d.kind === "meet" ? "מפגש חדש" : d.kind === "find" ? "חפץ נסתר נמצא" : "גלויה חדשה ביומן") + '</small><b>' + U.esc(d.title) + '</b><span>' + U.esc(d.sub) + '</span></div></div>').join("") + '</div>' : '') +
       '<details class="det5"><summary>פירוט הסבב</summary>' +
         (mc ? '<div class="know5">' + LV.map(([k, , t]) => '<div><b>' + mc[k] + '</b><span>' + t + '</span><em>' + (mc[k] - (mb[k] || 0) > 0 ? '+' + (mc[k] - (mb[k] || 0)) : '·') + '</em></div>').join("") + '</div>' : '') +
         '<span class="sm5">' + learned.length + '/' + nw.length + ' חדשות נקלטו · ' + kept.length + '/' + rv.length + ' חזרות נשמרו בניסיון ראשון' + (claims.length ? ' · ' + recalledN + '/' + claims.length + ' שליפות מדווחות אומתו' : '') + (builds ? ' · ' + builds + ' ביטויים נבנו' : '') + (ctxNew ? ' · ' + ctxNew + ' משפטים שלא ראית קודם' : '') + '. הכול נמדד באפליקציה. "התחזקו" = המרווח עבר שבוע או שלושה שבועות.</span>' +
@@ -427,11 +436,34 @@
       '</details>' +
       '<div class="btns5"><button class="ghost5" data-act="home">למסע</button><button class="cta5 small" data-act="' + nx.act + '"><span>' + nx.t + '<small>' + nx.s + '</small></span><span class="go5">' + ARROW + '</span></button></div>' +
       '</section></div>';
+    requestAnimationFrame(() => paintCanvases(root()));
     if (WP.Horizons && ch) { try { world = WP.Horizons.finale(document.getElementById("world"), { icon: ch.icon, stages: chd.stages, focus: stg.inChapter, from: litBefore, to: litNow, done: !wasDone && nowDone, tier, reveal }); } catch (e) { console.error(e); } }
     const gc = document.getElementById("gcount"), es = document.querySelector("#estars b"), base = (St.data.profile.stars || 0) - sum.starsGain;
     let n = 0; const step = Math.max(1, Math.round(sum.starsGain / 20));
     setTimeout(() => { const tick = setInterval(() => { n = Math.min(sum.starsGain, n + step); if (gc) gc.textContent = "+" + n; if (es) es.textContent = base + n; if (n >= sum.starsGain) clearInterval(tick); }, 40); }, 1200);
     setTimeout(() => U.quip(got.length ? "הישג חדש. אני מפנה לו מקום על המדף." : !wasDone && nowDone ? "כל המגדל מואר. זה שלך עכשיו." : litNow > litBefore ? "רואה את האורות? כל אחד מהם זו מילה שנשארה." : "גם שמירה על אור היא התקדמות.", "h", true), 2400);
+  }
+
+  /* ---------- M5.5 journal: postcards, people and objects, each earned by measured knowledge ---------- */
+  function showJournal() {
+    closeSheet();
+    const items = St.data.items, all = WP.Discover.list(), found = St.data.profile.found || {}, st = WP.Discover.state(items);
+    const has = d => !!(found[d.id] || st[d.id]), n = all.filter(has).length;
+    const sec = (kind, title, note) => { const L = all.filter(d => d.kind === kind); return '<section class="jr-sec"><h3>' + title + ' <small>' + L.filter(has).length + '/' + L.length + '</small></h3><p class="jr-note">' + note + '</p><div class="jr-grid ' + kind + '">' + L.map(d => {
+      const ok = has(d), ch = WP.Content.chapters().find(c => c.id === d.ch) || {};
+      const art = kind === "glow" ? '<canvas class="sc-paint" data-icon="' + ch.icon + '"></canvas>' : kind === "meet" ? U.person(d.who, ok ? "h" : "n") : WP.Discover.objSVG(d.obj);
+      return '<div class="jr ' + (ok ? "got" : "lock") + '"><span class="art">' + art + (ok ? '' : '<i class="lk">' + U.ICON.lock + '</i>') + '</span><b>' + (ok ? U.esc(d.title) : U.esc(kind === "meet" ? "מישהו מחכה" : kind === "find" ? "משהו נסתר" : "גלויה מ" + ch.title)) + '</b><small>' + U.esc(ok ? d.sub : d.cond) + '</small></div>'; }).join("") + '</div></section>'; };
+    const sheet = document.createElement("div"); sheet.className = "sheet-wrap full"; sheet.id = "sheet";
+    sheet.innerHTML = '<div class="sheet jr5" role="dialog" aria-label="יומן המסע"><div class="sheet-h"><div><small class="eyebrow5">יומן המסע</small><br><b>' + n + ' מתוך ' + all.length + ' גילויים</b></div><button class="icon-btn dark" data-act="closesheet" aria-label="סגירה">✕</button></div>' +
+      '<p class="jr-lead">כל גילוי נפתח רק כשהידע באמת גדל: מפגש כשהשלב הראשון בפרק עובר את הרף, חפץ נסתר כש-8 מילים נשלפות, וגלויה כש-16 מילים יציבות שלושה שבועות. בלי נקודות ובלי קיצורי דרך.</p>' +
+      sec("glow", "גלויות", "עמק שהזיכרון שלו יציב מקבל אורות ערב, והגלויה שלו נכנסת לכאן.") + sec("meet", "מפגשים", "אנשים שגרים בעמקים. הם מופיעים בשיחות ובעולם.") + sec("find", "חפצים", "דברים קטנים שמתגלים בעמק כשהמילים שלו נשלפות.") + '</div>';
+    document.body.appendChild(sheet);
+    requestAnimationFrame(() => paintCanvases(sheet));
+    St.touchProfile(p => p.seenFound = St.now());
+  }
+  function paintCanvases(root) {
+    if (!WP.Horizons || !WP.Horizons.paintInto) return;
+    root.querySelectorAll("canvas.sc-paint[data-icon]").forEach(cv => { const r = cv.parentNode.getBoundingClientRect(); if (r.width > 8) try { WP.Horizons.paintInto(cv, cv.dataset.icon, r.width, r.height, r.height + 30); } catch (e) {} });
   }
 
   /* ---------- word bank ---------- */
@@ -447,13 +479,15 @@
     const groups = { all: all.filter(i => L(i.id) >= 1), weak: S.weak(items, 999).map(id => WP.Content.byId[id]), learning: all.filter(i => L(i.id) === 1 || L(i.id) === 2), solid: all.filter(i => L(i.id) >= 3) };
     const list = groups[bankFilter] || groups.all;
     const chip = (k, t) => '<button class="fchip' + (bankFilter === k ? " on" : "") + '" data-act="bankf" data-f="' + k + '">' + t + ' <b>' + groups[k].length + '</b></button>';
-    root().innerHTML = '<div class="home">' +
-      '<header class="hbar"><button class="icon-btn" data-act="home" aria-label="חזרה">' + U.ICON.home + '</button><div class="logo">בנק המילים</div><span class="stars">' + U.ICON.book + '<b>' + groups.all.length + '/' + all.length + '</b></span></header>' +
+    const curCh = (WP.Content.chapters().find(c => c.id === (St.data.profile.focus || "")) || WP.Content.chapters()[0]);
+    root().innerHTML = '<div class="home bank5">' +
+      '<header class="bank5-h"><canvas class="sc-paint" data-icon="' + curCh.icon + '" aria-hidden="true"></canvas><button class="icon-btn" data-act="home" aria-label="חזרה">' + U.ICON.home + '</button><div><small class="eyebrow5">בנק המילים</small><b>' + groups.all.length + ' מילים וביטויים</b><span>מתוך ' + all.length + ' במסע</span></div></header>' +
       '<div class="fchips">' + chip("all", "הכול") + chip("weak", "חלשות") + chip("learning", "בלמידה") + chip("solid", "יציבות") + '</div>' +
       (list.length ? '<div class="bank">' + list.map(it => '<div class="bw"><button class="play" data-act="bsay" data-id="' + it.id + '" aria-label="השמעה">' + U.ICON.play + '</button><div class="bt"><span class="en">' + U.esc(it.en) + '</span><span class="he">' + U.esc(it.he) + (FREQ && FREQ[it.id] ? '<em class="fq5">' + freqBand(FREQ[it.id]) + '</em>' : '') + '</span></div>' + tri(items[it.id]) + '</div>').join("") + '</div>'
-        : '<div class="soon-card">' + U.ICON.book + '<div><b>עוד אין כאן מילים</b><span>מילים נכנסות לבנק ברגע שפוגשים אותן בסבב.</span></div></div>') +
+        : '<div class="empty5"><span class="art">' + U.avatar() + '</span><b>' + (bankFilter === "weak" ? "אין כרגע מילים חלשות" : bankFilter === "solid" ? "עוד אין מילים יציבות" : "הבנק עוד ריק") + '</b><span>' + (bankFilter === "weak" ? "כל המילים שלך מחזיקות מעמד. כשמילה תתחיל להחליק, היא תופיע כאן." : bankFilter === "solid" ? "מילה נהיית יציבה כשהיא נזכרת לאורך שלושה ימים ומעלה." : "מילים נכנסות לכאן ברגע שפוגשים אותן בסבב.") + '</span></div>') +
       (groups.weak.length >= 3 ? '<button class="weak-btn" data-act="weak">' + U.ICON.bolt + ' לתרגל את החלשות עכשיו</button>' : '') +
       '<p class="honest-s" style="color:var(--soft)">הסימנים: ז מזהה · ש שליפה מדווחת · ר הרכבה · ה בהקשר, לפי מה שנמדד באפליקציה. שכיחות: נמדדה בקורפוס של אנגלית מדוברת וכתובה (wordfreq, נתונים ברישיון CC BY-SA 4.0, כולל רשימות SUBTLEX של Brysbaert ועמיתיו), רק למילים בודדות, לצורת המילה בכל משמעויותיה. לביטויים לא מוצגת שכיחות, כי אין להם נתון מדוד.</p></div>';
+    requestAnimationFrame(() => paintCanvases(root()));
   }
 
   /* ---------- wardrobe ---------- */
@@ -545,6 +579,7 @@
     else if (a === "quests") showQuests();
     else if (a === "focus") { const ch = WP.Content.chapters().find(c => c.id === b.dataset.ch); St.touchProfile(p => p.focus = b.dataset.ch); closeSheet(); toast("מילים חדשות יגיעו עכשיו מ\"" + (ch ? ch.title : "") + "\". החזרות ממשיכות כרגיל."); showHome(); }
     else if (a === "progress") showProgress();
+    else if (a === "journal") showJournal();
     else if (a === "chapter") showChapter(b.dataset.ch);
     else if (a === "focuscur") { if (world && world.focusOn) world.focusOn(homeCur); }
     else if (a === "tcalm") { St.touchProfile(p => p.settings.calm = !p.settings.calm); applyCalm(); refresh(); }

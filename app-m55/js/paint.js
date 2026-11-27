@@ -179,6 +179,10 @@
     function frame(now) {
       const t = (now - t0) / 1000; ctx.clearRect(0, 0, W, H);
       const ink = o.ink || "#1A1412";
+      // low mist between the valley and the viewer, drifting slowly
+      [[H - 92, 1, .22], [H - 58, -1, .16]].forEach(([y, dir, a], k) => { const x = W / 2 + Math.sin(t * .05 * dir + k) * 60; const g = ctx.createRadialGradient(x, y, 0, x, y, W * .75); g.addColorStop(0, "rgba(255,244,226," + a + ")"); g.addColorStop(1, "rgba(255,244,226,0)"); ctx.save(); ctx.scale(1, .16); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y / .16, W * .75, 0, 7); ctx.fill(); ctx.restore(); });
+      // out-of-focus light close to the lens
+      if (!calm()) for (let k = 0; k < 6; k++) { const bx = (rnd(k + 50) * W + Math.sin(t * .07 + k) * 30 + shift * .2) % (W + 60) - 30, by = H * (.12 + rnd(k + 60) * .7) + Math.cos(t * .05 + k) * 16, r = 12 + rnd(k + 70) * 22; const g = ctx.createRadialGradient(bx, by, r * .55, bx, by, r); g.addColorStop(0, "rgba(255,236,200," + (.07 + rnd(k) * .07).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,236,200,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill(); }
       ctx.lineCap = "round";
       blades.forEach(b => { const sway = calm() ? 0 : Math.sin(t * 1.1 + b.ph + b.x / 90) * (b.h / 9); const x = ((b.x + shift) % (W + 10) + W + 10) % (W + 10) - 5; ctx.strokeStyle = ink; ctx.lineWidth = b.c ? 2.2 : 1.6; ctx.beginPath(); ctx.moveTo(x, H + 2); ctx.quadraticCurveTo(x + sway * .3, H - b.h * .55, x + sway, H - b.h); ctx.stroke(); if (b.c && b.h > 30) { ctx.fillStyle = ink; ctx.beginPath(); ctx.ellipse(x + sway, H - b.h - 3, 2.2, 5, sway / 30, 0, 7); ctx.fill(); } });
       // a branch reaching in from the top corner
