@@ -8,6 +8,9 @@
   /* ---------- speech: Claude voice where the viewer offers it, browser voice otherwise ---------- */
   let tts = null, voice = null;
   U.initVoice = async function () {
+    // iPhone: the built-in voice speaks only after a first tap has 'unlocked' it, so a silent utterance goes out on the first touch
+    const unlock = () => { try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); speechSynthesis.resume && speechSynthesis.resume(); } } catch (e) {} try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} };
+    document.addEventListener("pointerdown", unlock, { once: true, capture: true }); document.addEventListener("touchend", unlock, { once: true, capture: true });
     try { speechSynthesis.onvoiceschanged = pick; pick(); } catch (e) {}
     try { if (window.claude && window.claude.use) tts = await window.claude.use("tts"); } catch (e) { tts = null; }
   };
@@ -25,6 +28,7 @@
     try {
       if (!window.speechSynthesis) return;
       speechSynthesis.cancel();
+      if (speechSynthesis.paused) speechSynthesis.resume();
       list.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; if (voice) u.voice = voice; u.rate = rate; if (i === list.length - 1) { u.onend = () => playing(false); u.onerror = () => playing(false); } speechSynthesis.speak(u); });
     } catch (e) {}
   };
