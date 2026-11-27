@@ -57,6 +57,35 @@ for (const it of items) {
     for (const d of it.distractors || []) if (d.t && ex.s.replace(/\{[^}]+\}/, "").toLowerCase().includes(" " + d.t.toLowerCase() + " ")) W(id, "distractor '" + d.t + "' appears in the sentence: " + ex.s);
   }
   if (exs.length >= 3 && new Set(exs.map(e => e.d)).size < 2) W(id, "three examples from a single context");
+  // M5.5 games: conversation, what would you say, listen & understand
+  const HE = /[֐-׿]/, CAST = ["sam", "mia", "ava", "leo", "noa", "ben"];
+  const ansForm = (exs[0] && exs[0].s.match(/\{([^}]+)\}/) || [])[1];
+  if (it.conv) {
+    const L = it.conv.lines || [], gaps = L.filter(l => /\{[^}]+\}/.test(l.t || ""));
+    if (L.length < 2 || L.length > 5) E(id, "conversation needs 2-5 lines");
+    if (gaps.length !== 1) E(id, "conversation needs exactly one {gap} line");
+    if (L.some(l => l.who !== "them" && l.who !== "me")) E(id, "conversation speaker must be them / me");
+    if (it.conv.with && !CAST.includes(it.conv.with)) E(id, "unknown cast member " + it.conv.with);
+    const g = gaps[0] && gaps[0].t.match(/\{([^}]+)\}/)[1];
+    if (g && ansForm && g.toLowerCase() !== ansForm.toLowerCase()) E(id, "conversation gap '" + g + "' differs from the answer form '" + ansForm + "' (distractors would not fit)");
+    if (gaps[0] && gaps[0].who !== "me") W(id, "the gap is usually in the player's line");
+  }
+  if (it.say) {
+    const O = it.say.opts || [];
+    if (!HE.test(it.say.sit || "")) E(id, "say: situation must be in Hebrew");
+    if (O.length !== 3 || O.filter(o => o.ok).length !== 1) E(id, "say: three replies, exactly one natural");
+    O.forEach(o => { if (!o.ok && !HE.test(o.why || "")) E(id, "say: each wrong reply needs a Hebrew why"); if (!o.ok && !o.tag) W(id, "say: wrong reply without a tag"); });
+    const okT = (O.find(o => o.ok) || {}).t || "", key = (ansForm || it.en).toLowerCase().replace(/[^a-z' ]/g, "").trim();
+    if (okT && !okT.toLowerCase().includes(key.split(" ").slice(0, 3).join(" "))) W(id, "say: the natural reply does not seem to use the expression");
+  }
+  if (it.lu) {
+    const L = it.lu.lines || [], O = it.lu.opts || [];
+    if (!L.length || L.length > 3) E(id, "listen & understand needs 1-3 lines");
+    if (!HE.test(it.lu.q || "")) E(id, "listen & understand: question in Hebrew");
+    if (O.length < 3 || O.some(o => !HE.test(o))) E(id, "listen & understand: three Hebrew options");
+    if (!(it.lu.ok >= 0 && it.lu.ok < O.length)) E(id, "listen & understand: ok index out of range");
+    if (L.some(l => (l.t || "").split(/\s+/).length > 24)) W(id, "listen & understand: a line longer than 24 words");
+  }
   // no two items may teach the same expression
   const key = words(it.en).join(" ");
   if (seenEn.has(key)) E(id, "duplicate expression of " + seenEn.get(key)); seenEn.set(key, id);

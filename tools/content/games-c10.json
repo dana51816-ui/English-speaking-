@@ -1,0 +1,105 @@
+{
+ "batch": "M5.5 game data: chapter c10 (connecting phrases)",
+ "items": {
+  "thatsaid": {
+   "conv": { "with": "leo", "lines": [ { "who": "them", "t": "So, how was the new restaurant?" }, { "who": "me", "t": "Pricey, and the service was slow. {That said}, the food was amazing." }, { "who": "them", "t": "Then I'm booking a table. Slow service I can live with." } ] },
+   "say": { "sit": "חבר שואל על סרט שראית. היו לו בעיות, אבל בסוף נהנית ממנו.", "opts": [ { "t": "The plot was messy. That said, I really enjoyed it.", "ok": true, "why": "That said מציג הסתייגות מול מה שנאמר קודם, בדיוק כמו 'ועם זאת'." }, { "t": "The plot was messy. So to speak, I really enjoyed it.", "tag": "משמעות אחרת", "why": "So to speak אומר 'כביכול', לא 'ועם זאת'." }, { "t": "The plot was messy. Notwithstanding the foregoing, I enjoyed it.", "tag": "טון לא מתאים", "why": "נכון במשמעות, אבל זו שפה של חוזה משפטי, לא של שיחה עם חבר." } ] },
+   "lu": { "lines": [ { "v": "a", "t": "The hotel was far from everything. {That said}, the view was worth every minute on the bus." } ], "q": "מה הדוברת חושבת על המלון בסופו של דבר?", "opts": [ "יש לו חיסרון, אבל הנוף הצדיק אותו", "היא מצטערת שבחרה בו", "היא לא זוכרת איך היה הנוף" ], "ok": 0, "why": "That said הופך את הכיוון: אחרי החיסרון מגיע מה שמכריע." }
+  },
+  "tobefair": {
+   "conv": { "with": "ava", "lines": [ { "who": "them", "t": "Dan forgot my birthday again. Unbelievable." }, { "who": "me", "t": "{To be fair}, he was in the hospital with his dad all week." }, { "who": "them", "t": "Oh. Okay, I didn't know that. I'll call him." } ] },
+   "say": { "sit": "עמית מבקר מסעדה שהייתה חצי ריקה. את רוצה להגן עליה בהגינות: היה ערב חג.", "opts": [ { "t": "To be fair, it was a holiday evening.", "ok": true, "why": "To be fair מוסיף עובדה שמאזנת ביקורת. מדויק להגנה הוגנת." }, { "t": "To be sure, it was a holiday evening.", "tag": "משמעות אחרת", "why": "To be sure מאשר טענה ('אין ספק'), לא מאזן ביקורת." }, { "t": "Whatever, it was a holiday.", "tag": "טון לא מתאים", "why": "Whatever נשמע מזלזל, כאילו לא אכפת לך מה הוא חושב." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "The report is late." }, { "v": "a", "t": "{To be fair}, they only got the data yesterday." } ], "q": "מה הדוברת השנייה עושה?", "opts": [ "מצדיקה חלקית את האיחור בעובדה הוגנת", "מסכימה שהצוות התרשל", "מבקשת להאריך את הדדליין" ], "ok": 0, "why": "To be fair פותח עובדה שמאזנת את הביקורת." }
+  },
+  "cometothink": {
+   "conv": { "with": "ben", "lines": [ { "who": "them", "t": "Have you seen my keys? I had them this morning." }, { "who": "me", "t": "Hmm. {Come to think of it}, you put them in your jacket." }, { "who": "them", "t": "The blue one! You're a genius." } ] },
+   "say": { "sit": "באמצע שיחה על משהו אחר, פתאום את נזכרת שלא אישרתם את המקום לאירוע.", "opts": [ { "t": "Come to think of it, we never confirmed the venue.", "ok": true, "why": "Come to think of it מסמן מחשבה שעלתה עכשיו, תוך כדי שיחה." }, { "t": "For the record, we never confirmed the venue.", "tag": "משמעות אחרת", "why": "For the record מדגיש שזה רשמי או לפרוטוקול, לא שזה צץ עכשיו." }, { "t": "Upon further reflection, the venue remains unconfirmed.", "tag": "טון לא מתאים", "why": "נשמע כמו מכתב רשמי. בשיחה זה מוזר." } ] },
+   "lu": { "lines": [ { "v": "a", "t": "No, I haven't seen Dana. Actually, {come to think of it}, I haven't seen her all week." } ], "q": "מה קרה לדוברת תוך כדי המשפט?", "opts": [ "היא שמה לב למשהו רק עכשיו", "היא מתחמקת מהשאלה", "היא כועסת על דנה" ], "ok": 0, "why": "Come to think of it: מחשבה חדשה שעולה בזמן הדיבור." }
+  },
+  "bytheway": {
+   "conv": { "with": "sam", "lines": [ { "who": "them", "t": "Okay, I'll send the slides tonight." }, { "who": "me", "t": "Great. Oh, {by the way}, the meeting moved to three." }, { "who": "them", "t": "Good thing you told me. I had it at two." } ] },
+   "say": { "sit": "סיימת לדבר עם חברה על משהו. בדרך אגב את רוצה לספר שאחותה התקשרה.", "opts": [ { "t": "Oh, by the way, your sister called.", "ok": true, "why": "By the way מכניס נושא צדדי באמצע שיחה." }, { "t": "Oh, on the way, your sister called.", "tag": "משמעות אחרת", "why": "On the way הוא 'בדרך' פיזית, למשל בנסיעה." }, { "t": "Additionally, I must inform you that your sister called.", "tag": "טון לא מתאים", "why": "נשמע כמו פקיד, לא כמו חברה." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "So that's the plan for Friday." }, { "v": "a", "t": "Sounds good. {By the way}, did you finish the season?" } ], "q": "מה הדוברת עושה במשפט שלה?", "opts": [ "עוברת לנושא צדדי אחר", "שואלת איך מגיעים ליום שישי", "מבטלת את התוכנית" ], "ok": 0, "why": "By the way: מעבר לנושא אחר באותה שיחה." }
+  },
+  "anyway": {
+   "say": { "sit": "סיפרת סיפור ארוך מדי על הנסיעה. את רוצה לחזור לעיקר.", "opts": [ { "t": "Anyway, we got home safe.", "ok": true, "why": "Anyway חותך את הפרטים וחוזר לנקודה." }, { "t": "Anywhere, we got home safe.", "tag": "משמעות אחרת", "why": "Anywhere הוא 'בכל מקום', לא מילת מעבר." }, { "t": "Be that as it may, we arrived home safely.", "tag": "טון לא מתאים", "why": "נכון, אבל כבד ורשמי מדי לסיפור עם חברים." } ] },
+   "lu": { "lines": [ { "v": "a", "t": "There was traffic, then the GPS died, then it started raining. {Anyway}, we made it." } ], "q": "למה הדוברת אומרת anyway?", "opts": [ "כדי לדלג על הפרטים ולחזור לעיקר", "כדי להתלונן עוד", "כדי לשאול שאלה" ], "ok": 0, "why": "Anyway מסמן: מספיק פרטים, הנה השורה התחתונה." }
+  },
+  "ontopofthat": {
+   "conv": { "with": "mia", "lines": [ { "who": "them", "t": "How's the launch going?" }, { "who": "me", "t": "We're two people short, and {on top of that}, the server is down." }, { "who": "them", "t": "Okay. I'll find you help today." } ] },
+   "say": { "sit": "את מספרת לחבר על יום גרוע: הטיסה איחרה, וגם המזוודה הלכה לאיבוד.", "opts": [ { "t": "My flight was late, and on top of that, they lost my bag.", "ok": true, "why": "On top of that מוסיף עוד דבר רע לרשימה." }, { "t": "My flight was late, and on the other hand, they lost my bag.", "tag": "משמעות אחרת", "why": "On the other hand מציג ניגוד, לא תוספת." }, { "t": "My flight was late, and in the end, they lost my bag.", "tag": "משמעות אחרת", "why": "In the end הוא 'בסוף', לא 'ונוסף על כך'." } ] }
+  },
+  "ifanything": {
+   "conv": { "with": "sam", "lines": [ { "who": "them", "t": "Is the new version slower? People are complaining." }, { "who": "me", "t": "Not at all. {If anything}, it's faster." }, { "who": "them", "t": "Good. Then it's probably their Wi-Fi." } ] },
+   "say": { "sit": "שואלים אם את כועסת שהפגישה בוטלה. בעצם הוקל לך.", "opts": [ { "t": "I'm not angry. If anything, I'm relieved.", "ok": true, "why": "If anything: 'אם כבר, דווקא ההפך'." }, { "t": "I'm not angry. Anything but, I'm relieved.", "tag": "לא טבעי", "why": "Anything but פירושו 'הכול חוץ מ', וכאן המשפט לא מסתדר." }, { "t": "I'm not angry. If not, I'm relieved.", "tag": "משמעות אחרת", "why": "If not פירושו 'ואם לא', לא 'דווקא ההפך'." } ] }
+  },
+  "speakingofwhich": {
+   "conv": { "with": "ava", "lines": [ { "who": "them", "t": "That lunch was amazing. I'm so full." }, { "who": "me", "t": "Same. {Speaking of which}, are you free for dinner Friday?" }, { "who": "them", "t": "For you? Always." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "We really need new laptops." }, { "v": "a", "t": "Yes! {Speaking of which}, did IT ever reply to you?" } ], "q": "על מה הדוברת השנייה שואלת?", "opts": [ "על נושא קשור שהמשפט הקודם הזכיר", "על מחיר המחשבים", "על נושא חדש לגמרי" ], "ok": 0, "why": "Speaking of which: הנושא הקודם הזכיר לה משהו קשור." }
+  },
+  "wherewasi": {
+   "conv": { "with": "mia", "lines": [ { "who": "them", "t": "Sorry, that was the CEO. Please continue." }, { "who": "me", "t": "No problem. So, {where was I}? Right, the second slide." }, { "who": "them", "t": "The costs. Go ahead." } ] },
+   "say": { "sit": "הטלפון שלך צלצל באמצע סיפור. את רוצה לחזור למקום שבו עצרת.", "opts": [ { "t": "Sorry about that. Where was I?", "ok": true, "why": "Where was I? היא הדרך הטבעית לחזור לחוט." }, { "t": "Sorry about that. Where am I?", "tag": "משמעות אחרת", "why": "Where am I? נשמע כאילו את לא יודעת איפה את נמצאת פיזית." }, { "t": "Sorry about that. What was that?", "tag": "משמעות אחרת", "why": "What was that? שואל מה קרה עכשיו, לא איפה עצרת." } ] }
+  },
+  "longstory": {
+   "conv": { "with": "ben", "lines": [ { "who": "them", "t": "Wait, why are you here? Weren't you flying to Rome?" }, { "who": "me", "t": "Taxi, traffic, wrong terminal. {Long story short}, we missed the flight." }, { "who": "them", "t": "Oh no. Coffee? You need coffee." } ] },
+   "lu": { "lines": [ { "v": "a", "t": "We met three times, changed the price twice, almost walked away... {long story short}, they signed." } ], "q": "מה העיקר בסיפור?", "opts": [ "הלקוח חתם בסוף", "המחיר עלה", "הם עזבו את הפגישה" ], "ok": 0, "why": "Long story short מוביל ישר לשורה התחתונה." }
+  },
+  "bearwithme": {
+   "conv": { "with": "sam", "lines": [ { "who": "them", "t": "We can't see your screen yet." }, { "who": "me", "t": "{Bear with me}, I'm just finding the right window." }, { "who": "them", "t": "No rush. Ah, there it is." } ] },
+   "say": { "sit": "בשיחת וידאו עם לקוח, המצגת שלך נטענת לאט.", "opts": [ { "t": "Bear with me for a second, it's loading.", "ok": true, "why": "Bear with me מבקש סבלנות בנימוס. מושלם לעבודה." }, { "t": "Back me up for a second, it's loading.", "tag": "משמעות אחרת", "why": "Back me up פירושו 'תגבו אותי', לא 'חכו לי'." }, { "t": "Hold your horses, it's loading.", "tag": "טון לא מתאים", "why": "Hold your horses נשמע קליל מדי, אפילו קצת מתנשא, מול לקוח." } ] }
+  },
+  "offthetop": {
+   "conv": { "with": "mia", "lines": [ { "who": "them", "t": "How many people came to the event last year?" }, { "who": "me", "t": "{Off the top of my head}, around fifty. I can check." }, { "who": "them", "t": "Fifty is enough for now, thanks." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "What's the budget for Q3?" }, { "v": "a", "t": "{Off the top of my head}? Maybe two hundred thousand. Don't quote me." } ], "q": "כמה הדוברת בטוחה במספר?", "opts": [ "לא לגמרי. זו הערכה מהזיכרון", "בטוחה לגמרי, בדקה", "היא מסרבת לענות" ], "ok": 0, "why": "Off the top of my head: מהראש, בלי לבדוק. Don't quote me מחזק את זה." }
+  },
+  "putitthisway": {
+   "conv": { "with": "ava", "lines": [ { "who": "them", "t": "So, did you like the new chef's food?" }, { "who": "me", "t": "{Let me put it this way}: I won't be ordering there again." }, { "who": "them", "t": "Ouch. That bad?" } ] },
+   "say": { "sit": "שואלים אם הפרויקט החדש מוצא חן בעינייך. הוא לא, ואת רוצה לרמוז בעדינות.", "opts": [ { "t": "Let me put it this way: it's not my favorite.", "ok": true, "why": "Let me put it this way מכין לרמז מנומס במקום תשובה ישירה." }, { "t": "Let me get this straight: it's not my favorite.", "tag": "משמעות אחרת", "why": "Let me get this straight בא לוודא שהבנת מישהו אחר." }, { "t": "I hate it.", "tag": "טון לא מתאים", "why": "ישיר מדי במצב שבו רצית לרמוז בעדינות." } ] }
+  },
+  "whatimean": {
+   "conv": { "with": "mia", "lines": [ { "who": "them", "t": "So you want to hire more people?" }, { "who": "me", "t": "Not exactly. {What I mean is}, we need more time, not more people." }, { "who": "them", "t": "Got it. Two more weeks, then." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "Are you angry with me?" }, { "v": "a", "t": "No! {What I mean is}, I'm tired, not angry." } ], "q": "מה הדוברת עושה?", "opts": [ "מתקנת אי-הבנה ומבהירה את כוונתה", "מודה שהיא כועסת", "משנה נושא" ], "ok": 0, "why": "What I mean is פותח הבהרה של מה שנאמר קודם." }
+  },
+  "goingback": {
+   "conv": { "with": "sam", "lines": [ { "who": "them", "t": "Any other questions before we finish?" }, { "who": "me", "t": "{Going back to} your first point, can we really launch in May?" }, { "who": "them", "t": "If design delivers on time, yes." } ] },
+   "say": { "sit": "בפגישה, הנושא התקדם, אבל את רוצה לחזור למשהו שהלקוחה אמרה קודם.", "opts": [ { "t": "Going back to what you said earlier, I agree.", "ok": true, "why": "Going back to מחזיר את השיחה לנקודה קודמת בנימוס." }, { "t": "Looking forward to what you said earlier, I agree.", "tag": "משמעות אחרת", "why": "Looking forward to פירושו 'מחכה ל', לא 'חוזרת אל'." }, { "t": "Getting back at what you said earlier, I agree.", "tag": "משמעות אחרת", "why": "Getting back at פירושו 'לנקום', ממש לא מה שרצית." } ] }
+  },
+  "justtoclarify": {
+   "conv": { "with": "mia", "lines": [ { "who": "them", "t": "Okay, everything has to be ready by the end of the week." }, { "who": "me", "t": "{Just to clarify}, the deadline is Friday, not Monday?" }, { "who": "them", "t": "Friday at noon. Thanks for asking." } ] },
+   "say": { "sit": "חברה מבקשת שתביאי משהו לארוחה. לא ברור לך אם התכוונה לקינוח.", "opts": [ { "t": "Just to clarify, you want me to bring dessert?", "ok": true, "why": "Just to clarify בודק הבנה בלי להישמע מאשים." }, { "t": "Just in case, you want me to bring dessert?", "tag": "משמעות אחרת", "why": "Just in case פירושו 'ליתר ביטחון', לא 'רק כדי לוודא'." }, { "t": "What exactly are you trying to say?", "tag": "טון לא מתאים", "why": "נשמע חשדני או עצבני, כשרק רצית לוודא." } ] }
+  },
+  "fairenough": {
+   "conv": { "with": "ben", "lines": [ { "who": "them", "t": "I can't come tonight, I'm really sick." }, { "who": "me", "t": "{Fair enough}. Feel better, we'll do it next week." }, { "who": "them", "t": "Deal. Thanks for understanding." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "We need one more week. The tests failed." }, { "v": "a", "t": "{Fair enough}. Let's push it." } ], "q": "איך הדוברת השנייה מגיבה?", "opts": [ "מקבלת את ההסבר ומסכימה", "כועסת על הדחייה", "מבקשת הסבר נוסף" ], "ok": 0, "why": "Fair enough: 'בסדר, זה הוגן', קבלה של טיעון סביר." }
+  },
+  "nowonder": {
+   "conv": { "with": "ava", "lines": [ { "who": "them", "t": "I worked until 2 a.m. again." }, { "who": "me", "t": "{No wonder} you look so tired." }, { "who": "them", "t": "Thanks. I think." } ] },
+   "say": { "sit": "חבר מספר שהמחירים בחנות שלו הוכפלו. המכירות ירדו. זה לא מפתיע אותך.", "opts": [ { "t": "No wonder sales dropped.", "ok": true, "why": "No wonder: 'אין פלא', התוצאה מתבקשת." }, { "t": "I wonder sales dropped.", "tag": "משמעות אחרת", "why": "I wonder פירושו 'אני תוהה', ההפך מ'ברור'." }, { "t": "No doubt sales dropped.", "tag": "לא טבעי", "why": "No doubt מביע ודאות, אבל לא את ה'כמובן שכך' שמתבקש כאן." } ] }
+  },
+  "takeyourword": {
+   "conv": { "with": "leo", "lines": [ { "who": "them", "t": "Trust me, the soup is way too spicy." }, { "who": "me", "t": "Okay, {I'll take your word for it}. I'll get the salad." }, { "who": "them", "t": "Smart choice." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "The numbers are right, I checked them twice." }, { "v": "a", "t": "{I'll take your word for it}." } ], "q": "מה הדוברת השנייה מחליטה?", "opts": [ "לסמוך עליו בלי לבדוק בעצמה", "לבדוק את המספרים שוב", "להבטיח לו משהו" ], "ok": 0, "why": "I'll take your word for it: אני סומכת על מה שאמרת." }
+  },
+  "tellmeaboutit": {
+   "conv": { "with": "sam", "lines": [ { "who": "them", "t": "Mondays are exhausting." }, { "who": "me", "t": "Ugh, {tell me about it}." }, { "who": "them", "t": "Coffee?" } ] },
+   "say": { "sit": "עמיתה מתלוננת שהלקוח בלתי אפשרי. גם את סובלת ממנו ורוצה להסכים בחום.", "opts": [ { "t": "Tell me about it.", "ok": true, "why": "Tell me about it פירושו 'למי את מספרת', הזדהות מלאה." }, { "t": "Tell me more.", "tag": "משמעות אחרת", "why": "Tell me more מבקש פרטים, כאילו את לא מכירה את הבעיה." }, { "t": "Don't mention it.", "tag": "משמעות אחרת", "why": "Don't mention it עונה לתודה ('אין על מה')." } ] }
+  },
+  "uptoyou": {
+   "conv": { "with": "ava", "lines": [ { "who": "them", "t": "Pizza or sushi tonight?" }, { "who": "me", "t": "Honestly, {it's up to you}." }, { "who": "them", "t": "Sushi it is." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "Should I call him or wait?" }, { "v": "a", "t": "{It's up to you}." } ], "q": "מה הדוברת השנייה אומרת?", "opts": [ "שההחלטה בידיו", "שהיא תתקשר במקומו", "שהוא חייב לחכות" ], "ok": 0, "why": "It's up to you: אתה מחליט." }
+  },
+  "standcorrected": {
+   "conv": { "with": "sam", "lines": [ { "who": "them", "t": "Actually, the file was shared on Monday. Look." }, { "who": "me", "t": "Oh, you're right. {I stand corrected}." }, { "who": "them", "t": "Happens to everyone." } ] },
+   "say": { "sit": "בוויכוח קליל על סרט, חבר מוכיח לך שטעית בשנה. את מודה בחן.", "opts": [ { "t": "Fine, I stand corrected.", "ok": true, "why": "I stand corrected: הודאה מנומסת ומעט משועשעת בטעות." }, { "t": "Fine, I stand by it.", "tag": "משמעות אחרת", "why": "I stand by it פירושו 'אני עומדת מאחורי דבריי', ההפך." }, { "t": "Fine, I beg to differ.", "tag": "משמעות אחרת", "why": "I beg to differ פירושו 'אני חולקת עליך'." } ] }
+  },
+  "besidethepoint": {
+   "conv": { "with": "mia", "lines": [ { "who": "them", "t": "But the cheaper vendor has a great logo." }, { "who": "me", "t": "Sure, but {that's beside the point}. They can't deliver on time." }, { "who": "them", "t": "Fair. Timing matters more." } ] },
+   "lu": { "lines": [ { "v": "b", "t": "He's very handsome, you know." }, { "v": "a", "t": "{That's beside the point}. He lied to me." } ], "q": "מה הדוברת השנייה אומרת על המראה שלו?", "opts": [ "שזה לא רלוונטי לעניין", "שזה הדבר החשוב", "שהיא לא מסכימה שהוא נאה" ], "ok": 0, "why": "That's beside the point: זה לא העניין כרגע." }
+  },
+  "couldntagree": {
+   "conv": { "with": "mia", "lines": [ { "who": "them", "t": "We need fewer meetings and more time to actually work." }, { "who": "me", "t": "{I couldn't agree more}." }, { "who": "them", "t": "Good. Let's cancel the Thursday one." } ] },
+   "say": { "sit": "מנהלת אומרת שהפגישות ארוכות מדי. את מסכימה איתה לגמרי.", "opts": [ { "t": "I couldn't agree more.", "ok": true, "why": "I couldn't agree more: הסכמה מלאה ונלהבת." }, { "t": "I couldn't care less.", "tag": "משמעות אחרת", "why": "I couldn't care less: 'לא אכפת לי בכלל', ומול מנהלת זה גרוע במיוחד." }, { "t": "I couldn't help it.", "tag": "משמעות אחרת", "why": "I couldn't help it: 'לא יכולתי שלא', לא קשור להסכמה." } ] }
+  }
+ }
+}
