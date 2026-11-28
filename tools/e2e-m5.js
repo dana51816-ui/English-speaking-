@@ -71,13 +71,13 @@ fs.mkdirSync(OUT, { recursive: true });
   // drag the world up to look at the next islands
   const box = await p.$eval('.world5', e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .45]; }).catch(() => null);
   if (box) { await p.mouse.move(box[0], box[1]); await p.mouse.down(); await p.mouse.move(box[0] + 260, box[1] + 10, { steps: 12 }); await p.mouse.up(); await p.waitForTimeout(1600); await p.screenshot({ path: OUT + '/05-world-drag.png' }); }
-  await p.click('.links5 [data-act="quests"]', { force: true }); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/06-quests.png' }); await p.click('[data-act="closesheet"]', { force: true });
+  await p.click('[data-act="quests"]', { force: true }); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/06-quests.png' }); await p.click('[data-act="closesheet"]', { force: true });
   
-  await p.click('.links5 [data-act="progress"]', { force: true }); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/07-progress.png' }); await p.click('[data-act="closesheet"]', { force: true }); await p.waitForTimeout(200);
-  await p.click('.links5 [data-act="bank"]', { force: true }); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/08-bank.png' });
+  await p.click('[data-act="progress"]', { force: true }); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/07-progress.png' }); await p.click('[data-act="closesheet"]', { force: true }); await p.waitForTimeout(200);
+  await p.click('[data-act="bank"]', { force: true }); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/08-bank.png' });
   const bankN = await p.$$eval('.bw', e => e.length);
   await p.click('[data-act="home"]', { force: true }); await p.waitForTimeout(1500);
-  await p.click('.wm5', { force: true }); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/09-wardrobe.png' });
+  await p.$eval('[data-act="wardrobe"]', e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); await p.click('[data-act="wardrobe"]'); await p.waitForTimeout(400); await p.screenshot({ path: OUT + '/09-wardrobe.png' });
   await p.click('[data-act="wear"][data-id="beret-teal"]', { force: true }); await p.waitForTimeout(300);
   const wNote = await p.$eval('.wr-top .peek-sub', e => e.textContent).catch(() => null);
   await p.click('[data-act="closesheet"]', { force: true }); await p.waitForTimeout(300);
@@ -86,7 +86,12 @@ fs.mkdirSync(OUT, { recursive: true });
   // tap island -> chapter sheet
   const isl = await p.$$eval('.hz svg .st:not(.ghost)', es => { for (const e of es) { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * .3; const h = document.elementFromPoint(x, y); if (x > 0 && x < innerWidth && h && h.closest('[data-stage]')) return [x, y]; } return null; }).catch(() => null);
   if (isl) { await p.mouse.click(isl[0], isl[1]); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/10-chapter.png' }); }
-  const chapterSheet = !!(await p.$('.peek-list'));
+  // M6: the world map, a track pin, the chapter carousel, then a peek into a chapter
+  if (!isl && await p.$('[data-act="map"]')) { await p.click('.nav6 [data-act="map"]', { force: true }); await p.waitForTimeout(700); await p.screenshot({ path: OUT + '/10-map.png' });
+    await p.click('.pin6l[data-t="business"]', { force: true }); await p.waitForTimeout(500); await p.click('[data-act="mapnav"][data-d="1"]', { force: true }); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/10-map-track.png' });
+    const pk = await p.$('.cta6s.off,[data-act="peek"]'); if (pk) { await pk.click({ force: true }); await p.waitForTimeout(500); } else { await p.click('[data-act="mapnav"][data-d="1"]', { force: true }); }
+    await p.screenshot({ path: OUT + '/10-chapter.png' }); if (await p.$('.peek-list')) await p.click('[data-act="closesheet"]', { force: true }); await p.click('.nav6 [data-act="home"]', { force: true }); await p.waitForTimeout(600); }
+  const chapterSheet = !!(await p.$('.peek-list')) || !!(await p.$('.h5'));
   await p.click('[data-act="closesheet"]', { force: true }).catch(() => {});
   let weakStarted = false;
   if (await p.$('[data-act="weak"]')) { await p.click('[data-act="weak"]', { force: true }); await p.waitForTimeout(800); weakStarted = !!(await p.$('#stage')); await p.screenshot({ path: OUT + '/11-weak.png' }); }

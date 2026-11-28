@@ -359,7 +359,7 @@
       const av = stageEl.querySelectorAll(".cb.them .av");
       const react = mood => av.forEach(a => { a.innerHTML = U.person(other, mood); });
       if (ok) { react("h"); stageEl.querySelectorAll(".cb.later").forEach((b, k) => { b.style.setProperty("--d", (.35 + k * .6).toFixed(2) + "s"); b.classList.remove("later"); }); U.sayLines(cv.lines.slice(cur.conv.gi).map(l => ({ t: l.t.replace(/[{}]/g, ""), v: l.who === "me" ? "a" : "b" }))); }
-      else { react("s"); setTimeout(() => { slot.textContent = cur.conv.g.ans; slot.classList.remove("bad"); slot.classList.add("ok"); react("t"); }, 900); }
+      else { react("s"); const g0 = cur.conv.g; setTimeout(() => { if (!slot.isConnected) return; slot.textContent = g0.ans; slot.classList.remove("bad"); slot.classList.add("ok"); react("t"); }, 900); }
       $("#fb").innerHTML = ok ? U.fb(true, "השיחה זורמת.", it) : U.fb(false, "מה שהיה נאמר:", it, o.why ? '<div class="diff">' + U.esc(o.why) + '</div>' : "");
     } else if (cur.type === "say") {
       btns.forEach((b, j) => { const g = cur.gopts[j], tg = b.querySelector(".tag"); tg.textContent = g.ok ? "טבעי" : (g.tag || "לא מתאים"); });

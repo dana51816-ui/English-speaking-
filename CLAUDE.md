@@ -11,7 +11,7 @@
 
 ## שלב נוכחי ותהליך
 
-פיתוח: M4 בקישור הראשי. M5.5 (עולם מצויר, 3 משחקים חדשים, 408 פריטים, יומן מסע) ב-`app-m55`, בקישור בדיקה נפרד: https://claude.ai/artifact/FEGjJKoeWqtLPcgDJyPLkj. דוח: `docs/plans/m5.5-report.html`. M5.4 ב-`app-m5`. בדיקות: `node tools/test-adapt.js`, `node tools/test-memory.js`, `node tools/test-games.js`, `node tools/validate-content.js app-m55/content`, `node tools/e2e-m5.js app-m55 app <out> <three.js> <w> <h> <seed>`, `node tools/qa-m55.js app-m55 app <seed>`, `node tools/sim-m54.js <progress.json>`.
+פיתוח: M4 בקישור הראשי. M6 (שפה עיצובית סופית, כל המסכים) ב-`app-m6`, בקישור בדיקה: https://claude.ai/artifact/RMB4oMoy2GwJeMPYoBw28C. נכסים חסרים: `docs/assets-needed.md`. M5.5 (עולם מצויר, 3 משחקים חדשים, 408 פריטים, יומן מסע) ב-`app-m55`, בקישור בדיקה נפרד: https://claude.ai/artifact/FEGjJKoeWqtLPcgDJyPLkj. דוח: `docs/plans/m5.5-report.html`. M5.4 ב-`app-m5`. בדיקות: `node tools/test-adapt.js`, `node tools/test-memory.js`, `node tools/test-games.js`, `node tools/validate-content.js app-m55/content`, `node tools/e2e-m5.js app-m55 app <out> <three.js> <w> <h> <seed>`, `node tools/qa-m55.js app-m55 app <seed>`, `node tools/sim-m54.js <progress.json>`.
 
 סדר השלבים: Discovery ← PRD ← Creative Direction ← Technical Architecture ← Development.
 
