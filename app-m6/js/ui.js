@@ -9,7 +9,11 @@
   let tts = null, voice = null;
   U.initVoice = async function () {
     // iPhone: the built-in voice speaks only after a first tap has 'unlocked' it, so a silent utterance goes out on the first touch
-    const unlock = () => { try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); speechSynthesis.resume && speechSynthesis.resume(); } } catch (e) {} try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} };
+    // iPhone silent switch: the built-in voice and the sound effects stay mute in silent mode unless the page asks for media playback.
+    // audioSession (Safari 17+) asks directly; a short silent <audio> clip on the first tap does the same on older versions.
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    const silent = () => { try { const sr = 8000, n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, t) => { for (let k = 0; k < t.length; k++) v.setUint8(o + k, t.charCodeAt(k)); }; w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true); const a = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" }))); a.setAttribute("playsinline", ""); a.play().catch(() => {}); } catch (e) {} };
+    const unlock = () => { silent(); try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); speechSynthesis.resume && speechSynthesis.resume(); } } catch (e) {} try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} };
     document.addEventListener("pointerdown", unlock, { once: true, capture: true }); document.addEventListener("touchend", unlock, { once: true, capture: true });
     try { speechSynthesis.onvoiceschanged = pick; pick(); } catch (e) {}
     try { if (window.claude && window.claude.use) tts = await window.claude.use("tts"); } catch (e) { tts = null; }
