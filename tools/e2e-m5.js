@@ -88,7 +88,7 @@ fs.mkdirSync(OUT, { recursive: true });
   if (isl) { await p.mouse.click(isl[0], isl[1]); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/10-chapter.png' }); }
   // M6: the world map, a track pin, the chapter carousel, then a peek into a chapter
   if (!isl && await p.$('[data-act="map"]')) { await p.click('.nav6 [data-act="map"]', { force: true }); await p.waitForTimeout(700); await p.screenshot({ path: OUT + '/10-map.png' });
-    await p.click('.pin6l[data-t="business"]', { force: true }); await p.waitForTimeout(500); await p.click('[data-act="mapnav"][data-d="1"]', { force: true }); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/10-map-track.png' });
+    await p.click('[data-act="maptrack"][data-t="business"]', { force: true }); await p.waitForTimeout(500); await p.click('[data-act="mapnav"][data-d="1"]', { force: true }); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/10-map-track.png' });
     const pk = await p.$('.cta6s.off,[data-act="peek"]'); if (pk) { await pk.click({ force: true }); await p.waitForTimeout(500); } else { await p.click('[data-act="mapnav"][data-d="1"]', { force: true }); }
     await p.screenshot({ path: OUT + '/10-chapter.png' }); if (await p.$('.peek-list')) await p.click('[data-act="closesheet"]', { force: true }); await p.click('.nav6 [data-act="home"]', { force: true }); await p.waitForTimeout(600); }
   const chapterSheet = !!(await p.$('.peek-list')) || !!(await p.$('.h5'));

@@ -1,0 +1,950 @@
+{
+ "schema": 1,
+ "itemFiles": [
+  "items.json",
+  "items-b.json",
+  "items-c.json",
+  "items-d.json",
+  "items-e.json",
+  "items-f.json",
+  "items-g.json",
+  "items-h.json",
+  "items-i.json",
+  "items-j.json",
+  "items-k.json",
+  "items-l.json"
+ ],
+ "worlds": [
+  {
+   "id": "s1",
+   "title": "עונה 1",
+   "chapters": [
+    {
+     "id": "c1",
+     "title": "במשרד",
+     "subtitle": "פגישות, מיילים ולוחות זמנים",
+     "color": "#FF7A59",
+     "icon": "briefcase",
+     "stages": [
+      {
+       "id": "c1s1",
+       "title": "יום ראשון בעבודה",
+       "items": [
+        "leverage",
+        "followup",
+        "touchbase",
+        "bottleneck",
+        "procrastinate",
+        "overwhelmed",
+        "hesitant",
+        "reluctant"
+       ]
+      },
+      {
+       "id": "c1s2",
+       "title": "הפרויקט מתעכב",
+       "items": [
+        "behindschedule",
+        "samepage",
+        "wrapup",
+        "headsup",
+        "streamline",
+        "feasible",
+        "drawback",
+        "turndown"
+       ]
+      },
+      {
+       "id": "c1s3",
+       "title": "שבוע עמוס",
+       "items": [
+        "intheloop",
+        "swamped",
+        "delegate",
+        "prioritize",
+        "deadline",
+        "runlate",
+        "outofoffice",
+        "burnout"
+       ]
+      }
+     ],
+     "en": "At the Office"
+    },
+    {
+     "id": "c2",
+     "title": "החיים בחוץ",
+     "subtitle": "חברים, בית וסופ\"ש",
+     "color": "#3FC1C9",
+     "icon": "house",
+     "stages": [
+      {
+       "id": "c2s1",
+       "title": "סופ\"ש בעיר",
+       "items": [
+        "fragile",
+        "thrive",
+        "hang",
+        "granted",
+        "runoutof",
+        "figureout",
+        "comeupwith",
+        "putoff"
+       ]
+      },
+      {
+       "id": "c2s2",
+       "title": "ערב סדרות",
+       "items": [
+        "awkward",
+        "hangout",
+        "worthit",
+        "longshot",
+        "nobigdeal",
+        "bingewatch",
+        "grababite",
+        "cozy"
+       ]
+      },
+      {
+       "id": "c2s3",
+       "title": "בבית",
+       "items": [
+        "chillout",
+        "messy",
+        "dodishes",
+        "runerrands",
+        "sleepin",
+        "paininneck",
+        "handy",
+        "getalong"
+       ]
+      }
+     ],
+     "en": "Life Outside"
+    },
+    {
+     "id": "c3",
+     "title": "משא ומתן",
+     "subtitle": "פגישות, מיקוח וסגירת עסקאות",
+     "color": "#8F7CFF",
+     "icon": "handshake",
+     "stages": [
+      {
+       "id": "c3s1",
+       "title": "מסביב לשולחן",
+       "items": [
+        "agenda",
+        "brainstorm",
+        "consensus",
+        "bringup",
+        "pointout",
+        "sync",
+        "offrecord",
+        "goover"
+       ]
+      },
+      {
+       "id": "c3s2",
+       "title": "המיקוח",
+       "items": [
+        "negotiate",
+        "compromise",
+        "bargain",
+        "counteroffer",
+        "meethalfway",
+        "dealbreaker",
+        "upfront",
+        "nonnegotiable"
+       ]
+      },
+      {
+       "id": "c3s3",
+       "title": "סוגרים עסקה",
+       "items": [
+        "sealdeal",
+        "followthrough",
+        "fallthrough",
+        "winwin",
+        "terms",
+        "ballpark",
+        "signoff",
+        "donedeal"
+       ]
+      }
+     ],
+     "en": "Negotiation"
+    },
+    {
+     "id": "c4",
+     "title": "סלנג של סדרות",
+     "subtitle": "מה הדמויות באמת אומרות",
+     "color": "#E85D9C",
+     "icon": "clapper",
+     "stages": [
+      {
+       "id": "c4s1",
+       "title": "חברים",
+       "items": [
+        "whatsup",
+        "mybad",
+        "bestie",
+        "catchup",
+        "noworries",
+        "forreal",
+        "bail",
+        "hitmeup"
+       ]
+      },
+      {
+       "id": "c4s2",
+       "title": "דרמה",
+       "items": [
+        "dramaqueen",
+        "ghost",
+        "freakout",
+        "getover",
+        "backstab",
+        "cringe",
+        "spilltea",
+        "toxic"
+       ]
+      },
+      {
+       "id": "c4s3",
+       "title": "קומדיה",
+       "items": [
+        "couchpotato",
+        "nightowl",
+        "roast",
+        "lowkey",
+        "goviral",
+        "crackup",
+        "vibe",
+        "epicfail"
+       ]
+      }
+     ],
+     "en": "TV Slang"
+    },
+    {
+     "id": "c5",
+     "title": "טיולים",
+     "subtitle": "שדה תעופה, דרכים ומלונות",
+     "color": "#4FB06B",
+     "icon": "plane",
+     "stages": [
+      {
+       "id": "c5s1",
+       "title": "בשדה התעופה",
+       "items": [
+        "checkin",
+        "layover",
+        "carryon",
+        "boardingpass",
+        "delayed",
+        "jetlag",
+        "aisleseat",
+        "missflight"
+       ]
+      },
+      {
+       "id": "c5s2",
+       "title": "בדרכים",
+       "items": [
+        "getlost",
+        "offbeaten",
+        "sightseeing",
+        "itinerary",
+        "touristtrap",
+        "rushhour",
+        "hitroad",
+        "detour"
+       ]
+      },
+      {
+       "id": "c5s3",
+       "title": "במלון",
+       "items": [
+        "checkout",
+        "amenities",
+        "fullybooked",
+        "complimentary",
+        "roomservice",
+        "ripoff",
+        "travellight",
+        "souvenir"
+       ]
+      }
+     ],
+     "en": "On the Road"
+    },
+    {
+     "id": "c6",
+     "title": "רגשות ויחסים",
+     "subtitle": "מה אני מרגישה ואיך אומרים את זה",
+     "color": "#F2B33D",
+     "icon": "heart",
+     "stages": [
+      {
+       "id": "c6s1",
+       "title": "מה אני מרגישה",
+       "items": [
+        "thrilled",
+        "frustrated",
+        "nervous",
+        "relieved",
+        "jealous",
+        "moody",
+        "down",
+        "onedge"
+       ]
+      },
+      {
+       "id": "c6s2",
+       "title": "בין אנשים",
+       "items": [
+        "supportive",
+        "trust",
+        "apologize",
+        "makeup",
+        "breakup",
+        "counton",
+        "openup",
+        "personally"
+       ]
+      },
+      {
+       "id": "c6s3",
+       "title": "שיחות עמוקות",
+       "items": [
+        "tobehonest",
+        "makesense",
+        "seepoint",
+        "overthink",
+        "offchest",
+        "hearttoheart",
+        "nutshell",
+        "agreedisagree"
+       ]
+      }
+     ],
+     "en": "Feelings & Relationships"
+    },
+    {
+     "id": "c7",
+     "title": "כסף ועסקים",
+     "subtitle": "קניות, תקציב ויזמות",
+     "color": "#5BA8FF",
+     "icon": "coin",
+     "stages": [
+      {
+       "id": "c7s1",
+       "title": "בחנות",
+       "items": [
+        "onsale",
+        "receipt",
+        "refund",
+        "afford",
+        "pricey",
+        "goodvalue",
+        "splitbill",
+        "checkoutn"
+       ]
+      },
+      {
+       "id": "c7s2",
+       "title": "תקציב",
+       "items": [
+        "budget",
+        "saveup",
+        "broke",
+        "expense",
+        "splurge",
+        "cutbackon",
+        "makeends",
+        "payoff"
+       ]
+      },
+      {
+       "id": "c7s3",
+       "title": "עסק קטן",
+       "items": [
+        "startup",
+        "profit",
+        "customer",
+        "launch",
+        "targetaudience",
+        "wordofmouth",
+        "scaleup",
+        "pitch"
+       ]
+      }
+     ],
+     "en": "Money & Business"
+    }
+   ],
+   "color": "#FF7A59",
+   "subtitle": "החיים, העבודה והסדרות"
+  },
+  {
+   "id": "s2",
+   "title": "עונה 2",
+   "subtitle": "תקשורת ובריאות",
+   "color": "#7BD389",
+   "chapters": [
+    {
+     "id": "c8",
+     "title": "טלפון, מייל וזום",
+     "subtitle": "לתקשר בעבודה ובחיים",
+     "color": "#FF9F43",
+     "icon": "phone",
+     "stages": [
+      {
+       "id": "c8s1",
+       "title": "בטלפון",
+       "items": [
+        "hangup",
+        "holdon",
+        "callback",
+        "pickup",
+        "voicemail",
+        "badconnection",
+        "speakup",
+        "getthrough"
+       ]
+      },
+      {
+       "id": "c8s2",
+       "title": "במייל",
+       "items": [
+        "attach",
+        "cc",
+        "replyall",
+        "asdiscussed",
+        "draft",
+        "typo",
+        "inbox",
+        "getbackto"
+       ]
+      },
+      {
+       "id": "c8s3",
+       "title": "בזום",
+       "items": [
+        "onmute",
+        "sharescreen",
+        "lag",
+        "freeze",
+        "loopin",
+        "bandwidth",
+        "takeoffline",
+        "circleback"
+       ]
+      }
+     ],
+     "en": "Phone, Email & Zoom"
+    },
+    {
+     "id": "c9",
+     "title": "בריאות וכושר",
+     "subtitle": "רופא, אימון ואורח חיים",
+     "color": "#7BD389",
+     "icon": "dumbbell",
+     "stages": [
+      {
+       "id": "c9s1",
+       "title": "אצל הרופא",
+       "items": [
+        "appointment",
+        "prescription",
+        "symptoms",
+        "sore",
+        "comedownwith",
+        "checkup",
+        "sideeffects",
+        "recover"
+       ]
+      },
+      {
+       "id": "c9s2",
+       "title": "בחדר הכושר",
+       "items": [
+        "workout",
+        "warmup",
+        "outofbreath",
+        "pushyourself",
+        "getinshape",
+        "reps",
+        "stretch",
+        "burncalories"
+       ]
+      },
+      {
+       "id": "c9s3",
+       "title": "אורח חיים",
+       "items": [
+        "quit",
+        "balanceddiet",
+        "wellrested",
+        "unwind",
+        "stressedout",
+        "takebreak",
+        "sleepdeprived",
+        "hydrated"
+       ]
+      }
+     ],
+     "en": "Health & Fitness"
+    },
+    {
+     "id": "c13",
+     "title": "שיחות חולין",
+     "subtitle": "להתחיל, לפטפט ולהיפרד",
+     "icon": "cup",
+     "color": "#C9A47A",
+     "track": "daily",
+     "stages": [
+      {
+       "id": "c13s1",
+       "title": "להתחיל שיחה",
+       "items": [
+        "howsitgoing",
+        "longtimenosee",
+        "smalltalk",
+        "breaktheice",
+        "whatdoyoudo",
+        "samehere",
+        "whatyouupto",
+        "cantcomplain"
+       ]
+      },
+      {
+       "id": "c13s2",
+       "title": "על מה מדברים",
+       "items": [
+        "gettogether",
+        "catchamovie",
+        "itsbeenages",
+        "keepintouch",
+        "awkwardsilence",
+        "runinto",
+        "smallworld",
+        "chitchat"
+       ]
+      },
+      {
+       "id": "c13s3",
+       "title": "להיפרד בנימוס",
+       "items": [
+        "betterget",
+        "letsdothisagain",
+        "takecare",
+        "nicetalking",
+        "raincheck",
+        "swingby",
+        "catchyoulater",
+        "dropmealine"
+       ]
+      }
+     ],
+     "en": "Small Talk"
+    },
+    {
+     "id": "c14",
+     "title": "מסעדות ואוכל",
+     "subtitle": "להזמין, לטעום ולשלם",
+     "icon": "fork",
+     "color": "#D9734E",
+     "track": "daily",
+     "stages": [
+      {
+       "id": "c14s1",
+       "title": "להזמין",
+       "items": [
+        "bookatable",
+        "readytoorder",
+        "illhave",
+        "todaysspecial",
+        "allergicto",
+        "ontheside",
+        "mediumrare",
+        "togo"
+       ]
+      },
+      {
+       "id": "c14s2",
+       "title": "על השולחן",
+       "items": [
+        "starving",
+        "stuffed",
+        "craving",
+        "bland",
+        "mouthwatering",
+        "leftovers",
+        "digin",
+        "overcooked"
+       ]
+      },
+      {
+       "id": "c14s3",
+       "title": "החשבון",
+       "items": [
+        "tip",
+        "thecheck",
+        "itsonme",
+        "servicecharge",
+        "reservation",
+        "doggybag",
+        "takeout",
+        "portion"
+       ]
+      }
+     ],
+     "en": "Restaurants & Food"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "עונה 3",
+   "subtitle": "שיחה טבעית",
+   "color": "#D98C6A",
+   "chapters": [
+    {
+     "id": "c10",
+     "title": "מילות קישור",
+     "subtitle": "לחבר, לנהל ולהגיב בשיחה",
+     "color": "#D98C6A",
+     "icon": "chat",
+     "stages": [
+      {
+       "id": "c10s1",
+       "title": "לחבר מחשבות",
+       "items": [
+        "thatsaid",
+        "tobefair",
+        "cometothink",
+        "bytheway",
+        "anyway",
+        "ontopofthat",
+        "ifanything",
+        "speakingofwhich"
+       ]
+      },
+      {
+       "id": "c10s2",
+       "title": "לנהל את השיחה",
+       "items": [
+        "wherewasi",
+        "longstory",
+        "bearwithme",
+        "offthetop",
+        "putitthisway",
+        "whatimean",
+        "goingback",
+        "justtoclarify"
+       ]
+      },
+      {
+       "id": "c10s3",
+       "title": "להגיב כמו דוברת",
+       "items": [
+        "fairenough",
+        "nowonder",
+        "takeyourword",
+        "tellmeaboutit",
+        "uptoyou",
+        "standcorrected",
+        "besidethepoint",
+        "couldntagree"
+       ]
+      }
+     ],
+     "en": "Connecting Phrases"
+    },
+    {
+     "id": "c15",
+     "title": "תגובות ודעות",
+     "subtitle": "להסכים, להסתייג ולהגיב",
+     "icon": "quote",
+     "color": "#B07AA1",
+     "track": "phrases",
+     "stages": [
+      {
+       "id": "c15s1",
+       "title": "להסכים",
+       "items": [
+        "saythatagain",
+        "fairpoint",
+        "imwithyou",
+        "makestwo",
+        "spoton",
+        "byallmeans",
+        "nodoubt",
+        "goodcall"
+       ]
+      },
+      {
+       "id": "c15s2",
+       "title": "להסתייג בעדינות",
+       "items": [
+        "notconvinced",
+        "notnecessarily",
+        "thatsastretch",
+        "devilsadvocate",
+        "allduerespect",
+        "ihearyou",
+        "aheadofourselves",
+        "grainofsalt"
+       ]
+      },
+      {
+       "id": "c15s3",
+       "title": "להגיב מהלב",
+       "items": [
+        "goodforyou",
+        "thatsarelief",
+        "noway",
+        "yourekidding",
+        "bummer",
+        "thatsrough",
+        "waytogo",
+        "fingerscrossed"
+       ]
+      }
+     ],
+     "en": "Reactions & Opinions"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "עונה 4",
+   "subtitle": "בחדר הישיבות",
+   "color": "#6C9BD2",
+   "chapters": [
+    {
+     "id": "c11",
+     "title": "פגישות ומצגות",
+     "subtitle": "לפתוח, להציג ולסכם",
+     "icon": "podium",
+     "color": "#6C9BD2",
+     "track": "business",
+     "stages": [
+      {
+       "id": "c11s1",
+       "title": "פותחים פגישה",
+       "items": [
+        "kickoff",
+        "recap",
+        "actionitems",
+        "stakeholder",
+        "ontrack",
+        "droptheball",
+        "weighin",
+        "runby"
+       ]
+      },
+      {
+       "id": "c11s2",
+       "title": "המצגת",
+       "items": [
+        "walkthrough",
+        "keytakeaway",
+        "putitsimply",
+        "bearinmind",
+        "elaborate",
+        "bottomline",
+        "compelling",
+        "slidedeck"
+       ]
+      },
+      {
+       "id": "c11s3",
+       "title": "אחרי הפגישה",
+       "items": [
+        "touchon",
+        "minutes",
+        "pushback",
+        "onhold",
+        "setthetone",
+        "takeownership",
+        "keepmeposted",
+        "onthefly"
+       ]
+      }
+     ],
+     "en": "Meetings & Presentations"
+    },
+    {
+     "id": "c12",
+     "title": "משוב וניהול",
+     "subtitle": "להעריך, להוביל ולדבר בכנות",
+     "icon": "mic",
+     "color": "#9A7BC0",
+     "track": "business",
+     "stages": [
+      {
+       "id": "c12s1",
+       "title": "לתת משוב",
+       "items": [
+        "constructive",
+        "roomforimprovement",
+        "sugarcoat",
+        "tobeblunt",
+        "givecredit",
+        "patontheback",
+        "pointtaken",
+        "nitpick"
+       ]
+      },
+      {
+       "id": "c12s2",
+       "title": "לנהל צוות",
+       "items": [
+        "empower",
+        "micromanage",
+        "handson",
+        "stepup",
+        "onboard",
+        "morale",
+        "workload",
+        "burnbridges"
+       ]
+      },
+      {
+       "id": "c12s3",
+       "title": "שיחות קשות",
+       "items": [
+        "letgo",
+        "araise",
+        "performancereview",
+        "meetexpectations",
+        "address",
+        "takeonboard",
+        "toughcall",
+        "cutslack"
+       ]
+      }
+     ],
+     "en": "Feedback & Management"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "עונה 5",
+   "subtitle": "על המסך",
+   "color": "#5A6FB0",
+   "chapters": [
+    {
+     "id": "c16",
+     "title": "פשע ומתח",
+     "subtitle": "חקירות, תפניות ומשפטים",
+     "icon": "mask",
+     "color": "#5A6FB0",
+     "track": "shows",
+     "stages": [
+      {
+       "id": "c16s1",
+       "title": "החקירה",
+       "items": [
+        "suspect",
+        "alibi",
+        "coverup",
+        "trackdown",
+        "witness",
+        "alead",
+        "redherring",
+        "framed"
+       ]
+      },
+      {
+       "id": "c16s2",
+       "title": "מתח",
+       "items": [
+        "cliffhanger",
+        "plottwist",
+        "ontherun",
+        "getawaywith",
+        "confess",
+        "gripping",
+        "spoileralert",
+        "nailbiting"
+       ]
+      },
+      {
+       "id": "c16s3",
+       "title": "בית המשפט",
+       "items": [
+        "guilty",
+        "sentence",
+        "offthehook",
+        "crosstheline",
+        "comeclean",
+        "smokinggun",
+        "coldblood",
+        "verdict"
+       ]
+      }
+     ],
+     "en": "Crime & Suspense"
+    },
+    {
+     "id": "c17",
+     "title": "קומדיה ויחסים",
+     "subtitle": "רומנטיקה, צחוק ודרמה בין חברים",
+     "icon": "tv",
+     "color": "#C97A9A",
+     "track": "shows",
+     "stages": [
+      {
+       "id": "c17s1",
+       "title": "רומנטיקה",
+       "items": [
+        "crushon",
+        "askout",
+        "hititoff",
+        "thirdwheel",
+        "leadon",
+        "settledown",
+        "itscomplicated",
+        "slideinto"
+       ]
+      },
+      {
+       "id": "c17s2",
+       "title": "קומדיה",
+       "items": [
+        "deadpan",
+        "pullleg",
+        "burstlaughing",
+        "hilarious",
+        "sarcastic",
+        "insidejoke",
+        "crackajoke",
+        "laughoff"
+       ]
+      },
+      {
+       "id": "c17s3",
+       "title": "דרמה בין חברים",
+       "items": [
+        "fellout",
+        "gotyourback",
+        "behindback",
+        "overreacting",
+        "coldshoulder",
+        "petty",
+        "cleartheair",
+        "waterbridge"
+       ]
+      }
+     ],
+     "en": "Comedy & Relationships"
+    }
+   ]
+  }
+ ]
+}
