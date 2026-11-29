@@ -226,6 +226,8 @@
     again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
     slow: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 17.5h13.5a2.5 2.5 0 0 0 0-5h-.6A6 6 0 0 0 5.5 12.6L4.3 15.6a1.4 1.4 0 0 0 .2 1.9z"/><circle cx="19" cy="9.6" r="1.9"/></svg>'
   };
+  const SIGN61 = { daily: [170, 98, 385, 196], business: [130, 383, 355, 488], phrases: [505, 375, 705, 465], shows: [928, 662, 1132, 754] };
+  const CHSIGN61 = { c5: [548, 136, 736, 240], c14: [896, 200, 1124, 296], c9: [862, 446, 1068, 556] };
   const TRACK6 = { business: ["עבודה וקריירה", "briefcase"], daily: ["שיחות יומיומיות", "chat"], phrases: ["ביטויים טבעיים", "quote"], shows: ["סדרות ומתח", "clapper"] };
   const artOf = ch => "img/ch61-" + (WP.Adapt ? WP.Adapt.track(ch) : "daily") + ".jpg";
   const pos6 = (x0, y0, x1, y1, W, H) => 'left:' + (x0 / W * 100).toFixed(2) + '%;top:' + (y0 / H * 100).toFixed(2) + '%;width:' + ((x1 - x0) / W * 100).toFixed(2) + '%;height:' + ((y1 - y0) / H * 100).toFixed(2) + '%';
@@ -257,7 +259,7 @@
       '<div class="hero61"><img class="logo61" src="img/h61-home.jpg" alt="WORDPLAY">' +
         '<header class="top6"><button class="ic6" data-act="progress" aria-label="התקדמות">' + IC6.chart + '</button><button class="ic6" id="sync" data-act="settings" aria-label="הגדרות, שמירה וגיבוי">' + IC6.menu + '</button></header>' +
       '</div>' +
-      '<div class="note61"><img class="mg61" src="img/margo-portrait.jpg" alt=""><div><b class="sig6">Margo</b><p>' + U.esc(greeting(plan)) + '</p></div></div>' +
+      '<div class="note61"><img class="bust61" src="img/margo3d-bust.jpg" alt="מרגו"><div><b class="sig6">Margo</b><p>' + U.esc(greeting(plan)) + '</p></div></div>' +
       '<section class="today6"><span class="tag6" aria-hidden="true"></span>' +
         '<h2><i>' + IC6.leaf + '</i>הסבב של היום<i class="fl">' + IC6.leaf + '</i></h2>' +
         '<p class="rec6">המלצה אישית עבורך' + (recCh ? ' <span>•</span> פרק: ' + U.esc(recCh.title) : '') + '</p>' +
@@ -287,16 +289,21 @@
     if (mapIdx === null || mapIdx >= chs.length) mapIdx = Math.max(0, chs.findIndex(c => c.id === (St.data.profile.focus || recId)));
     const tStat = t => { const ids = WP.Content.chapters().filter(c => WP.Adapt && WP.Adapt.track(c.id) === t).flatMap(c => WP.Content.stages.filter(s => s.chapter === c.id).flatMap(s => s.items)); return ids.filter(id => items[id] && items[id].s !== "new").length + "/" + ids.length; };
     const PINS = { shows: { i: [730, 306, 810, 372], l: [682, 358, 858, 418] }, daily: { i: [377, 470, 455, 534], l: [328, 518, 506, 578] }, business: { i: [662, 518, 740, 584], l: [608, 569, 802, 630] }, phrases: { i: [512, 672, 591, 742], l: [460, 726, 656, 786] } };
+    const MW = 1199, MH = 1010;
+    const doneCh = WP.Content.chapters().filter(c => WP.Content.stages.filter(x => x.chapter === c.id).every(x => S.meets(x, items))).length;
     const ch = chs[mapIdx] || chs[0], sts = WP.Content.stages.filter(s => s.chapter === ch.id), chNo = WP.Content.chapters().findIndex(c => c.id === ch.id) + 1;
     const chOpen = sts.some(s => open.indexOf(s.id) !== -1);
     const dots = sts.map(s => { const done = S.meets(s, items), on = open.indexOf(s.id) !== -1; return '<i class="' + (done ? "done" : on ? "on" : "") + '">' + (done ? U.ICON.check : "") + '</i>'; }).join("");
     const lit = sts.reduce((n, s) => n + s.items.filter(id => items[id] && items[id].s !== "new").length, 0);
     root().innerHTML = '<div class="h5 m6 map6s">' +
-      '<div class="maph61">' +
-        '<header class="top6"><button class="ic6" data-act="home" aria-label="לבית">' + IC6.back + '</button><b class="ttl61">מפת העולמות</b><button class="ic6" data-act="settings" aria-label="הגדרות">' + IC6.menu + '</button></header>' +
-        '<div class="greet61"><img src="img/o61-globe.jpg" alt=""><div><b>שלום דנה</b><span>המסע שלך באנגלית · ' + WP.Content.chapters().length + ' פרקים</span><div class="bar6"><i style="width:' + Math.max(2, Math.round(K.met / K.all * 100)) + '%"></i></div><small>' + K.met + '/' + K.all + ' מילים וביטויים שפגשת · נמדד</small></div></div>' +
+      '<header class="top6 map61top"><button class="ic6" data-act="home" aria-label="לבית">' + IC6.back + '</button><button class="ic6" data-act="settings" aria-label="הגדרות">' + IC6.menu + '</button></header>' +
+      '<div class="art6 map61" style="background-image:url(img/map61.jpg);aspect-ratio:1199/1010">' +
+        '<div class="mt61" style="' + pos6(380, 0, 820, 108, MW, MH) + '"><b>מפת העולמות</b><small>שלום דנה</small></div>' +
+        Object.keys(SIGN61).map(t => '<button class="sg61' + (track === t ? " on" : "") + '" data-act="maptrack" data-t="' + t + '" aria-pressed="' + (track === t) + '" style="' + pos6(...SIGN61[t], MW, MH) + '"><b>' + U.ICON[TRACK6[t][1]] + TRACK6[t][0] + '</b><small>' + tStat(t) + '</small></button>').join("") +
+        Object.keys(CHSIGN61).map(id => { const c = WP.Content.chapters().find(x => x.id === id); return c ? '<button class="sg61 ch' + (ch.id === id ? " on" : "") + '" data-act="mapch" data-ch="' + id + '" style="' + pos6(...CHSIGN61[id], MW, MH) + '"><b>' + U.esc(c.title) + '</b><small>פרק ' + (WP.Content.chapters().indexOf(c) + 1) + '</small></button>' : ''; }).join("") +
+        '<div class="sg61 cnt" style="' + pos6(380, 676, 620, 800, MW, MH) + '"><b>' + WP.Content.chapters().length + ' פרקים</b><small>4 מסלולים</small></div>' +
+        '<div class="brd61" style="' + pos6(26, 712, 280, 958, MW, MH) + '"><b>ההתקדמות שלי</b><div class="bar6"><i style="width:' + Math.max(2, Math.round(K.met / K.all * 100)) + '%"></i></div><span>' + IC6.book + K.met + '/' + K.all + ' פגשת</span><span>' + U.ICON.check + doneCh + '/' + WP.Content.chapters().length + ' פרקים הושלמו</span></div>' +
       '</div>' +
-      '<div class="tracks61">' + ["business", "daily", "phrases", "shows"].map(t => '<button class="trk61 t-' + t + (track === t ? " on" : "") + '" data-act="maptrack" data-t="' + t + '" aria-pressed="' + (track === t) + '"><span class="ti">' + U.ICON[TRACK6[t][1]] + '</span><b>' + TRACK6[t][0] + '</b><small>' + tStat(t) + '</small></button>').join("") + '</div>' +
       '<section class="chcard6">' +
         '<button class="arr6 prev" data-act="mapnav" data-d="-1" aria-label="הפרק הקודם">' + IC6.back + '</button>' +
         '<div class="cc6"><img src="' + artOf(ch.id) + '" alt=""><div class="ct6"><span class="no6">פרק ' + chNo + '</span><h2>' + U.esc(ch.title) + '</h2><p class="en">' + U.esc(ch.en || "") + '</p>' +
@@ -387,7 +394,7 @@
         '<button class="x5 ic6" data-act="home" aria-label="לעצור ולשמור">' + IC6.back + '</button>' +
         '<span class="chp6">פרק ' + chNo + ' · ' + U.esc(bch.title || bandStage.chapterTitle) + '</span>' +
         '<span class="step6" id="step6">' + IC6.mountain + '<b>1 / ' + (plan.reviews.length + plan.fresh.length) + '</b></span>' +
-      '</div><div class="mgrow61"><img class="mg61" src="img/margo-portrait.jpg" alt="">' +
+      '</div><div class="mgrow61"><img class="mg61" src="img/margo3d.jpg" alt="">' +
         '<div id="quip" class="quip q6 on" role="status" aria-live="polite">' + (plan.fresh.length ? "מילים חדשות מחכות היום..." : "יוצאות לחזור על מה שכבר שלך.") + '</div>' +
         '<div class="aud61"><button data-act="areplay" aria-label="להשמיע שוב">' + AIC.again + '<span>שוב</span></button><button data-act="aslow" aria-label="להשמיע לאט">' + AIC.slow + '<span>לאט</span></button></div>' +
       '</div><div id="strack" class="track6"><div id="sfill" class="fill"></div></div>' +
@@ -490,7 +497,7 @@
     const wl = (arr, cls) => arr.map(id => { const it = WP.Content.byId[id]; return '<span class="' + cls + '">' + U.esc(it.en) + '</span>'; }).join("");
     U.tone(unlockedStage ? "unlock" : "end");
     root().innerHTML =
-      '<div class="e5 m6 tier' + tier + '"><div class="end61"><img class="logo61" src="img/h61-home.jpg" alt=""><div class="note61"><img class="mg61" src="img/margo-portrait.jpg" alt=""><div><b class="sig6">Margo</b><p id="quip" class="quipn">' + U.esc(head) + '</p></div></div></div>' +
+      '<div class="e5 m6 tier' + tier + '"><div class="end61"><img class="logo61" src="img/h61-home.jpg" alt=""><div class="note61"><img class="mg61 big" src="img/margo3d-happy.jpg" alt=""><div><b class="sig6">Margo</b><p id="quip" class="quipn">' + U.esc(head) + '</p></div></div></div>' +
       '<header class="top5 onsky"><span class="kick5 light">' + U.esc(stg.chapterTitle) + ' · ' + U.esc(stg.title) + '</span><span class="sp"></span><span class="pill5" id="estars">' + U.ICON.star + '<b>' + ((St.data.profile.stars || 0) - sum.starsGain) + '</b></span></header>' +
       '<section class="sheet5 end5">' +
       '<span class="kick5">' + head + '</span><h2 class="h5t">' + U.esc(stg.title) + '</h2><p class="lead5">' + line + '</p>' +
@@ -658,6 +665,7 @@
     else if (a === "journal") showJournal();
     else if (a === "map") { mapIdx = null; showMap(); }
     else if (a === "maptrack") { mapIdx = 0; showMap(b.dataset.t || null); }
+    else if (a === "mapch") { const t = WP.Adapt ? WP.Adapt.track(b.dataset.ch) : null; const l = WP.Content.chapters().filter(c => !t || WP.Adapt.track(c.id) === t); mapIdx = Math.max(0, l.findIndex(c => c.id === b.dataset.ch)); showMap(t); }
     else if (a === "mapnav") { const n = WP.Content.chapters().filter(c => !showMap.track || WP.Adapt.track(c.id) === showMap.track).length; mapIdx = (mapIdx + (+b.dataset.d) + n) % n; showMap(showMap.track); }
     else if (a === "mapgo") { St.touchProfile(p => p.focus = b.dataset.ch); U.tone("tap"); startSession(false); }
     else if (a === "chapter") showChapter(b.dataset.ch);
