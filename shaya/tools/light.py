@@ -63,3 +63,9 @@ make(f'{out}/light-2.jpg',seed=11,window=False,n_leaf=7,leaf_scale=2.4,blur=0)  
 make(f'{out}/light-3.jpg',seed=5,panes=(1,2),win_box=(.38,.0,.86,1.05),skew=.5,n_leaf=2,leaf_scale=1.2) # קרן אור אחת
 make(f'{out}/light-4.jpg',seed=8,shadow='#6E4A3A',light='#D9A989',panes=(2,2),win_box=(.2,.15,.9,.8),n_leaf=4) # טרקוטה, לעמודים כהים
 make(f'{out}/light-wide.jpg',W=2000,H=1300,seed=21,panes=(3,2),win_box=(.05,.08,.92,.92),skew=.25,n_leaf=4)
+
+# גרסת "שעת זהב": ניגוד חזק, צללים חדים יותר
+make(f'{out}/gold-1.jpg',W=1800,H=1500,seed=31,panes=(2,2),win_box=(.18,-.05,.98,.95),skew=.42,
+     n_leaf=5,leaf_scale=2.0,shadow='#A9826C',light='#F6D7B6',blur=9)
+make(f'{out}/gold-2.jpg',W=1800,H=1500,seed=44,window=False,n_leaf=8,leaf_scale=2.8,
+     shadow='#B08A73',light='#F5DCC0',blur=0)
