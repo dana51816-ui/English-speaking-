@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=block');
+:root{
+  --paper:#F7F1EA; --ink:#1E1B18; --accent:#AD6B4E; --sand:#EEE4D9; --sand-2:#E5D7C8;
+  --ink-2:rgba(30,27,24,.66); --ink-3:rgba(30,27,24,.4); --rule:rgba(30,27,24,.17); --line:rgba(30,27,24,.22);
+  --serif:'Frank Ruhl Libre',serif; --sans:'IBM Plex Sans Hebrew',sans-serif; --m:56px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#cdc6bf}
+body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+@media print{html,body{background:none;padding:0;gap:0;display:block}.page{break-after:page}}
+.page{width:794px;height:1123px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);
+  font:400 14px/1.65 var(--sans);direction:rtl;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dark{background:var(--ink);color:var(--paper);--ink-2:rgba(247,241,234,.66);--ink-3:rgba(247,241,234,.4);--rule:rgba(247,241,234,.18);--line:rgba(247,241,234,.25)}
+.terra{background:var(--accent);color:var(--paper);--ink-2:rgba(247,241,234,.8);--ink-3:rgba(247,241,234,.55);--rule:rgba(247,241,234,.3);--line:rgba(247,241,234,.35)}
+.grain{position:absolute;inset:0;background:url(../assets/grain.png) 0 0/794px 1123px;mix-blend-mode:soft-light;opacity:.32;pointer-events:none;z-index:50}
+.en{direction:ltr;unicode-bidi:isolate}
+.A{color:var(--accent)}
+
+/* טיפוגרפיה */
+.meta{font:500 10px/1.2 var(--sans);letter-spacing:.26em}
+.kick{font:500 10.5px/1.2 var(--sans);letter-spacing:.26em;color:var(--accent)}
+.d1{font:300 100px/.9 var(--serif);letter-spacing:-.035em}
+.d2{font:300 60px/.98 var(--serif);letter-spacing:-.025em}
+.d3{font:300 36px/1.08 var(--serif);letter-spacing:-.015em}
+.d1 b,.d2 b,.d3 b{font-weight:900}
+.h4{font:500 20px/1.25 var(--serif)}
+.h5{font:500 16px/1.3 var(--serif)}
+.lead{font:400 21px/1.5 var(--serif)}
+.body{font:400 13.5px/1.7 var(--sans);color:var(--ink-2)}
+.small{font:400 11.5px/1.55 var(--sans);color:var(--ink-2)}
+.lbl{font:500 9.5px/1 var(--sans);letter-spacing:.2em;color:var(--ink-2)}
+.ph{color:var(--accent)}
+.num{font-family:var(--serif);font-weight:300;font-feature-settings:"lnum"}
+
+/* כותרת רצה */
+.run{position:absolute;top:38px;right:var(--m);left:var(--m);display:flex;justify-content:space-between;align-items:center;z-index:6}
+.run .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:0 10px;vertical-align:middle}
+.folio{position:absolute;bottom:30px;right:var(--m);left:var(--m);display:flex;justify-content:space-between;color:var(--ink-3);z-index:6}
+.rule{height:1px;background:var(--rule)}
+
+/* אות עם ניקוד בטרקוטה */
+.nk{position:relative;display:inline-block;white-space:nowrap}
+.nk>.nk-a{color:var(--accent)}
+.nk>.nk-b{position:absolute;top:0;right:0}
+.gs{color:var(--accent)}                       /* גרשיים */
+
+/* כתיבה ביד */
+.lines{background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px)}
+.fld{display:flex;align-items:flex-end;gap:12px;height:36px;border-bottom:1px solid var(--line)}
+.fld .lbl{padding-bottom:8px;white-space:nowrap}
+.cb{display:inline-block;width:16px;height:16px;border:1.3px solid currentColor;border-radius:4px;flex:none}
+.ring{display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
