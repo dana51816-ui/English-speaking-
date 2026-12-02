@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=block');
+
+:root{
+  --paper:#F9F4F0;
+  --ink:#1F1D1B;
+  --accent:#B07A5E;      /* טרקוטה עמומה */
+  --ink-soft:rgba(31,29,27,.62);
+  --serif:'Frank Ruhl Libre',serif;
+  --sans:'IBM Plex Sans Hebrew',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#d9d4cf}
+.page{
+  width:794px;height:1123px;position:relative;overflow:hidden;
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);direction:rtl;
+}
+.en{direction:ltr;unicode-bidi:isolate}
+
+/* צילום: אם הקובץ קיים הוא מכסה את מצייני המקום */
+.photo{position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 30% 20%,#E9D3C1 0%,#C99B7E 55%,#8E6450 100%)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .ph{position:absolute;inset:auto 0 0 0;padding:14px 18px;font:400 11px/1.4 var(--sans);
+  color:rgba(255,255,255,.85);letter-spacing:.04em}
+.photo.loaded .ph{display:none}
+
+/* מציין מקום ללוגו עד שיתקבל logo.png */
+.logo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.logo .mark{width:58px;height:auto}
+.logo .word{font:900 44px/1 var(--serif)}
+.logo .tag{font:400 10px/1 var(--sans);letter-spacing:.42em;margin-inline-end:-.42em}
