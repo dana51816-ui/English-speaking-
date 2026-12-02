@@ -1,0 +1,5 @@
+@import url('base.css');
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.meta{font:500 10.5px/1 var(--sans);letter-spacing:.28em}
+.hair{height:1px;background:currentColor;opacity:.25}
+.logo-img{display:block}
