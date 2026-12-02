@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=block');
+:root{
+  --paper:#F9F4F0; --ink:#1F1D1B; --accent:#B07A5E; --accent-soft:#E9D6C8;
+  --ink-2:rgba(31,29,27,.64); --ink-3:rgba(31,29,27,.38); --rule:rgba(31,29,27,.16);
+  --serif:'Frank Ruhl Libre',serif; --sans:'IBM Plex Sans Hebrew',sans-serif; --m:56px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#cfc9c4}
+body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+@media print{html,body{background:none;padding:0;gap:0;display:block}@page{size:794px 1123px;margin:0}.page{break-after:page}}
+.page{width:794px;height:1123px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);
+  font:400 14px/1.65 var(--sans);direction:rtl;-webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page.dark{background:var(--ink);color:var(--paper);--ink-2:rgba(249,244,240,.68);--ink-3:rgba(249,244,240,.4);--rule:rgba(249,244,240,.2)}
+.grain{position:absolute;inset:0;background:url(../assets/grain.png) 0 0/794px 1123px;mix-blend-mode:soft-light;opacity:.3;pointer-events:none;z-index:50}
+.en{direction:ltr;unicode-bidi:isolate}
+.abs{position:absolute}
+
+/* מערכת טקסט */
+.meta{font:500 10px/1.2 var(--sans);letter-spacing:.26em}
+.kick{font:500 10.5px/1.2 var(--sans);letter-spacing:.26em;color:var(--accent)}
+.d1{font:300 104px/.88 var(--serif);letter-spacing:-.035em}
+.d2{font:300 64px/.95 var(--serif);letter-spacing:-.025em}
+.d1 b,.d2 b,.d3 b{font-weight:900}
+.d3{font:400 34px/1.1 var(--serif);letter-spacing:-.01em}
+.h4{font:500 21px/1.25 var(--serif)}
+.lead{font:400 21px/1.5 var(--serif)}
+.body{font:400 13.5px/1.7 var(--sans);color:var(--ink-2)}
+.small{font:400 11.5px/1.55 var(--sans);color:var(--ink-2)}
+.ph{color:var(--accent)}            /* [תוכן למילוי] */
+.num{font:300 1em/1 var(--serif);font-feature-settings:"lnum"}
+
+/* כותרת רצה ומספור */
+.run{position:absolute;top:40px;right:var(--m);left:var(--m);display:flex;justify-content:space-between;align-items:center;z-index:5}
+.run .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:0 10px;vertical-align:middle}
+.rule{height:1px;background:var(--rule)}
+
+/* אות עם ניקוד בטרקוטה */
+.nk{position:relative;display:inline-block;white-space:nowrap}
+.nk>.nk-a{color:var(--accent)}
+.nk>.nk-b{position:absolute;top:0;right:0}
+
+/* שורות כתיבה */
+.lines{background:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px)}
+.dots{background:repeating-linear-gradient(to left,var(--ink-3) 0 1px,transparent 1px 5px) bottom/100% 1px no-repeat}
+
+/* תיבת סימון */
+.cb{display:inline-block;width:15px;height:15px;border:1.2px solid var(--ink);border-radius:3px;flex:none}

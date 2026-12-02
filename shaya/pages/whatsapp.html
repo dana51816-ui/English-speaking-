@@ -1,0 +1,57 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>סיכום מפגש בוואטסאפ - שַׁיָּה</title>
+<link rel="stylesheet" href="system.css"><style>
+.wa{width:390px;height:844px;background:#EFE6DE;font-family:var(--sans)}
+.wa .wall{position:absolute;inset:0;background-image:url(../assets/mark.png);background-size:64px;background-repeat:space;opacity:.045}
+.wa .status{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:6px 28px 0;font:600 14px/1 var(--sans);direction:ltr;background:var(--paper);z-index:3}
+.wa .status .r{display:flex;gap:6px;align-items:center}
+.wa .status .bat{width:24px;height:11px;border:1.3px solid var(--ink);border-radius:3px;position:relative}
+.wa .status .bat::after{content:"";position:absolute;inset:1.5px;right:5px;background:var(--ink);border-radius:1px}
+.wa .bar{position:absolute;top:46px;left:0;right:0;height:62px;background:var(--paper);border-bottom:1px solid rgba(31,29,27,.08);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:3}
+.wa .bar .back{font:300 28px/1 var(--sans);color:var(--ink);margin-left:2px;transform:scaleX(-1)}
+.wa .av{width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center;overflow:hidden}
+.wa .av img{width:26px}
+.wa .bar .nm{font:600 15px/1.2 var(--sans)}
+.wa .bar .nm small{display:block;font:400 11.5px/1.2 var(--sans);color:var(--ink-2)}
+.wa .day{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(249,244,240,.9);font:500 11px/1 var(--sans);padding:6px 10px;border-radius:7px;color:var(--ink-2)}
+.wa .msg{position:absolute;top:156px;right:12px;width:316px;background:#FFFDFB;border-radius:14px 4px 14px 14px;box-shadow:0 1px 1px rgba(31,29,27,.08);padding:0 0 8px;overflow:hidden}
+.wa .msg .cap{background:var(--ink);color:var(--paper);padding:16px 16px 14px;position:relative}
+.wa .msg .cap .kick{font-size:9px;letter-spacing:.22em}
+.wa .msg .cap .tt{font:300 30px/1 var(--serif);margin-top:8px}
+.wa .msg .cap .tt b{font-weight:900}
+.wa .msg .cap .dt{font:400 11.5px/1 var(--sans);opacity:.7;margin-top:8px}
+.wa .msg .cap img{position:absolute;left:14px;top:14px;width:30px;opacity:.9}
+.wa .tx{padding:10px 14px 0;font:400 13.5px/1.5 var(--sans);color:var(--ink)}
+.wa .tx b{font-weight:600;display:block;margin-top:9px}
+.wa .tx b:first-child{margin-top:0}
+.wa .tx .ph{color:var(--accent)}
+.wa .tx ol{list-style:none;counter-reset:t}
+.wa .tx ol li{counter-increment:t;display:flex;gap:6px}
+.wa .tx ol li::before{content:counter(t);color:var(--accent);font-weight:600}
+.wa .tx .sep{height:1px;background:rgba(31,29,27,.1);margin:10px 0 8px}
+.wa .time{text-align:left;font:400 10.5px/1 var(--sans);color:var(--ink-3);padding:4px 12px 0}
+.wa .input{position:absolute;bottom:0;left:0;right:0;height:84px;background:var(--paper);display:flex;gap:8px;align-items:flex-start;padding:10px 10px 0}
+.wa .input .f{flex:1;height:40px;border-radius:20px;background:#fff;border:1px solid rgba(31,29,27,.08)}
+.wa .input .mic{width:40px;height:40px;border-radius:50%;background:var(--accent)}
+</style></head><body>
+<section class="page wa">
+  <div class="wall"></div>
+  <div class="status"><span>9:41</span><span class="r"><span class="bat"></span></span></div>
+  <div class="bar"><span class="back">‹</span><div class="av"><img src="../assets/mark-light.png" alt=""></div><div class="nm">שי · שַׁיָּה<small>הורות בגישה אחרת</small></div></div>
+  <div class="day">היום</div>
+  <div class="msg">
+    <div class="cap"><img src="../assets/mark-light.png" alt=""><div class="kick">סיכום מפגש</div><div class="tt">מפגש <b class="ph">[מספר]</b></div><div class="dt">[תאריך]</div></div>
+    <div class="tx">
+      <b>מה עשינו היום</b><span class="ph">[שניים-שלושה משפטים]</span>
+      <b>מה הבנו</b><span class="ph">[התובנה המרכזית מהמפגש]</span>
+      <b>המשימות לשבוע</b>
+      <ol><li><span class="ph">[משימה]</span></li><li><span class="ph">[משימה]</span></li><li><span class="ph">[משימה]</span></li></ol>
+      <b>המפגש הבא</b><span class="ph">[יום, תאריך, שעה]</span>
+      <div class="sep"></div>
+      <span class="ph">[משפט אישי]</span><br>
+      אני כאן לשאלות קצרות על המשימות.<br>שי
+    </div>
+    <div class="time en">20:14</div>
+  </div>
+  <div class="input"><div class="f"></div><div class="mic"></div></div>
+</section>
+<script src="system.js"></script></body></html>
